@@ -3,85 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wickerbottom — Ficha de personaje</title>
-<link rel="stylesheet" href="ficha.css">
-<style>:root { --accent: #466a35; --accent-2: #dcb658; --ghost: url(img/ghost-wickerbottom.webp); }</style>
+<title>Wickerbottom — Nuestra guía DST</title>
+<meta name="description" content="Ficha de Wickerbottom: misión, equipo, comida y cómo no morir.">
+<meta name="theme-color" content="#121010">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<style>:root{--accent:#466a35;--accent-2:#dcb658;--ghost:url(img/ghost-wickerbottom.webp)}</style>
+<script src="sitio.js" defer></script>
+
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="5"/></filter>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11V6a1.5 1.5 0 013 0v4M10 10V4.5a1.5 1.5 0 013 0V10M13 10V5.5a1.5 1.5 0 013 0V11M16 11V8a1.5 1.5 0 013 0v6a7 7 0 01-7 7h-1a6 6 0 01-5-2.7L4 14.5a1.6 1.6 0 012.6-1.8L8 14"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 010 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></symbol>
 </svg>
+<header class="top"><a class="brand" href="index.html"><img src="img/torch.webp" alt="" loading="lazy">Nuestra guía</a></header>
 
-<nav class="nav" aria-label="Mini-wiki">
-  <a class="home" href="index.html">⚑ Nuestra guía DST</a>
-  <a href="F-hoja-de-ruta.html">Hoja de ruta</a>
-  <a href="tareas.html">Tareas en vivo</a>
-  <a href="D-por-que-me-mori.html">¿Por qué me morí?</a>
-  <a href="index.html#personajes">Personajes</a>
-</nav>
-
-<article class="sheet">
-  <header class="hero">
-    <div class="portrait"><img src="img/wickerbottom.webp" alt="Wickerbottom"></div>
+<button class="pause-btn" id="menu-btn" type="button" aria-haspopup="dialog" aria-controls="pause">
+  <span class="slot" aria-hidden="true"><img src="img/torch.webp" alt="" loading="lazy"></span>Menú <kbd aria-hidden="true">M</kbd>
+</button>
+<div class="peek" id="peek" inert>
+  <div class="peek-head"><b>¿A dónde vamos?</b><span>Clic para ver todo</span></div>
+  <nav class="peek-grid" aria-label="Atajos"><a href="index.html"><div class="slot"><img src="img/campfire.webp" alt="" loading="lazy"></div>Inicio</a><a href="tareas.html"><div class="slot"><img src="img/drying-rack.webp" alt="" loading="lazy"></div>Tareas</a><a href="F-hoja-de-ruta.html"><div class="slot"><img src="img/shrouded-queen.webp" alt="" loading="lazy"></div>Ruta</a><a href="D-por-que-me-mori.html"><div class="slot"><img src="img/telltale-heart.webp" alt="" loading="lazy"></div>Me morí</a></nav>
+  <div class="peek-chars" aria-label="Fichas de personaje"><a href="E-ficha-wigfrid.html" title="Wigfrid"><img src="img/wigfrid-dst.webp" alt="Wigfrid" loading="lazy"></a><a href="E-ficha-wolfgang.html" title="Wolfgang"><img src="img/wolfgang-dst.webp" alt="Wolfgang" loading="lazy"></a><a href="E-ficha-winona.html" title="Winona"><img src="img/winona-dst.webp" alt="Winona" loading="lazy"></a><a href="E-ficha-wilson.html" title="Wilson"><img src="img/wilson-dst.webp" alt="Wilson" loading="lazy"></a><a href="E-ficha-warly.html" title="Warly"><img src="img/warly-dst.webp" alt="Warly" loading="lazy"></a><a href="E-ficha-woodie.html" title="Woodie"><img src="img/woodie-dst.webp" alt="Woodie" loading="lazy"></a><a href="E-ficha-wickerbottom.html" title="Wickerbottom" aria-current="page"><img src="img/wickerbottom-dst.webp" alt="Wickerbottom" loading="lazy"></a></div>
+</div>
+<dialog class="pause" id="pause" aria-labelledby="pause-t">
+  <div class="pause-inner" id="pause-inner">
+    <div class="pause-top">
+      <h2 id="pause-t">¿A dónde vamos?</h2>
+      <form method="dialog"><button class="close-btn" aria-label="Cerrar menú"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+    </div>
+    <nav class="pause-grid" aria-label="Secciones"><a class="pause-card" href="index.html"><img src="img/campfire.webp" alt="" loading="lazy"><b>Inicio</b><span>La portada del grupo</span></a><a class="pause-card" href="tareas.html"><img src="img/drying-rack.webp" alt="" loading="lazy"><b>Tareas en vivo</b><span>Qué toca hacer ahora</span></a><a class="pause-card" href="F-hoja-de-ruta.html"><img src="img/shrouded-queen.webp" alt="" loading="lazy"><b>Hoja de ruta</b><span>El camino hasta Charlie</span></a><a class="pause-card" href="D-por-que-me-mori.html"><img src="img/telltale-heart.webp" alt="" loading="lazy"><b>¿Por qué me morí?</b><span>Muertes típicas y qué hacer</span></a></nav>
     <div>
-      <span class="tag">Puesto 7 · Bibliotecaria</span>
-      <h1>Wickerbottom</h1>
-      <p class="role">La sabia del grupo. Sus libros cambian el clima y hacen crecer la comida.</p>
-      <div class="stats">
-        <div class="meter"><img src="img/health-meter.webp" alt=""><span>125<small>Vida</small></span></div>
-        <div class="meter"><img src="img/hunger-meter.webp" alt=""><span>150<small>Hambre</small></span></div>
-        <div class="meter"><img src="img/sanity-meter.webp" alt=""><span>250<small>Cordura</small></span></div>
-        <div class="diff">Dificultad<b>★★★★☆</b></div>
-      </div>
+      <h3 style="font-size:1.4rem;margin-block-end:.7rem">Fichas de personaje</h3>
+      <nav class="pause-chars" aria-label="Fichas de personaje"><a href="E-ficha-wigfrid.html"><img src="img/wigfrid-dst.webp" alt="" loading="lazy">Wigfrid</a><a href="E-ficha-wolfgang.html"><img src="img/wolfgang-dst.webp" alt="" loading="lazy">Wolfgang</a><a href="E-ficha-winona.html"><img src="img/winona-dst.webp" alt="" loading="lazy">Winona</a><a href="E-ficha-wilson.html"><img src="img/wilson-dst.webp" alt="" loading="lazy">Wilson</a><a href="E-ficha-warly.html"><img src="img/warly-dst.webp" alt="" loading="lazy">Warly</a><a href="E-ficha-woodie.html"><img src="img/woodie-dst.webp" alt="" loading="lazy">Woodie</a><a href="E-ficha-wickerbottom.html" aria-current="page"><img src="img/wickerbottom-dst.webp" alt="" loading="lazy">Wickerbottom</a></nav>
     </div>
-  </header>
+  </div>
+</dialog>
+<nav class="dock" aria-label="Principal"><ul><li><a href="index.html"><div class="slot"><img src="img/campfire.webp" alt="" loading="lazy"></div><span>Inicio</span></a></li><li><a href="tareas.html"><div class="slot"><img src="img/drying-rack.webp" alt="" loading="lazy"></div><span>Tareas</span></a></li><li><a href="F-hoja-de-ruta.html"><div class="slot"><img src="img/shrouded-queen.webp" alt="" loading="lazy"></div><span>Ruta</span></a></li><li><a href="D-por-que-me-mori.html"><div class="slot"><img src="img/telltale-heart.webp" alt="" loading="lazy"></div><span>Me morí</span></a></li><li><a href="index.html#personajes" aria-current="page"><div class="slot"><img class="face" src="img/wickerbottom-dst.webp" alt=""></div><span>Personajes</span></a></li></ul></nav>
+<main class="page">
 
-  <section><h2>Tu misión</h2><p class="mission">Eres la <strong>bibliotecaria</strong>: tus libros hacen crecer la comida y protegen a todo el grupo del frío, el calor y la lluvia.</p></section>
-
-  <section><h2>Tus libros útiles</h2><div class="gear"><div class="cardsbox"><p class="cards-title"><b>Para el grupo</b> </p><div class="minis"><div class="mini"><div class="slot sm"><img src="img/horticulture-abridged.webp" alt=""></div><div><b>Horticulture</b><span>Hace crecer de golpe hasta 10 cultivos.</span></div></div><div class="mini"><div class="slot sm"><img src="img/applied-silviculture.webp" alt=""></div><div><b>Applied Silviculture</b><span>Los árboles crecen al máximo.</span></div></div><div class="mini"><div class="slot sm"><img src="img/tempering-temperatures.webp" alt=""></div><div><b>Tempering Temperatures</b><span>Pone a todos los cercanos a temperatura cómoda y secos.</span></div></div><div class="mini"><div class="slot sm"><img src="img/practical-rain-rituals.webp" alt=""></div><div><b>Practical Rain Rituals</b><span>Para (o empieza) la lluvia. Salva la primavera.</span></div></div><div class="mini"><div class="slot sm"><img src="img/the-everything-encyclopedia.webp" alt=""></div><div><b>Everything Encyclopedia</b><span>Todos cerca pueden fabricar un nivel más.</span></div></div><div class="mini"><div class="slot sm"><img src="img/sleepytime-stories.webp" alt=""></div><div><b>Sleepytime Stories</b><span>Duerme a los bichos cercanos.</span></div></div></div></div></div></section>
-
-  <section class="two">
-    <div><h2>Haz esto</h2><ul class="list do"><li><span><strong>Cuida la granja con Horticulture <img class="ico" src="img/horticulture-abridged.webp" alt="">.</strong><small>Comida para todos sin esfuerzo.</small></span></li><li><span><strong>Usa tus libros de clima para salvar al grupo.</strong><small>Frío, calor o lluvia: tú lo arreglas.</small></span></li><li><span><strong>Vigila tu cordura.</strong><small>Cada lectura cuesta 33 o 50 de cordura.</small></span></li></ul></div>
-    <div><h2>No hagas esto</h2><ul class="list dont"><li><span><strong>No leas On Tentacles <img class="ico" src="img/on-tentacles.webp" alt=""> ni The End is Nigh <img class="ico" src="img/the-end-is-nigh.webp" alt=""> sin el líder.</strong><small>Tentáculos y rayos pueden matarte a ti o quemar la base.</small></span></li><li><span><strong>No leas con la cordura baja.</strong><small>Te llenas de sombras.</small></span></li><li><span><strong>No comas comida pasada.</strong><small>Casi no te alimenta y no te cura nada.</small></span></li></ul></div>
-  </section>
-
-  <section><h2>Tus ventajas</h2><div class="power"><div><b><img class="ico" src="img/science-machine.webp" alt=""> Ciencia gratis</b><p>Sabes todas las recetas de la Science Machine desde el principio.</p></div><div><b><img class="ico" src="img/sanity-meter.webp" alt=""> Cordura alta</b><p>250 de cordura: la más alta del grupo.</p></div><div><b>📚 Libros</b><p>Efectos para todo el grupo que nadie más puede hacer.</p></div></div></section>
-
-  <section>
-    <h2>¿No sabes qué hacer?</h2>
-    <div class="default">
-      <div class="slot"><img src="img/horticulture-abridged.webp" alt=""></div>
-      <div><span class="q">Tu tarea por defecto</span><p><strong>Cuida la granja</strong>: planta, riega y usa Horticulture. Si no, recoge flores y bayas.</p></div>
+<nav class="crumbs" aria-label="Estás en"><a href="index.html">Inicio</a><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg><a href="index.html#personajes">Personajes</a><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg><span aria-current="page">Wickerbottom</span></nav>
+<section class="f-hero" aria-labelledby="h-name">
+  <img class="card-art" src="img/wickerbottom-dst.webp" alt="Wickerbottom" loading="lazy">
+  <div>
+    <span class="f-tag">Puesto 7 · Bibliotecaria</span>
+    <h1 id="h-name">Wickerbottom</h1>
+    <p class="role">La sabia del grupo. Sus libros cambian el clima y hacen crecer la comida.</p>
+    <div class="stats">
+      <div class="meter"><img src="img/health-meter.webp" alt="" loading="lazy"><div><b>125</b><small>Vida</small></div></div>
+      <div class="meter"><img src="img/hunger-meter.webp" alt="" loading="lazy"><div><b>150</b><small>Hambre</small></div></div>
+      <div class="meter"><img src="img/sanity-meter.webp" alt="" loading="lazy"><div><b>250</b><small>Cordura</small></div></div>
+      <div class="diff">Dificultad<b aria-label="4 de 5">★★★★☆</b></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section><h2>Tu plato favorito</h2>
-    <div class="fav">
-      <div class="fav-head"><b>Surf 'n' Turf</b><span class="fav-diff">Dificultad del plato <b>★★☆☆☆</b></span></div>
-      <div class="recipe"><div class="slot qty-slot"><img src="img/freshwater-fish.webp" alt=""><span class="qty">×2</span></div><span class="op" aria-hidden="true">+</span><div class="slot qty-slot"><img src="img/meat.webp" alt=""><span class="qty">×2</span></div><span class="op" aria-hidden="true">➜</span><div class="slot"><img src="img/crock-pot.webp" alt=""></div><span class="op" aria-hidden="true">➜</span><div class="slot big"><img src="img/surf-n-turf.webp" alt=""></div></div>
-      <p class="recipe-text">2 pescados + 2 carnes, en el Crock Pot. <strong>Sin hielo</strong> de relleno.</p>
-      <div class="fav-grid">
-        <div><span class="q">Qué te da</span><div class="fav-stats"><span><img src="img/hunger-meter.webp" alt=""><b>52.5</b> hambre</span><span><img src="img/health-meter.webp" alt=""><b>60</b> vida</span><span><img src="img/sanity-meter.webp" alt=""><b>33</b> cordura</span></div><p>Uno de los mejores platos del juego: <strong>60 de vida y 33 de cordura</strong>. A ti te da además 52,5 de hambre (a los demás, 37,5).</p></div>
-        <div><span class="q">Lo difícil de conseguir</span><p>El pescado <img class="ico" src="img/freshwater-fish.webp" alt="">: con una caña (Fishing Rod <img class="ico" src="img/fishing-rod.webp" alt="">) en un estanque o en el lago del Oasis, junto a la base.</p><p class="why">Dificultad 2: pescar es fácil y tranquilo, solo lleva un rato.</p></div>
-      </div>
-    </div></section>
+<p class="mission">Eres la <strong>bibliotecaria</strong>: tus libros hacen crecer la comida y protegen a todo el grupo del frío, el calor y la lluvia.</p>
 
-  <section class="two">
-    <div><h2>Qué comes</h2><div class="food"><figure><div class="slot"><img src="img/surf-n-turf.webp" alt=""></div>Surf &#x27;n&#x27; Turf (favorito)</figure><figure><div class="slot"><img src="img/meatballs.webp" alt=""></div>Meatballs</figure></div><p class="note">Comes de todo, pero <strong>fresco</strong>: la comida pasada casi no te sirve. <strong>No puedes dormir</strong> (ni en tienda ni en saco).</p></div>
-    <div><h2>Así suele morir Wickerbottom</h2><ul class="deaths"><li>Leer con poca cordura y quedar rodeada de sombras.</li><li>Comer comida pasada pensando que cura.</li><li>Un rayo de The End is Nigh encima de ella.</li></ul></div>
-  </section>
+<section class="panel" aria-label="Tus libros útiles">
+  <div class="sec-head"><div><h2>Tus libros útiles</h2></div></div>
+  <div class="gear"><div class="gear-item stack"><p><b class="t">Para el grupo</b> </p><div class="minis"><div class="mini"><div class="slot sm"><img src="img/horticulture-abridged.webp" alt="" loading="lazy"></div><div><b>Horticulture</b><span>Hace crecer de golpe hasta 10 cultivos.</span></div></div><div class="mini"><div class="slot sm"><img src="img/applied-silviculture.webp" alt="" loading="lazy"></div><div><b>Applied Silviculture</b><span>Los árboles crecen al máximo.</span></div></div><div class="mini"><div class="slot sm"><img src="img/tempering-temperatures.webp" alt="" loading="lazy"></div><div><b>Tempering Temperatures</b><span>Pone a todos los cercanos a temperatura cómoda y secos.</span></div></div><div class="mini"><div class="slot sm"><img src="img/practical-rain-rituals.webp" alt="" loading="lazy"></div><div><b>Practical Rain Rituals</b><span>Para (o empieza) la lluvia. Salva la primavera.</span></div></div><div class="mini"><div class="slot sm"><img src="img/the-everything-encyclopedia.webp" alt="" loading="lazy"></div><div><b>Everything Encyclopedia</b><span>Todos cerca pueden fabricar un nivel más.</span></div></div><div class="mini"><div class="slot sm"><img src="img/sleepytime-stories.webp" alt="" loading="lazy"></div><div><b>Sleepytime Stories</b><span>Duerme a los bichos cercanos.</span></div></div></div></div></div>
+</section>
 
-  <section><h2>Tu papel en el camino a Charlie</h2><ol class="road"><li><div class="boss"><img src="img/horticulture-abridged.webp" alt=""></div><div><b>Al principio</b>Granja y comida para el invierno.</div></li><li><div class="boss"><img src="img/tempering-temperatures.webp" alt=""></div><div><b>Invierno y verano</b>Tempering Temperatures salva al grupo del frío y del calor.</div></li><li><div class="boss"><img src="img/practical-rain-rituals.webp" alt=""></div><div><b>Primavera</b>Paras la lluvia: menos mojados, menos rayos.</div></li><li><div class="boss"><img src="img/shrouded-queen.webp" alt=""></div><div><b>Pelea final</b>Apoyo: comida, libros útiles y daño a distancia cuando el líder diga.</div></li></ol></section>
+<section class="grid-2" aria-label="Qué hacer y qué no">
+  <div class="panel"><div class="sec-head"><div><h2>Haz esto</h2></div></div><ul class="dolist do"><li><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><strong>Cuida la granja con Horticulture <img class="gi" src="img/horticulture-abridged.webp" alt="">.</strong><small>Comida para todos sin esfuerzo.</small></li><li><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><strong>Usa tus libros de clima para salvar al grupo.</strong><small>Frío, calor o lluvia: tú lo arreglas.</small></li><li><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><strong>Vigila tu cordura.</strong><small>Cada lectura cuesta 33 o 50 de cordura.</small></li></ul></div>
+  <div class="panel"><div class="sec-head"><div><h2>No hagas esto</h2></div></div><ul class="dolist dont"><li><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span><strong>No leas On Tentacles <img class="gi" src="img/on-tentacles.webp" alt=""> ni The End is Nigh <img class="gi" src="img/the-end-is-nigh.webp" alt=""> sin el líder.</strong><small>Tentáculos y rayos pueden matarte a ti o quemar la base.</small></li><li><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span><strong>No leas con la cordura baja.</strong><small>Te llenas de sombras.</small></li><li><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span><strong>No comas comida pasada.</strong><small>Casi no te alimenta y no te cura nada.</small></li></ul></div>
+</section>
 
-  <section>
-    <h2>Sin árbol de habilidades</h2>
-    <div class="skill"><div class="icons"><div class="slot sm"><img src="img/the-everything-encyclopedia.webp" alt=""></div></div><div><strong>Tu fuerza son los libros</strong><p>Wickerbottom no tiene árbol de habilidades. Empieza con Horticulture y Tempering Temperatures. La Everything Encyclopedia ayuda a todo el grupo a avanzar más rápido.</p></div></div>
-  </section>
+<section class="panel" aria-label="Tus ventajas">
+  <div class="sec-head"><div><h2>Tus ventajas</h2></div></div>
+  <div class="powers"><div class="power"><b><img class="gi" src="img/science-machine.webp" alt="" loading="lazy">Ciencia gratis</b><p>Sabes todas las recetas de la Science Machine desde el principio.</p></div><div class="power"><b><img class="gi" src="img/sanity-meter.webp" alt="" loading="lazy">Cordura alta</b><p>250 de cordura: la más alta del grupo.</p></div><div class="power"><b><span class="emo" aria-hidden="true">📚</span>Libros</b><p>Efectos para todo el grupo que nadie más puede hacer.</p></div></div>
+</section>
 
-  <footer>
-    <span>¿Has muerto? Mira <a href="D-por-que-me-mori.html">¿Por qué me morí?</a></span>
-    <span>Puesto 7 · Guía de fans, no oficial · Arte © Klei Entertainment · Versión del juego oct-2026</span>
-  </footer>
-</article>
+<section class="default-task" aria-label="Tu tarea por defecto">
+  <div class="slot lg"><img src="img/horticulture-abridged.webp" alt="" loading="lazy"></div>
+  <div><span class="label-tag">¿No sabes qué hacer? · Tu tarea por defecto</span><p><strong>Cuida la granja</strong>: planta, riega y usa Horticulture. Si no, recoge flores y bayas.</p></div>
+</section>
+
+<section class="panel" aria-label="Tu plato favorito">
+  <div class="sec-head"><img src="img/crock-pot.webp" alt="" loading="lazy"><div><h2>Tu plato favorito</h2></div></div>
+  <div class="fav-meta"><h3>Surf 'n' Turf</h3><span class="diff">Dificultad del plato <b>★★☆☆☆</b></span></div>
+  <div class="fav-recipe"><div class="slot"><img src="img/freshwater-fish.webp" alt="" loading="lazy"><span class="qty">×2</span></div><span class="op" aria-hidden="true">+</span><div class="slot"><img src="img/meat.webp" alt="" loading="lazy"><span class="qty">×2</span></div><span class="op" aria-hidden="true">➜</span><div class="slot"><img src="img/crock-pot.webp" alt="" loading="lazy"></div><span class="op" aria-hidden="true">➜</span><div class="slot lg gold"><img src="img/surf-n-turf.webp" alt="" loading="lazy"></div></div>
+  <p style="margin-block-start:.7rem">2 pescados + 2 carnes, en el Crock Pot. <strong>Sin hielo</strong> de relleno.</p>
+  <div class="fav-cols">
+    <div><span class="label-tag">Qué te da</span><div class="fav-stats"><span><img src="img/hunger-meter.webp" alt="" loading="lazy"><b>52,5</b>&nbsp;hambre</span><span><img src="img/health-meter.webp" alt="" loading="lazy"><b>60</b>&nbsp;vida</span><span><img src="img/sanity-meter.webp" alt="" loading="lazy"><b>33</b>&nbsp;cordura</span></div><p>Uno de los mejores platos del juego: <strong>60 de vida y 33 de cordura</strong>. A ti te da además 52,5 de hambre (a los demás, 37,5).</p></div>
+    <div><span class="label-tag">Lo difícil de conseguir</span><p>El pescado <img class="gi" src="img/freshwater-fish.webp" alt="">: con una caña (Fishing Rod <img class="gi" src="img/fishing-rod.webp" alt="">) en un estanque o en el lago del Oasis, junto a la base.</p><p class="why">Dificultad 2: pescar es fácil y tranquilo, solo lleva un rato.</p></div>
+  </div>
+</section>
+
+<section class="grid-2" aria-label="Comida y muertes típicas">
+  <div class="panel"><div class="sec-head"><div><h2>Qué comes</h2></div></div><div class="foods"><figure><div class="slot"><img src="img/surf-n-turf.webp" alt="" loading="lazy"></div>Surf &#x27;n&#x27; Turf (favorito)</figure><figure><div class="slot"><img src="img/meatballs.webp" alt="" loading="lazy"></div>Meatballs</figure></div><p class="muted" style="margin-block-start:.8rem;font-size:.93rem">Comes de todo, pero <strong>fresco</strong>: la comida pasada casi no te sirve. <strong>No puedes dormir</strong> (ni en tienda ni en saco).</p></div>
+  <div class="panel"><div class="sec-head"><div><h2>Así suele morir Wickerbottom</h2></div></div><ul class="ghosts"><li>Leer con poca cordura y quedar rodeada de sombras.</li><li>Comer comida pasada pensando que cura.</li><li>Un rayo de The End is Nigh encima de ella.</li></ul>
+    <p class="muted" style="margin-block-start:.9rem;font-size:.9rem">¿Te ha pasado? Mira <a href="D-por-que-me-mori.html">¿Por qué me morí?</a></p></div>
+</section>
+
+<section class="panel" aria-label="Tu papel en el camino a Charlie">
+  <div class="sec-head"><div><h2>Tu papel en el camino a Charlie</h2></div></div>
+  <ol class="road"><li><div class="boss"><img src="img/horticulture-abridged.webp" alt="" loading="lazy"></div><div><b>Al principio</b><span>Granja y comida para el invierno.</span></div></li><li><div class="boss"><img src="img/tempering-temperatures.webp" alt="" loading="lazy"></div><div><b>Invierno y verano</b><span>Tempering Temperatures salva al grupo del frío y del calor.</span></div></li><li><div class="boss"><img src="img/practical-rain-rituals.webp" alt="" loading="lazy"></div><div><b>Primavera</b><span>Paras la lluvia: menos mojados, menos rayos.</span></div></li><li><div class="boss"><img src="img/shrouded-queen.webp" alt="" loading="lazy"></div><div><b>Pelea final</b><span>Apoyo: comida, libros útiles y daño a distancia cuando el líder diga.</span></div></li></ol>
+</section>
+
+<section class="panel" aria-label="Puntos de habilidad">
+  <div class="sec-head"><div><h2>Sin árbol de habilidades</h2></div></div>
+  <div class="skill"><div class="icons"><div class="slot sm"><img src="img/the-everything-encyclopedia.webp" alt="" loading="lazy"></div></div><div><strong>Tu fuerza son los libros</strong><p>Wickerbottom no tiene árbol de habilidades. Empieza con Horticulture y Tempering Temperatures. La Everything Encyclopedia ayuda a todo el grupo a avanzar más rápido.</p></div></div>
+</section>
+
+<nav class="pager" aria-label="Otros personajes">
+  <a class="prev" href="E-ficha-woodie.html"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg><span class="face "><img src="img/woodie-dst.webp" alt="" loading="lazy"></span><span><small>Anterior</small><b>Woodie</b></span></a>
+  <a class="next" href="E-ficha-wigfrid.html"><span><small>Siguiente</small><b>Wigfrid</b></span><span class="face "><img src="img/wigfrid-dst.webp" alt="" loading="lazy"></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+</nav>
+</main>
+<footer class="site-foot">
+  <span>Guía de fans, no oficial · Arte © Klei Entertainment</span>
+  <span>Versión del juego oct-2026</span>
+</footer>
 </body>
 </html>

@@ -4,544 +4,158 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tareas en vivo — Nuestra guía DST</title>
-<link rel="stylesheet" href="ficha.css">
-<style>
-  :root { --accent: #7a4a1c; --accent-2: #e0b54e; }
-  .sheet { max-width: 900px; }
-  .intro { margin: .2rem 0 1rem; }
-  .who { display: flex; gap: .6rem; align-items: center; justify-content: flex-end; font-size: .9rem; min-height: 1.6rem; }
-  .who b { color: var(--accent); }
-  button, input, select {
-    font: inherit; border-radius: 8px; border: 2px solid #5b4630; padding: .45rem .7rem; background: #fbf3df; color: #2b1d10;
-  }
-  button { cursor: pointer; background: #3a2a1a; color: #f6e8c8; border-color: #3a2a1a; font-weight: 600; }
-  button:hover { background: var(--accent); border-color: var(--accent); }
-  button.ghost { background: transparent; color: #3a2a1a; }
-  button.ghost:hover { background: #ead9b5; }
-  button.small { padding: .2rem .55rem; font-size: .85rem; }
-  button:disabled { opacity: .5; cursor: wait; }
-  .card { background: rgb(255 250 235 / .7); border: 2px solid #c9b48a; border-radius: 12px; padding: 1rem 1.2rem; margin: .8rem 0; }
-  .tabs { display: flex; gap: .4rem; margin-bottom: .8rem; }
-  .tabs button[aria-selected="false"] { background: transparent; color: #3a2a1a; }
-  form.auth { display: grid; gap: .6rem; max-width: 360px; }
-  form.auth label { display: grid; gap: .2rem; font-weight: 600; font-size: .9rem; }
-  form.auth small { font-weight: 400; opacity: .75; }
-  .msg { min-height: 1.3rem; font-size: .9rem; color: #9b2c1f; }
-  .msg.ok { color: #2f6b2a; }
-  .toolbar { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: space-between; margin: .4rem 0 .6rem; }
-  .legend { display: flex; gap: .9rem; font-size: .85rem; flex-wrap: wrap; }
-  .legend span::before { content: ""; display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .3rem; vertical-align: -1px; }
-  .legend .l-free::before { background: #c9b48a; }
-  .legend .l-taken::before { background: #d98c1f; }
-  .legend .l-done::before { background: #4d8a3f; }
-  .phase { margin-top: 1.2rem; }
-  .phase h2 small { font-size: .8rem; font-weight: 400; letter-spacing: 0; text-transform: none; margin-left: .4rem; opacity: .7; }
-  ul.tasks { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
-  .task { display: grid; grid-template-columns: 44px 1fr auto; gap: .7rem; align-items: center;
-    background: rgb(255 250 235 / .75); border: 2px solid #c9b48a; border-left-width: 6px; border-radius: 10px; padding: .45rem .7rem; }
-  .task .slot { width: 40px; height: 40px; }
-  .task .slot.empty { background: transparent; border-style: dashed; opacity: .4; }
-  .task .t { font-weight: 600; }
-  .task .s { font-size: .85rem; opacity: .85; }
-  .task .acts { display: flex; gap: .3rem; flex-wrap: wrap; justify-content: flex-end; }
-  .task.taken { border-left-color: #d98c1f; background: rgb(255 238 205 / .85); }
-  .task.mine { box-shadow: 0 0 0 2px #d98c1f inset; }
-  .task.done { border-left-color: #4d8a3f; opacity: .7; }
-  .task.done .t { text-decoration: line-through; text-decoration-thickness: 2px; }
-  .hide-done .task.done { display: none; }
-  .admin { border-color: var(--accent); }
-  .admin h3 { margin: 0 0 .5rem; }
-  .admin form { display: flex; flex-wrap: wrap; gap: .4rem; }
-  .admin form input[name="title"] { flex: 1 1 260px; }
-  .admin form input[name="icon"] { width: 150px; }
-  .pending-list { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .4rem; }
-  .pending-list li { display: flex; gap: .5rem; align-items: center; }
-  .pending-list li b { flex: 1; }
-  [hidden] { display: none !important; }
-  @media (max-width: 560px) {
-    .task { grid-template-columns: 40px 1fr; }
-    .task .acts { grid-column: 1 / -1; justify-content: flex-start; }
-  }
-  .task .edit { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
-  .task .edit input[name="title"] { flex: 1 1 240px; }
-  .task .edit input[name="icon"] { width: 140px; }
-  .iconprev { width: 32px; height: 32px; object-fit: contain; vertical-align: middle; }
-  .linkbtn { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; font-weight: 400; font-size: .85rem; }
-  .linkbtn:hover { background: none; color: #2b1d10; }
-  .offline { font-size: .85rem; color: #9b2c1f; }
-</style>
+<meta name="description" content="Lista de tareas del grupo en vivo.">
+<meta name="theme-color" content="#121010">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+
+<script src="sitio.js" defer></script>
+<script type="module" src="tareas.js"></script>
 </head>
 <body>
-<nav class="nav" aria-label="Mini-wiki">
-  <a class="home" href="index.html">⚑ Nuestra guía DST</a>
-  <a href="F-hoja-de-ruta.html">Hoja de ruta</a>
-  <a href="tareas.html" aria-current="page">Tareas en vivo</a>
-  <a href="D-por-que-me-mori.html">¿Por qué me morí?</a>
-  <a href="index.html#personajes">Personajes</a>
-</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11V6a1.5 1.5 0 013 0v4M10 10V4.5a1.5 1.5 0 013 0V10M13 10V5.5a1.5 1.5 0 013 0V11M16 11V8a1.5 1.5 0 013 0v6a7 7 0 01-7 7h-1a6 6 0 01-5-2.7L4 14.5a1.6 1.6 0 012.6-1.8L8 14"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 010 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></symbol>
+</svg>
+<header class="top"><a class="brand" href="index.html"><img src="img/torch.webp" alt="" loading="lazy">Nuestra guía</a></header>
 
-<article class="sheet">
-  <div class="who" id="who"></div>
-  <h1>Tareas en vivo</h1>
-  <p class="intro">Coge una tarea, hazla y márcala como hecha. Todos ven al momento quién está con qué.
-     Aquí solo hay <strong>tareas únicas</strong> (construir algo, encontrar algo, matar a un jefe), no las de todos los días.</p>
-
-  <section id="v-setup" class="card" hidden>
-    <strong>La lista todavía no está conectada.</strong>
-    <p>El líder tiene que poner la dirección del servidor en <code>tareas-config.js</code>.</p>
-  </section>
-
-  <section id="v-login" class="card" hidden>
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" id="tab-in" aria-selected="true">Entrar</button>
-      <button type="button" role="tab" id="tab-up" aria-selected="false">Crear cuenta</button>
+<button class="pause-btn" id="menu-btn" type="button" aria-haspopup="dialog" aria-controls="pause">
+  <span class="slot" aria-hidden="true"><img src="img/torch.webp" alt="" loading="lazy"></span>Menú <kbd aria-hidden="true">M</kbd>
+</button>
+<div class="peek" id="peek" inert>
+  <div class="peek-head"><b>¿A dónde vamos?</b><span>Clic para ver todo</span></div>
+  <nav class="peek-grid" aria-label="Atajos"><a href="index.html"><div class="slot"><img src="img/campfire.webp" alt="" loading="lazy"></div>Inicio</a><a href="tareas.html" aria-current="page"><div class="slot"><img src="img/drying-rack.webp" alt="" loading="lazy"></div>Tareas</a><a href="F-hoja-de-ruta.html"><div class="slot"><img src="img/shrouded-queen.webp" alt="" loading="lazy"></div>Ruta</a><a href="D-por-que-me-mori.html"><div class="slot"><img src="img/telltale-heart.webp" alt="" loading="lazy"></div>Me morí</a></nav>
+  <div class="peek-chars" aria-label="Fichas de personaje"><a href="E-ficha-wigfrid.html" title="Wigfrid"><img src="img/wigfrid-dst.webp" alt="Wigfrid" loading="lazy"></a><a href="E-ficha-wolfgang.html" title="Wolfgang"><img src="img/wolfgang-dst.webp" alt="Wolfgang" loading="lazy"></a><a href="E-ficha-winona.html" title="Winona"><img src="img/winona-dst.webp" alt="Winona" loading="lazy"></a><a href="E-ficha-wilson.html" title="Wilson"><img src="img/wilson-dst.webp" alt="Wilson" loading="lazy"></a><a href="E-ficha-warly.html" title="Warly"><img src="img/warly-dst.webp" alt="Warly" loading="lazy"></a><a href="E-ficha-woodie.html" title="Woodie"><img src="img/woodie-dst.webp" alt="Woodie" loading="lazy"></a><a href="E-ficha-wickerbottom.html" title="Wickerbottom"><img src="img/wickerbottom-dst.webp" alt="Wickerbottom" loading="lazy"></a></div>
+</div>
+<dialog class="pause" id="pause" aria-labelledby="pause-t">
+  <div class="pause-inner" id="pause-inner">
+    <div class="pause-top">
+      <h2 id="pause-t">¿A dónde vamos?</h2>
+      <form method="dialog"><button class="close-btn" aria-label="Cerrar menú"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></form>
     </div>
-    <form class="auth" id="f-auth" autocomplete="on">
-      <label>Nick
-        <input name="nick" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" autocomplete="username" autocapitalize="off" spellcheck="false">
-        <small>3-16 caracteres: letras, números o _ (sin espacios). Usa el mismo que en Discord.</small>
-      </label>
-      <label>Contraseña
-        <input name="pass" type="password" required minlength="6" autocomplete="current-password">
-        <small>Mínimo 6 caracteres. No uses la de tu correo.</small>
-      </label>
-      <label id="code-wrap" hidden>Código del grupo
-        <input name="code" maxlength="64" autocomplete="off" spellcheck="false">
-        <small>Te lo pasa el líder por Discord.</small>
-      </label>
-      <button type="submit" id="b-auth">Entrar</button>
-      <p class="msg" id="m-auth" role="status"></p>
-    </form>
-  </section>
+    <nav class="pause-grid" aria-label="Secciones"><a class="pause-card" href="index.html"><img src="img/campfire.webp" alt="" loading="lazy"><b>Inicio</b><span>La portada del grupo</span></a><a class="pause-card" href="tareas.html" aria-current="page"><img src="img/drying-rack.webp" alt="" loading="lazy"><b>Tareas en vivo</b><span>Qué toca hacer ahora</span></a><a class="pause-card" href="F-hoja-de-ruta.html"><img src="img/shrouded-queen.webp" alt="" loading="lazy"><b>Hoja de ruta</b><span>El camino hasta Charlie</span></a><a class="pause-card" href="D-por-que-me-mori.html"><img src="img/telltale-heart.webp" alt="" loading="lazy"><b>¿Por qué me morí?</b><span>Muertes típicas y qué hacer</span></a></nav>
+    <div>
+      <h3 style="font-size:1.4rem;margin-block-end:.7rem">Fichas de personaje</h3>
+      <nav class="pause-chars" aria-label="Fichas de personaje"><a href="E-ficha-wigfrid.html"><img src="img/wigfrid-dst.webp" alt="" loading="lazy">Wigfrid</a><a href="E-ficha-wolfgang.html"><img src="img/wolfgang-dst.webp" alt="" loading="lazy">Wolfgang</a><a href="E-ficha-winona.html"><img src="img/winona-dst.webp" alt="" loading="lazy">Winona</a><a href="E-ficha-wilson.html"><img src="img/wilson-dst.webp" alt="" loading="lazy">Wilson</a><a href="E-ficha-warly.html"><img src="img/warly-dst.webp" alt="" loading="lazy">Warly</a><a href="E-ficha-woodie.html"><img src="img/woodie-dst.webp" alt="" loading="lazy">Woodie</a><a href="E-ficha-wickerbottom.html"><img src="img/wickerbottom-dst.webp" alt="" loading="lazy">Wickerbottom</a></nav>
+    </div>
+  </div>
+</dialog>
+<nav class="dock" aria-label="Principal"><ul><li><a href="index.html"><div class="slot"><img src="img/campfire.webp" alt="" loading="lazy"></div><span>Inicio</span></a></li><li><a href="tareas.html" aria-current="page"><div class="slot"><img src="img/drying-rack.webp" alt="" loading="lazy"></div><span>Tareas</span></a></li><li><a href="F-hoja-de-ruta.html"><div class="slot"><img src="img/shrouded-queen.webp" alt="" loading="lazy"></div><span>Ruta</span></a></li><li><a href="D-por-que-me-mori.html"><div class="slot"><img src="img/telltale-heart.webp" alt="" loading="lazy"></div><span>Me morí</span></a></li><li><a href="index.html#personajes"><div class="slot"><img class="face" src="img/wilson-dst.webp" alt=""></div><span>Personajes</span></a></li></ul></nav>
+<main class="page">
 
-  <section id="v-pending" class="card" hidden>
-    <strong>Cuenta creada. Falta que el líder te apruebe.</strong>
-    <p>Avísale por Discord. En cuanto te apruebe, esta página se abre sola.</p>
-  </section>
+<nav class="crumbs" aria-label="Estás en"><a href="index.html">Inicio</a><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg><span aria-current="page">Tareas en vivo</span></nav>
+<section class="hero" style="grid-template-columns:1fr;padding-block-end:0" aria-labelledby="h-t">
+  <div>
+    <h1 id="h-t">Tareas en <em>vivo</em></h1>
+    <p class="lead">Coge una tarea, hazla y márcala como hecha. Todos ven al momento quién está con qué. Solo hay <strong>tareas únicas</strong>: construir algo, encontrar algo, matar a un jefe.</p>
+  </div>
+</section>
 
-  <section id="v-app" hidden>
-    <section id="v-admin" class="card admin" hidden>
-      <h3>Panel del líder</h3>
-      <p><strong>Pendientes de aprobar</strong></p>
-      <ul class="pending-list" id="pending"></ul>
-      <p><strong>Miembros</strong></p>
-      <ul class="pending-list" id="members"></ul>
-      <p><strong>Añadir tarea</strong> <small>(para editar, mover o borrar una tarea usa los botones ✏ ↑ ↓ 🗑 de la lista)</small></p>
-      <form id="f-add">
-        <select name="phase" aria-label="Fase"></select>
-        <input name="title" required maxlength="140" placeholder="Qué hay que hacer">
-        <input name="icon" pattern="[a-z0-9\-]{1,40}" placeholder="icono (opcional)" title="Nombre de una imagen de img/, sin .webp. Ej.: crock-pot">
-        <img class="iconprev" alt="" hidden>
-        <button type="submit">Añadir</button>
-      </form>
-      <p style="margin-top:.8rem"><button type="button" class="ghost small" id="b-seed" hidden>Cargar las tareas del plan</button></p>
-      <p class="msg" id="m-admin" role="status"></p>
-    </section>
+<section id="v-setup" class="panel" hidden><strong>La lista todavía no está conectada.</strong> <span class="muted">Falta la dirección del servidor en tareas-config.js.</span></section>
 
+<section id="v-login" class="panel auth-card" hidden aria-labelledby="h-login">
+  <h2 id="h-login" class="sr">Entrar</h2>
+  <div class="segmented" role="tablist" aria-label="Entrar o crear cuenta">
+    <button type="button" role="tab" id="tab-in" aria-selected="true">Entrar</button>
+    <button type="button" role="tab" id="tab-up" aria-selected="false">Crear cuenta</button>
+  </div>
+  <form id="f-auth" autocomplete="on">
+    <label class="field">Nick
+      <input name="nick" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" autocomplete="username" autocapitalize="off" spellcheck="false">
+      <small>3-16 caracteres: letras, números o _ (sin espacios). Usa el mismo que en Discord.</small>
+    </label>
+    <label class="field">Contraseña
+      <input name="pass" type="password" required minlength="6" autocomplete="current-password">
+      <small>Mínimo 6 caracteres. No uses la de tu correo.</small>
+    </label>
+    <label class="field" id="code-wrap" hidden>Código del grupo
+      <input name="code" maxlength="64" autocomplete="off" spellcheck="false">
+      <small>Te lo pasa el líder por Discord.</small>
+    </label>
+    <button class="btn primary" type="submit" id="b-auth">Entrar</button>
+    <p class="msg" id="m-auth" role="status"></p>
+  </form>
+</section>
+
+<section id="v-pending" class="panel callout" hidden><div class="slot lg"><img src="img/telltale-heart.webp" alt="" loading="lazy"></div><div><strong>Cuenta creada. Falta que el líder te apruebe.</strong><p class="muted">Avísale por Discord. En cuanto te apruebe, esta página se abre sola.</p></div></section>
+
+<section id="v-app" hidden>
+  <div class="panel" style="display:grid;gap:1rem">
     <div class="toolbar">
-      <div class="legend"><span class="l-free">Libre</span><span class="l-taken">Alguien está en ello</span><span class="l-done">Hecha</span></div>
-      <span class="offline" id="offline" hidden>Sin conexión, reintentando…</span>
-      <label><input type="checkbox" id="c-hide"> Ocultar las hechas</label>
+      <div class="who" id="who"></div>
+      <span class="muted" id="offline" hidden style="color:var(--bad);font-size:.85rem;font-weight:700">Sin conexión, reintentando…</span>
     </div>
-    <div id="list"><p>Cargando…</p></div>
-  </section>
+    <details class="panel leader" id="leader" hidden>
+      <summary><svg class="ic" aria-hidden="true" style="margin:0"><use href="#i-users"/></svg>Panel del líder <span class="count" id="pending-count" hidden></span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary>
+      <p class="label-tag" style="margin-block-start:1rem">Esperando aprobación</p>
+      <ul class="people" id="pending"></ul>
+      <p class="label-tag">Miembros</p>
+      <ul class="people" id="members"></ul>
+    </details>
+    <div class="toolbar">
+      <div class="chips" id="filters" aria-label="Filtrar tareas">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">Todas</button>
+        <button class="chip" type="button" data-f="mine" aria-pressed="false">Mis tareas</button>
+        <button class="chip" type="button" data-f="free" aria-pressed="false">Libres</button>
+      </div>
+      <div class="btn-row">
+        <label class="switch-row"><input type="checkbox" id="c-hide"> Ocultar hechas</label>
+        <button class="btn small secondary" type="button" id="b-new" hidden><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Nueva tarea</button>
+        <button class="btn small secondary" type="button" id="b-seed" hidden>Cargar las tareas del plan</button>
+      </div>
+    </div>
+  </div>
+  <div id="list" style="margin-block-start:1.2rem"><p class="empty">Cargando…</p></div>
+</section>
 
-  <footer>
-    <span>¿Has muerto? Mira <a href="D-por-que-me-mori.html">¿Por qué me morí?</a></span>
-    <span>Guía de fans, no oficial · Arte © Klei Entertainment</span>
-  </footer>
-</article>
-
-<script type="module">
-import { API_BASE } from "./tareas-config.js";
-
-const PHASES = [
-  "Preparación", "Asentamiento (otoño)", "Invierno", "Cuevas y Ruinas (primavera)",
-  "Verano", "Arsenal", "Cadena de sombra", "Jefe final"
-];
-const SEED = [
-  [1, "Encontrar el Oasis del desierto y marcarlo (será la base)", ""],
-  [1, "Marcar en el mapa el Pig King y la manada de Beefalo", "beefalo"],
-  [1, "Marcar las entradas a las cuevas (agujeros tapados)", "pickaxe"],
-  [1, "Marcar las esculturas de mármol (ajedrez)", "marble"],
-  [1, "Marcar el desierto de la Dragonfly (¡no acercarse!)", "dragonfly"],
-  [1, "Science Machine en la base", "science-machine"],
-  [1, "Alchemy Engine en la base", "alchemy-engine"],
-  [1, "2 Crock Pots en la base", "crock-pot"],
-  [1, "4 secaderos (Drying Racks)", "drying-rack"],
-  [1, "Trasplantar 10 matas de hierba a la base", "cut-grass"],
-  [1, "Trasplantar 10 arbolitos de ramas a la base", "twigs"],
-  [1, "Trasplantar 6 arbustos de bayas a la base", "berries"],
-  [1, "Cofres con cartel (Minisign) para ordenar la base", "log"],
-  [1, "Traer nidos de araña junto a la base", "silk"],
-  [1, "Winter Hat para cada jugador", "winter-hat"],
-  [1, "Thermal Stone para cada jugador", "thermal-stone"],
-  [1, "3 Telltale Hearts de reserva en un cofre", "telltale-heart"],
-  [1, "Ice Box con comida para 10 días de invierno", "ice-box"],
-  [1, "Lightning Rod en la base", "lightning-rod"],
-  [2, "3-5 Booster Shots en un cofre (quitan la penalización de revivir)", ""],
-  [2, "Derrotar a Deerclops (≈ día 31)", "deerclops"],
-  [2, "Entrar a las cuevas y marcar la entrada (con luz)", "torch"],
-  [2, "Umbrella para cada jugador antes del día 35", ""],
-  [2, "2 Lightning Rods más para la primavera", "lightning-rod"],
-  [3, "Base pequeña en las cuevas: fuego, cofre y Crock Pot", "crock-pot"],
-  [3, "Encontrar y marcar las Ruinas", "thulecite"],
-  [3, "Marcar el Atrium (portal antiguo)", ""],
-  [3, "Marcar la cueva de los murciélagos grandes", ""],
-  [3, "Marcar las Rocky Plains (llanuras de rocas)", "rocks"],
-  [3, "Marcar el bioma de barro (Muddy)", ""],
-  [3, "Juntar 16 Fossil Fragments", ""],
-  [3, "Reparar la Ancient Pseudoscience Station", "ancient-pseudoscience-station"],
-  [3, "Fabricar 2 Pick/Axe", "pick-axe"],
-  [3, "Shadow Pieces en Luna Nueva (Knight, Bishop y Rook)", "marble"],
-  [4, "Ice Flingomatic en la base antes del verano", ""],
-  [4, "Derrotar al Antlion", ""],
-  [4, "Derrotar a la Dragonfly", "dragonfly"],
-  [4, "Fabricar la Iridescent Gem", "iridescent-gem"],
-  [4, "Derrotar al Nightmare Werepig (Dreadstone)", ""],
-  [5, "Salt Box para la comida (el Bearger saquea los Ice Box)", ""],
-  [5, "Town Portals entre la base y las cuevas", ""],
-  [5, "Magiluminescence", "yellow-gem"],
-  [5, "2 Lazy Explorer", "orange-gem"],
-  [5, "Thulecite Crown y Suit para los que pelean", "thulecite"],
-  [5, "Construir el barco y llevar cuerda de sobra", "boat"],
-  [5, "Encontrar el remolino gigante del océano", "boat"],
-  [5, "2-4 Weather Pains", "down-feather"],
-  [5, "5 Telltale Hearts listos en un cofre", "telltale-heart"],
-  [6, "Derrotar al Ancient Guardian (Ancient Key)", ""],
-  [6, "Derrotar al Ancient Fuelweaver (¡guardar el Thurible!)", "ancient-fuelweaver"],
-  [6, "Entregar 5 Dreadstone a la mano (Beckoning Hand)", ""],
-  [6, "Conseguir la Keystone en el Sanctum", "iridescent-gem"],
-  [6, "Shadowcraft Plinth", ""],
-  [6, "Void Robe y Void Cowl para los que pelean", ""],
-  [7, "Blighted Rock Master → Claw", "rocks"],
-  [7, "Blighted Hound Batilisk → Larynx", "hound"],
-  [7, "Blighted Great Depths Worm → Guts", ""],
-  [7, "Derrotar a la Shrouded Queen y a la Umbral Abomination", "shrouded-queen"],
-];
-
-const $ = (id) => document.getElementById(id);
-const views = ["v-setup", "v-login", "v-pending", "v-app"];
-function show(id) { for (const v of views) $(v).hidden = v !== id; }
-function el(tag, props = {}, ...kids) {
-  const n = document.createElement(tag);
-  for (const [k, v] of Object.entries(props)) {
-    if (k === "class") n.className = v;
-    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
-    else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
-  }
-  for (const k of kids) if (k != null && k !== "") n.append(k);
-  return n;
-}
-const ICON_OK = /^[a-z0-9-]{1,40}$/;
-function slot(icon) {
-  if (!icon || !ICON_OK.test(icon)) return el("div", { class: "slot empty", "aria-hidden": "true" });
-  return el("div", { class: "slot" }, el("img", { src: `img/${icon}.webp`, alt: "" }));
-}
-function bindPreview(input, img) {
-  const upd = () => {
-    const v = input.value.trim();
-    img.hidden = !ICON_OK.test(v);
-    if (!img.hidden) img.src = `img/${v}.webp`;
-  };
-  img.onerror = () => { img.hidden = true; };
-  input.addEventListener("input", upd);
-  upd();
-}
-function phaseSelect(name, value) {
-  const s = el("select", { name, "aria-label": "Fase" },
-    ...PHASES.map((n, i) => el("option", { value: String(i) }, `F${i} · ${n}`)));
-  s.value = String(value);
-  return s;
-}
-
-// ── API ──
-const TOKEN_KEY = "dst_tareas_token";
-let token = localStorage.getItem(TOKEN_KEY);
-let gen = 0;            // cambia al salir: corta los bucles de sondeo antiguos
-let me = null;
-
-class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
-
-async function api(method, path, body) {
-  const headers = {};
-  if (token) headers.Authorization = `Bearer ${token}`;
-  if (body !== undefined) headers["Content-Type"] = "application/json";
-  const res = await fetch(`${API_BASE}/api/${path}`, {
-    method, headers, body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  let data = {};
-  try { data = await res.json(); } catch { /* sin cuerpo */ }
-  if (res.status === 401 && path !== "login") { logout(false); }
-  if (!res.ok) throw new HttpError(res.status, data.error || "No se pudo.");
-  return data;
-}
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-function setToken(t) {
-  token = t;
-  if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY);
-}
-
-async function logout(callServer = true) {
-  gen++;
-  if (callServer && token) api("POST", "logout").catch(() => {});
-  setToken(null);
-  me = null;
-  renderWho();
-  show("v-login");
-}
-
-if (!API_BASE) show("v-setup"); else boot();
-
-async function boot() {
-  if (!token) { show("v-login"); return; }
-  try {
-    const { me: m } = await api("GET", "me");
-    enter(m);
-  } catch {
-    if (token) { show("v-login"); $("m-auth").textContent = "No se pudo conectar con el servidor."; }
-  }
-}
-
-function enter(m) {
-  me = m;
-  const g = ++gen;
-  renderWho();
-  if (!m.approved) { show("v-pending"); waitApproval(g); return; }
-  show("v-app");
-  $("v-admin").hidden = !m.admin;
-  if (m.admin) setupAdmin();
-  pollLoop(g);
-}
-
-async function waitApproval(g) {
-  while (g === gen) {
-    await sleep(6000);
-    if (g !== gen) return;
-    try {
-      const { me: m } = await api("GET", "me");
-      if (m.approved) { enter(m); return; }
-    } catch { /* reintentar */ }
-  }
-}
-
-// ── entrar / crear cuenta ──
-let mode = "in";
-function setMode(m) {
-  mode = m;
-  $("tab-in").setAttribute("aria-selected", String(m === "in"));
-  $("tab-up").setAttribute("aria-selected", String(m === "up"));
-  $("code-wrap").hidden = m !== "up";
-  $("f-auth").code.required = m === "up";
-  $("f-auth").pass.autocomplete = m === "up" ? "new-password" : "current-password";
-  $("b-auth").textContent = m === "up" ? "Crear cuenta" : "Entrar";
-  $("m-auth").textContent = "";
-}
-$("tab-in").addEventListener("click", () => setMode("in"));
-$("tab-up").addEventListener("click", () => setMode("up"));
-
-$("f-auth").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const f = e.currentTarget;
-  const msg = $("m-auth");
-  msg.textContent = "";
-  $("b-auth").disabled = true;
-  try {
-    const body = { nick: f.nick.value.trim(), password: f.pass.value };
-    if (mode === "up") body.code = f.code.value.trim();
-    const r = await api("POST", mode === "up" ? "register" : "login", body);
-    setToken(r.token);
-    f.pass.value = "";
-    enter(r.me);
-  } catch (err) {
-    msg.textContent = err instanceof HttpError ? err.message : "No se pudo conectar con el servidor.";
-  } finally {
-    $("b-auth").disabled = false;
-  }
-});
-
-function renderWho() {
-  const w = $("who");
-  w.replaceChildren();
-  if (!me) return;
-  w.append("Conectado como ", el("b", {}, me.nick), me.admin ? " (líder)" : "",
-    el("button", { type: "button", class: "linkbtn", onclick: changeOwnPassword }, "Cambiar contraseña"),
-    el("button", { type: "button", class: "ghost small", onclick: () => logout() }, "Salir"));
-}
-
-async function changeOwnPassword() {
-  const old = prompt("Tu contraseña actual:");
-  if (old == null) return;
-  const nw = prompt("Contraseña nueva (mínimo 6 caracteres):");
-  if (nw == null) return;
-  try { await api("POST", "password", { old, new: nw }); alert("Contraseña cambiada."); }
-  catch (err) { alert(err.message); }
-}
-
-// ── lista en vivo (long-poll) ──
-let tasks = [];
-let members = [];
-let editingId = null;
-let dirty = false;
-
-async function pollLoop(g) {
-  let v = 0;
-  while (g === gen) {
-    try {
-      const r = await api("GET", `state?v=${v}`);
-      if (g !== gen) return;
-      $("offline").hidden = true;
-      v = r.v;
-      if (r.changed) {
-        tasks = r.tasks;
-        members = r.members || [];
-        if (r.me) {
-          const wasAdmin = me.admin;
-          me = r.me; renderWho();
-          if (me.admin !== wasAdmin) { enter(me); return; }
-        }
-        render();
-      }
-    } catch (err) {
-      if (g !== gen) return;
-      if (err instanceof HttpError && err.status === 403) { enter({ ...me, approved: false }); return; }
-      $("offline").hidden = false;
-      await sleep(4000);
-    }
-  }
-}
-
-function render() {
-  if (editingId !== null) { dirty = true; return; }   // no pisar lo que el líder está escribiendo
-  renderTasks();
-  if (me.admin) { renderMembers(); $("b-seed").hidden = tasks.length > 0; }
-}
-
-$("c-hide").addEventListener("change", (e) => $("list").classList.toggle("hide-done", e.target.checked));
-
-async function act(id, what) {
-  try { await api("POST", `tasks/${id}/${what}`); }
-  catch (err) { alert(err.message); }
-}
-
-function renderTasks() {
-  const byPhase = new Map();
-  for (const t of tasks) {
-    if (!byPhase.has(t.phase)) byPhase.set(t.phase, []);
-    byPhase.get(t.phase).push(t);
-  }
-  const out = [];
-  for (const p of [...byPhase.keys()].sort((a, b) => a - b)) {
-    const list = byPhase.get(p);
-    const done = list.filter((t) => t.status === "done").length;
-    const ul = el("ul", { class: "tasks" });
-    list.forEach((t, i) => ul.append(taskItem(t, i === 0, i === list.length - 1)));
-    out.push(el("section", { class: "phase" },
-      el("h2", {}, `F${p} · ${PHASES[p] ?? ""}`, el("small", {}, `${done}/${list.length} hechas`)), ul));
-  }
-  if (!out.length) out.push(el("p", {}, me.admin ? "No hay tareas. Usa «Cargar las tareas del plan» en el panel del líder." : "Todavía no hay tareas."));
-  $("list").replaceChildren(...out);
-}
-
-function taskItem(t, first, last) {
-  const mine = t.byId === me.id;
-  const B = (label, onclick, cls = "small", extra = {}) => el("button", { type: "button", class: cls, onclick, ...extra }, label);
-  const acts = el("div", { class: "acts" });
-  let state;
-  if (t.status === "free") {
-    state = "Libre";
-    acts.append(B("Me la quedo", () => act(t.id, "take")));
-  } else if (t.status === "taken") {
-    state = mine ? "Estás tú con ella" : `${t.by ?? "Alguien"} está con ella`;
-    if (mine || me.admin) acts.append(B("✓ Hecha", () => act(t.id, "done")), B("Soltar", () => act(t.id, "release"), "ghost small"));
-  } else {
-    state = `Hecha por ${t.by ?? "alguien"}`;
-    if (mine || me.admin) acts.append(B("Deshacer", () => act(t.id, "release"), "ghost small"));
-  }
-  const li = el("li", { class: `task ${t.status}${mine ? " mine" : ""}` },
-    slot(t.icon),
-    el("div", {}, el("div", { class: "t" }, t.title), el("div", { class: "s" }, state)),
-    acts);
-
-  if (me.admin) {
-    const mv = (dir) => api("POST", `tasks/${t.id}/move`, { dir }).catch((e) => alert(e.message));
-    acts.append(
-      B("✏", () => { editingId = t.id; renderTasks(); }, "ghost small", { title: "Editar", "aria-label": "Editar tarea" }),
-      B("↑", () => mv(-1), "ghost small", { title: "Subir", "aria-label": "Subir", disabled: first }),
-      B("↓", () => mv(1), "ghost small", { title: "Bajar", "aria-label": "Bajar", disabled: last }),
-      B("🗑", async () => {
-        if (!confirm(`¿Borrar «${t.title}»?`)) return;
-        try { await api("DELETE", `tasks/${t.id}`); } catch (e) { alert(e.message); }
-      }, "ghost small", { title: "Borrar", "aria-label": "Borrar tarea" }));
-    if (editingId === t.id) li.append(editForm(t));
-  }
-  return li;
-}
-
-function editForm(t) {
-  const title = el("input", { name: "title", required: true, maxlength: "140", value: t.title, "aria-label": "Texto" });
-  const icon = el("input", { name: "icon", pattern: "[a-z0-9\\-]{1,40}", value: t.icon || "", placeholder: "icono", "aria-label": "Icono" });
-  const prev = el("img", { class: "iconprev", alt: "" });
-  bindPreview(icon, prev);
-  const close = () => { editingId = null; dirty = false; render(); };
-  const f = el("form", { class: "edit" }, phaseSelect("phase", t.phase), title, icon, prev,
-    el("button", { type: "submit", class: "small" }, "Guardar"),
-    el("button", { type: "button", class: "ghost small", onclick: close }, "Cancelar"));
-  f.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    try {
-      await api("PATCH", `tasks/${t.id}`, { title: title.value, icon: icon.value.trim(), phase: Number(f.phase.value) });
-      close();
-    } catch (err) { alert(err.message); }
-  });
-  queueMicrotask(() => title.focus());
-  return f;
-}
-
-// ── panel del líder ──
-let adminReady = false;
-function setupAdmin() {
-  if (adminReady) return;
-  adminReady = true;
-  const f = $("f-add");
-  f.phase.replaceWith(phaseSelect("phase", 1));
-  bindPreview(f.icon, f.querySelector(".iconprev"));
-  f.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const m = $("m-admin");
-    try {
-      await api("POST", "tasks", { title: f.title.value, phase: Number(f.phase.value), icon: f.icon.value.trim() });
-      f.title.value = ""; f.icon.value = ""; f.icon.dispatchEvent(new Event("input"));
-      m.className = "msg ok"; m.textContent = "Tarea añadida.";
-    } catch (err) { m.className = "msg"; m.textContent = err.message; }
-  });
-  $("b-seed").addEventListener("click", async () => {
-    if (!confirm(`Se cargarán ${SEED.length} tareas del plan. ¿Seguro?`)) return;
-    try { await api("POST", "tasks/seed", { tasks: SEED }); }
-    catch (err) { $("m-admin").textContent = err.message; }
-  });
-}
-
-function renderMembers() {
-  const pend = members.filter((m) => !m.approved);
-  const ok = members.filter((m) => m.approved);
-  const B = (label, onclick, cls = "small") => el("button", { type: "button", class: cls, onclick }, label);
-  const call = (method, path, body) => api(method, path, body).catch((e) => alert(e.message));
-  $("pending").replaceChildren(...(pend.length ? pend.map((m) => el("li", {},
-    el("b", {}, m.nick),
-    B("Aprobar", () => call("POST", `members/${m.id}/approve`)),
-    B("Rechazar", () => { if (confirm(`¿Rechazar a ${m.nick}?`)) call("DELETE", `members/${m.id}`); }, "ghost small")
-  )) : [el("li", {}, "Nadie esperando.")]));
-  $("members").replaceChildren(...ok.map((m) => el("li", {},
-    el("b", {}, m.nick + (m.admin ? " (líder)" : "")),
-    B("Nueva contraseña", async () => {
-      const pw = prompt(`Contraseña nueva para ${m.nick} (mínimo 6). Pásasela por Discord:`);
-      if (pw) { await call("POST", `members/${m.id}/password`, { password: pw }); }
-    }, "ghost small"),
-    m.id === me.id ? null : B("Quitar", () => { if (confirm(`¿Quitar a ${m.nick} del grupo?`)) call("DELETE", `members/${m.id}`); }, "ghost small")
-  )));
-}
-</script>
+<dialog class="box" id="d-task" aria-labelledby="d-task-t">
+  <form method="dialog" id="f-task">
+    <h3 id="d-task-t">Nueva tarea</h3>
+    <label class="field">Qué hay que hacer<input name="title" required maxlength="140"></label>
+    <label class="field">Fase<select name="phase"></select></label>
+    <div class="field-row">
+      <label class="field">Icono <small>(opcional, nombre de una imagen; ej.: crock-pot)</small><input name="icon" pattern="[a-z0-9\-]{1,40}" autocapitalize="off" spellcheck="false"></label>
+      <div class="slot iconprev" aria-hidden="true"><img alt="" hidden></div>
+    </div>
+    <div class="btn-row"><button class="btn secondary" value="cancel" formnovalidate>Cancelar</button><button class="btn primary" value="ok">Guardar</button></div>
+  </form>
+</dialog>
+<dialog class="box" id="d-confirm" aria-labelledby="d-confirm-t">
+  <form method="dialog">
+    <h3 id="d-confirm-t"></h3><p class="muted" id="d-confirm-p"></p>
+    <div class="btn-row"><button class="btn secondary" value="cancel" autofocus>Cancelar</button><button class="btn danger" value="ok" id="d-confirm-ok">Borrar</button></div>
+  </form>
+</dialog>
+<dialog class="box" id="d-pass" aria-labelledby="d-pass-t">
+  <form method="dialog" id="f-pass">
+    <h3 id="d-pass-t">Cambiar contraseña</h3>
+    <p class="muted" id="d-pass-p"></p>
+    <label class="field" id="old-wrap">Contraseña actual<input name="old" type="password" autocomplete="current-password"></label>
+    <label class="field">Contraseña nueva<input name="new" type="password" required minlength="6" autocomplete="new-password"><small>Mínimo 6 caracteres.</small></label>
+    <div class="btn-row"><button class="btn secondary" value="cancel" formnovalidate>Cancelar</button><button class="btn primary" value="ok">Guardar</button></div>
+  </form>
+</dialog>
+</main>
+<footer class="site-foot">
+  <span>Guía de fans, no oficial · Arte © Klei Entertainment</span>
+  <span>Versión del juego oct-2026</span>
+</footer>
 </body>
 </html>

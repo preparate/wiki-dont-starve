@@ -1,0 +1,476 @@
+/* Tareas en vivo · habla con el servidor del grupo (tareas-config.js). */
+import { API_BASE } from "./tareas-config.js";
+
+const PHASES = [
+  "Preparación", "Asentamiento (otoño)", "Invierno", "Cuevas y Ruinas (primavera)",
+  "Verano", "Arsenal", "Cadena de sombra", "Jefe final",
+];
+const PHASE_ICONS = ["science-machine", "campfire", "deerclops", "thulecite", "dragonfly", "pick-axe", "ancient-fuelweaver", "shrouded-queen"];
+const SEED = [
+  [1, "Encontrar el Oasis del desierto y marcarlo (será la base)", ""],
+  [1, "Marcar en el mapa el Pig King y la manada de Beefalo", "beefalo"],
+  [1, "Marcar las entradas a las cuevas (agujeros tapados)", "pickaxe"],
+  [1, "Marcar las esculturas de mármol (ajedrez)", "marble"],
+  [1, "Marcar el desierto de la Dragonfly (¡no acercarse!)", "dragonfly"],
+  [1, "Science Machine en la base", "science-machine"],
+  [1, "Alchemy Engine en la base", "alchemy-engine"],
+  [1, "2 Crock Pots en la base", "crock-pot"],
+  [1, "4 secaderos (Drying Racks)", "drying-rack"],
+  [1, "Trasplantar 10 matas de hierba a la base", "cut-grass"],
+  [1, "Trasplantar 10 arbolitos de ramas a la base", "twigs"],
+  [1, "Trasplantar 6 arbustos de bayas a la base", "berries"],
+  [1, "Cofres con cartel (Minisign) para ordenar la base", "log"],
+  [1, "Traer nidos de araña junto a la base", "silk"],
+  [1, "Winter Hat para cada jugador", "winter-hat"],
+  [1, "Thermal Stone para cada jugador", "thermal-stone"],
+  [1, "3 Telltale Hearts de reserva en un cofre", "telltale-heart"],
+  [1, "Ice Box con comida para 10 días de invierno", "ice-box"],
+  [1, "Lightning Rod en la base", "lightning-rod"],
+  [2, "3-5 Booster Shots en un cofre (quitan la penalización de revivir)", "booster-shot"],
+  [2, "Derrotar a Deerclops (≈ día 31)", "deerclops"],
+  [2, "Entrar a las cuevas y marcar la entrada (con luz)", "torch"],
+  [2, "Umbrella para cada jugador antes del día 35", "umbrella"],
+  [2, "2 Lightning Rods más para la primavera", "lightning-rod"],
+  [3, "Base pequeña en las cuevas: fuego, cofre y Crock Pot", "crock-pot"],
+  [3, "Encontrar y marcar las Ruinas", "thulecite"],
+  [3, "Marcar el Atrium (portal antiguo)", ""],
+  [3, "Marcar la cueva de los murciélagos grandes", ""],
+  [3, "Marcar las Rocky Plains (llanuras de rocas)", "rocks"],
+  [3, "Marcar el bioma de barro (Muddy)", ""],
+  [3, "Juntar 16 Fossil Fragments", ""],
+  [3, "Reparar la Ancient Pseudoscience Station", "ancient-pseudoscience-station"],
+  [3, "Fabricar 2 Pick/Axe", "pick-axe"],
+  [3, "Shadow Pieces en Luna Nueva (Knight, Bishop y Rook)", "marble"],
+  [4, "Ice Flingomatic en la base antes del verano", "ice-flingomatic"],
+  [4, "Derrotar al Antlion", "antlion"],
+  [4, "Derrotar a la Dragonfly", "dragonfly"],
+  [4, "Fabricar la Iridescent Gem", "iridescent-gem"],
+  [4, "Derrotar al Nightmare Werepig (Dreadstone)", ""],
+  [5, "Salt Box para la comida (el Bearger saquea los Ice Box)", "bearger"],
+  [5, "Town Portals entre la base y las cuevas", ""],
+  [5, "Magiluminescence", "yellow-gem"],
+  [5, "2 Lazy Explorer", "orange-gem"],
+  [5, "Thulecite Crown y Suit para los que pelean", "thulecite"],
+  [5, "Construir el barco y llevar cuerda de sobra", "boat"],
+  [5, "Encontrar el remolino gigante del océano", "boat"],
+  [5, "2-4 Weather Pains", "down-feather"],
+  [5, "5 Telltale Hearts listos en un cofre", "telltale-heart"],
+  [6, "Derrotar al Ancient Guardian (Ancient Key)", "ancient-key"],
+  [6, "Derrotar al Ancient Fuelweaver (¡guardar el Thurible!)", "ancient-fuelweaver"],
+  [6, "Entregar 5 Dreadstone a la mano (Beckoning Hand)", ""],
+  [6, "Conseguir la Keystone en el Sanctum", "iridescent-gem"],
+  [6, "Shadowcraft Plinth", ""],
+  [6, "Void Robe y Void Cowl para los que pelean", ""],
+  [7, "Blighted Rock Master → Claw", "rock-lobster"],
+  [7, "Blighted Hound Batilisk → Larynx", "hound"],
+  [7, "Blighted Great Depths Worm → Guts", "depths-worm"],
+  [7, "Derrotar a la Shrouded Queen y a la Umbral Abomination", "shrouded-queen"],
+];
+
+/* ───────────── utilidades ───────────── */
+const $ = (id) => document.getElementById(id);
+const toast = (m, k) => (window.toast ? window.toast(m, k) : console.log(m));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const ICON_OK = /^[a-z0-9-]{1,40}$/;
+
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") n.className = v;
+    else if (k === "style") n.style.cssText = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids) if (c != null && c !== false && c !== "") n.append(c);
+  return n;
+}
+const svg = (name) => {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("class", "ic"); s.setAttribute("aria-hidden", "true");
+  const u = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  u.setAttribute("href", `#i-${name}`); s.append(u);
+  return s;
+};
+function slot(icon, cls = "") {
+  if (!icon || !ICON_OK.test(icon)) return el("div", { class: `slot empty ${cls}`, "aria-hidden": "true" });
+  const img = el("img", { src: `img/${icon}.webp`, alt: "", loading: "lazy" });
+  const s = el("div", { class: `slot ${cls}`, "aria-hidden": "true" }, img);
+  img.onerror = () => { s.className = `slot empty ${cls}`; img.remove(); };
+  return s;
+}
+
+/* ───────────── API ───────────── */
+const TOKEN_KEY = "dst_tareas_token";
+let token = localStorage.getItem(TOKEN_KEY);
+let gen = 0;          // cambia al salir: corta los bucles de sondeo antiguos
+let me = null;
+
+class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
+
+async function api(method, path, body) {
+  const headers = {};
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const res = await fetch(`${API_BASE}/api/${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+  let data = {};
+  try { data = await res.json(); } catch { /* sin cuerpo */ }
+  if (res.status === 401 && path !== "login" && path !== "password") logout(false);
+  if (!res.ok) throw new HttpError(res.status, data.error || "No se pudo.");
+  return data;
+}
+/* Acción con aviso: si falla, sale un aviso rojo en vez de un alert. */
+const run = (method, path, body, ok) =>
+  api(method, path, body).then(() => { if (ok) toast(ok); return true; })
+    .catch((e) => { toast(e instanceof HttpError ? e.message : "Sin conexión con el servidor.", "bad"); return false; });
+
+function setToken(t) {
+  token = t;
+  if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY);
+}
+
+/* ───────────── vistas ───────────── */
+const VIEWS = ["v-setup", "v-login", "v-pending", "v-app"];
+const show = (id) => { for (const v of VIEWS) $(v).hidden = v !== id; };
+
+async function logout(callServer = true) {
+  gen++;
+  if (callServer && token) api("POST", "logout").catch(() => {});
+  setToken(null);
+  me = null;
+  renderWho();
+  show("v-login");
+}
+
+if (!API_BASE) show("v-setup"); else boot();
+
+async function boot() {
+  if (!token) { show("v-login"); return; }
+  try {
+    const { me: m } = await api("GET", "me");
+    enter(m);
+  } catch {
+    if (token) { show("v-login"); $("m-auth").textContent = "No se pudo conectar con el servidor."; }
+  }
+}
+
+function enter(m) {
+  me = m;
+  const g = ++gen;
+  renderWho();
+  if (!m.approved) { show("v-pending"); waitApproval(g); return; }
+  show("v-app");
+  $("leader").hidden = !m.admin;
+  $("b-new").hidden = !m.admin;
+  pollLoop(g);
+}
+
+async function waitApproval(g) {
+  while (g === gen) {
+    await sleep(6000);
+    if (g !== gen) return;
+    try {
+      const { me: m } = await api("GET", "me");
+      if (m.approved) { enter(m); toast("¡Ya estás dentro!"); return; }
+    } catch { /* reintentar */ }
+  }
+}
+
+/* ───────────── entrar / crear cuenta ───────────── */
+let mode = "in";
+function setMode(m) {
+  mode = m;
+  $("tab-in").setAttribute("aria-selected", String(m === "in"));
+  $("tab-up").setAttribute("aria-selected", String(m === "up"));
+  const f = $("f-auth");
+  $("code-wrap").hidden = m !== "up";
+  f.code.required = m === "up";
+  f.pass.autocomplete = m === "up" ? "new-password" : "current-password";
+  $("b-auth").textContent = m === "up" ? "Crear cuenta" : "Entrar";
+  $("m-auth").textContent = "";
+}
+$("tab-in").addEventListener("click", () => setMode("in"));
+$("tab-up").addEventListener("click", () => setMode("up"));
+
+$("f-auth").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  const msg = $("m-auth");
+  msg.textContent = "";
+  $("b-auth").disabled = true;
+  try {
+    const body = { nick: f.nick.value.trim(), password: f.pass.value };
+    if (mode === "up") body.code = f.code.value.trim();
+    const r = await api("POST", mode === "up" ? "register" : "login", body);
+    setToken(r.token);
+    f.pass.value = "";
+    enter(r.me);
+  } catch (err) {
+    msg.textContent = err instanceof HttpError ? err.message : "No se pudo conectar con el servidor.";
+  } finally {
+    $("b-auth").disabled = false;
+  }
+});
+
+function renderWho() {
+  const w = $("who");
+  w.replaceChildren();
+  if (!me) return;
+  w.append(
+    el("span", {}, "Conectado como ", el("b", {}, me.nick), me.admin ? " · líder" : ""),
+    el("button", { type: "button", class: "btn small secondary", onclick: () => askPassword(null) }, svg("key"), "Contraseña"),
+    el("button", { type: "button", class: "btn small secondary", onclick: () => logout() }, svg("logout"), "Salir"),
+  );
+}
+
+/* ───────────── diálogos ───────────── */
+function confirmBox(title, text, okLabel = "Borrar", danger = true) {
+  const d = $("d-confirm");
+  $("d-confirm-t").textContent = title;
+  $("d-confirm-p").textContent = text;
+  const ok = $("d-confirm-ok");
+  ok.textContent = okLabel;
+  ok.className = `btn ${danger ? "danger" : "primary"}`;
+  d.returnValue = "";
+  d.showModal();
+  return new Promise((res) => d.addEventListener("close", () => res(d.returnValue === "ok"), { once: true }));
+}
+
+/* Contraseña: target null = la mía; un miembro = el líder le pone una nueva. */
+let passTarget = null;
+function askPassword(member) {
+  passTarget = member;
+  const f = $("f-pass");
+  f.reset();
+  $("d-pass-t").textContent = member ? `Contraseña nueva para ${member.nick}` : "Cambiar tu contraseña";
+  $("d-pass-p").textContent = member ? "Se cerrará su sesión en todos lados. Pásale la nueva por Discord." : "";
+  $("d-pass-p").hidden = !member;
+  $("old-wrap").hidden = !!member;
+  f.old.required = !member;
+  $("d-pass").showModal();
+}
+$("f-pass").addEventListener("submit", async (e) => {
+  if (e.submitter?.value !== "ok") return;
+  e.preventDefault();
+  const f = e.currentTarget;
+  const ok = passTarget
+    ? await run("POST", `members/${passTarget.id}/password`, { password: f.new.value }, `Contraseña de ${passTarget.nick} cambiada.`)
+    : await run("POST", "password", { old: f.old.value, new: f.new.value }, "Contraseña cambiada.");
+  if (ok) $("d-pass").close();
+});
+
+/* Nueva tarea / editar tarea (solo líder) */
+let editing = null;
+const fTask = $("f-task");
+fTask.phase.append(...PHASES.map((n, i) => el("option", { value: String(i) }, `F${i} · ${n}`)));
+const prevImg = fTask.querySelector(".iconprev img");
+const updPrev = () => {
+  const v = fTask.icon.value.trim();
+  prevImg.hidden = !ICON_OK.test(v);
+  if (!prevImg.hidden) prevImg.src = `img/${v}.webp`;
+};
+prevImg.onerror = () => { prevImg.hidden = true; };
+fTask.icon.addEventListener("input", updPrev);
+
+function openTask(t) {
+  editing = t;
+  fTask.reset();
+  $("d-task-t").textContent = t ? "Editar tarea" : "Nueva tarea";
+  fTask.title.value = t?.title ?? "";
+  fTask.phase.value = String(t?.phase ?? lastPhase);
+  fTask.icon.value = t?.icon ?? "";
+  updPrev();
+  $("d-task").showModal();
+}
+let lastPhase = 1;
+$("b-new").addEventListener("click", () => openTask(null));
+fTask.addEventListener("submit", async (e) => {
+  if (e.submitter?.value !== "ok") return;
+  e.preventDefault();
+  const body = { title: fTask.title.value.trim(), phase: Number(fTask.phase.value), icon: fTask.icon.value.trim() };
+  lastPhase = body.phase;
+  const ok = editing
+    ? await run("PATCH", `tasks/${editing.id}`, body, "Tarea guardada.")
+    : await run("POST", "tasks", body, "Tarea añadida.");
+  if (ok) $("d-task").close();
+});
+
+$("b-seed").addEventListener("click", async () => {
+  if (!await confirmBox("Cargar las tareas del plan", `Se añadirán ${SEED.length} tareas, repartidas por fases.`, "Cargar", false)) return;
+  run("POST", "tasks/seed", { tasks: SEED }, "Tareas cargadas.");
+});
+
+/* ───────────── filtros (se recuerdan en este navegador) ───────────── */
+let filter = localStorage.getItem("dst_tareas_filtro") || "all";
+const hideBox = $("c-hide");
+hideBox.checked = localStorage.getItem("dst_tareas_ocultar") === "1";
+function syncFilters() {
+  for (const c of $("filters").querySelectorAll(".chip")) c.setAttribute("aria-pressed", String(c.dataset.f === filter));
+  $("list").classList.toggle("hide-done", hideBox.checked);
+}
+$("filters").addEventListener("click", (e) => {
+  const c = e.target.closest(".chip");
+  if (!c) return;
+  filter = c.dataset.f;
+  localStorage.setItem("dst_tareas_filtro", filter);
+  syncFilters(); renderTasks();
+});
+hideBox.addEventListener("change", () => {
+  localStorage.setItem("dst_tareas_ocultar", hideBox.checked ? "1" : "0");
+  syncFilters(); renderTasks();
+});
+syncFilters();
+
+/* ───────────── lista en vivo (long-poll) ───────────── */
+let tasks = [];
+let members = [];
+let dirty = false;
+
+async function pollLoop(g) {
+  let v = 0;
+  while (g === gen) {
+    try {
+      const r = await api("GET", `state?v=${v}`);
+      if (g !== gen) return;
+      $("offline").hidden = true;
+      v = r.v;
+      if (r.changed) {
+        tasks = r.tasks;
+        members = r.members || [];
+        if (r.me) {
+          const wasAdmin = me.admin;
+          me = r.me; renderWho();
+          if (me.admin !== wasAdmin) { enter(me); return; }
+        }
+        render();
+      }
+    } catch (err) {
+      if (g !== gen) return;
+      if (err instanceof HttpError && err.status === 403) { enter({ ...me, approved: false }); return; }
+      $("offline").hidden = false;
+      await sleep(4000);
+    }
+  }
+}
+
+/* Si hay un menú «⋯» o un diálogo abierto, esperamos: no movemos nada bajo el dedo. */
+const busy = () => document.querySelector(".more-panel:popover-open, dialog.box[open]");
+function render() {
+  if (busy()) { dirty = true; return; }
+  dirty = false;
+  renderTasks();
+  if (me.admin) { renderMembers(); $("b-seed").hidden = tasks.length > 0; }
+}
+const later = () => { if (dirty) setTimeout(render, 0); };
+document.addEventListener("toggle", (e) => { if (e.target.classList?.contains("more-panel") && e.newState === "closed") later(); }, true);
+for (const d of document.querySelectorAll("dialog.box")) d.addEventListener("close", later);
+
+function statusBadge(t, mine) {
+  if (t.status === "free") return el("span", { class: "badge free" }, "Libre");
+  if (t.status === "taken") return el("span", { class: "badge taken" }, mine ? "Estás tú con ella" : `${t.by ?? "Alguien"} está con ella`);
+  return el("span", { class: "badge done" }, `Hecha por ${t.by ?? "alguien"}`);
+}
+
+function renderTasks() {
+  if (!me) return;
+  const byPhase = new Map();
+  for (const t of tasks) {
+    if (!byPhase.has(t.phase)) byPhase.set(t.phase, []);
+    byPhase.get(t.phase).push(t);
+  }
+  const out = [];
+  for (const p of [...byPhase.keys()].sort((a, b) => a - b)) {
+    const all = byPhase.get(p);
+    const done = all.filter((t) => t.status === "done").length;
+    const visible = all.filter((t) =>
+      (filter === "all" || (filter === "mine" ? t.byId === me.id : t.status === "free")) &&
+      !(hideBox.checked && t.status === "done"));
+    if (!visible.length) continue;
+    const pct = Math.round((done / all.length) * 100);
+    out.push(el("section", { class: "phase-block", "aria-labelledby": `ph-${p}` },
+      el("div", { class: "phase-head" },
+        el("div", { style: "display:flex;align-items:center;gap:.7rem" }, slot(PHASE_ICONS[p], "sm"), el("h2", { id: `ph-${p}` }, `F${p} · ${PHASES[p] ?? ""}`)),
+        el("div", { class: "meta" }, `${done}/${all.length} hechas`,
+          el("div", { class: "bar", role: "img", "aria-label": `${pct} % hecho` }, el("i", { style: `--p:${pct}%` })))),
+      el("ul", { class: "tasks" }, ...visible.map((t) => taskItem(t, all.indexOf(t), all.length)))));
+  }
+  if (!out.length) {
+    const msg = !tasks.length
+      ? (me.admin ? "No hay tareas todavía. Pulsa «Cargar las tareas del plan» arriba." : "Todavía no hay tareas. El líder las cargará pronto.")
+      : filter === "mine" ? "No tienes ninguna tarea. Mira las libres y quédate una."
+      : filter === "free" ? "No queda ninguna tarea libre. ¡Buen trabajo!"
+      : "No hay nada que mostrar con este filtro.";
+    out.push(el("p", { class: "empty" }, msg));
+  }
+  $("list").replaceChildren(...out);
+}
+
+function taskItem(t, idx, count) {
+  const mine = t.byId === me.id;
+  const canOwn = mine || me.admin;
+  const act = (what, ok) => run("POST", `tasks/${t.id}/${what}`, undefined, ok);
+
+  let main = el("span");
+  if (t.status === "free") {
+    main = el("button", { type: "button", class: "btn small primary main-act", onclick: () => act("take", "Es tuya. ¡A por ella!") }, svg("hand"), "Me la quedo");
+  } else if (t.status === "taken" && canOwn) {
+    main = el("button", { type: "button", class: "btn small primary main-act", onclick: () => act("done", "¡Hecha!") }, svg("check"), "Hecha");
+  }
+
+  /* Menú «⋯»: botones dentro de un popover, sin role=menu. */
+  const items = [];
+  const item = (icon, label, fn, extra = {}) => el("button", { type: "button", ...extra, onclick: (e) => { e.currentTarget.closest(".more-panel").hidePopover(); fn(); } }, svg(icon), label);
+  if (t.status === "free") items.push(item("check", "Marcar como hecha", () => act("done", "¡Hecha!")));
+  if (t.status === "taken" && canOwn) items.push(item("undo", "Soltar (que la coja otro)", () => act("release", "Tarea libre otra vez.")));
+  if (t.status === "done" && canOwn) items.push(item("undo", "Deshacer (no estaba hecha)", () => act("release", "Vuelve a estar libre.")));
+  if (me.admin) {
+    if (items.length) items.push(el("hr"));
+    const mv = (dir) => run("POST", `tasks/${t.id}/move`, { dir });
+    items.push(
+      item("edit", "Editar", () => openTask(t)),
+      item("up", "Subir", () => mv(-1), { disabled: idx === 0 }),
+      item("down", "Bajar", () => mv(1), { disabled: idx === count - 1 }),
+      el("hr"),
+      item("trash", "Borrar…", async () => {
+        if (await confirmBox("¿Borrar esta tarea?", `«${t.title}» desaparece para todos.`)) run("DELETE", `tasks/${t.id}`, undefined, "Tarea borrada.");
+      }, { class: "danger" }),
+    );
+  }
+  let more = el("span");
+  if (items.length) {
+    const id = `more-${t.id}`;
+    const panel = el("div", { class: "more-panel", id, popover: "auto", style: `position-anchor:--m${t.id}` }, ...items);
+    const trigger = el("button", { type: "button", class: "icon-btn more", popovertarget: id, "aria-label": `Más opciones: ${t.title}`, style: `anchor-name:--m${t.id}` }, svg("more"));
+    more = el("div", { class: "more" }, trigger, panel);
+  }
+
+  return el("li", { class: `task ${t.status}${mine && t.status === "taken" ? " mine" : ""}` },
+    slot(t.icon, "sm"),
+    el("div", { class: "info" }, el("span", { class: "t" }, t.title), statusBadge(t, mine)),
+    main, more);
+}
+
+/* ───────────── panel del líder ───────────── */
+function renderMembers() {
+  const pend = members.filter((m) => !m.approved);
+  const ok = members.filter((m) => m.approved);
+  const count = $("pending-count");
+  count.hidden = !pend.length;
+  count.textContent = pend.length ? `${pend.length} esperando` : "";
+  if (pend.length) $("leader").open = true;
+
+  $("pending").replaceChildren(...(pend.length ? pend.map((m) => el("li", {},
+    el("b", {}, m.nick),
+    el("button", { type: "button", class: "btn small primary", onclick: () => run("POST", `members/${m.id}/approve`, undefined, `${m.nick} aprobado.`) }, svg("check"), "Aprobar"),
+    el("button", { type: "button", class: "btn small secondary", onclick: async () => {
+      if (await confirmBox(`¿Rechazar a ${m.nick}?`, "Se borra su cuenta. Si era alguien del grupo, puede volver a registrarse.", "Rechazar")) run("DELETE", `members/${m.id}`, undefined, "Rechazado.");
+    } }, "Rechazar"),
+  )) : [el("li", { class: "muted" }, "Nadie esperando.")]));
+
+  $("members").replaceChildren(...ok.map((m) => el("li", {},
+    el("b", {}, m.nick, m.admin ? el("span", { class: "muted" }, " · líder") : ""),
+    el("button", { type: "button", class: "btn small secondary", onclick: () => askPassword(m) }, svg("key"), "Nueva contraseña"),
+    m.id === me.id ? null : el("button", { type: "button", class: "btn small secondary", onclick: async () => {
+      if (await confirmBox(`¿Quitar a ${m.nick} del grupo?`, "Sus tareas en curso quedan libres.", "Quitar")) run("DELETE", `members/${m.id}`, undefined, `${m.nick} ya no está en el grupo.`);
+    } }, "Quitar"),
+  )));
+}

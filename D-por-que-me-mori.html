@@ -3,390 +3,244 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¿Por qué me morí? — Guía rápida DST</title>
-<style>
-  :root {
-    color-scheme: dark;
-    --bg: #17120f;
-    --panel: #231b16;
-    --panel-2: #2c221b;
-    --line: #4a3a2e;
-    --text: #efe3cf;
-    --muted: #b9a88f;
-    --red: #e0644f;
-    --amber: #e9b04f;
-    --green: #8fc47a;
-    --blue: #7fb3d9;
-    --radius: 10px;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
-  }
-  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
-  h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 4px; letter-spacing: .5px; }
-  h2 { font-size: 1.35rem; margin: 40px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-  .lead { color: var(--muted); margin: 0 0 20px; }
-  .banner {
-    background: linear-gradient(90deg, #2f4a2a, #23331f);
-    border: 1px solid #4f7346;
-    border-radius: var(--radius);
-    padding: 14px 18px;
-    font-size: 1.05rem;
-  }
-  .banner strong { color: var(--green); }
+<title>¿Por qué me morí? — Nuestra guía DST</title>
+<meta name="description" content="Las muertes típicas de Don&#x27;t Starve Together y qué hacer.">
+<meta name="theme-color" content="#121010">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="estilo.css">
 
-  /* Barras */
-  .bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-  .bar { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
-  .bar b { display: block; font-size: 1.05rem; margin-bottom: 2px; }
-  .bar p { margin: 0; color: var(--muted); font-size: .95rem; }
+<script src="sitio.js" defer></script>
 
-  /* Kit */
-  .kit { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-  .kit li { background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
-
-  /* Tarjetas de causas */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-left: 5px solid var(--red);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-  }
-  .card h3 { margin: 0 0 8px; font-size: 1.1rem; display: flex; gap: 8px; align-items: baseline; }
-  .card h3 .n { color: var(--muted); font-size: .85rem; font-weight: 600; }
-  .card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
-  .card dt { font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .4px; padding-top: 2px; }
-  .card dd { margin: 0; }
-  .card .s { color: var(--amber); }
-  .card .e { color: var(--green); }
-  .card .y { color: var(--red); }
-  .card .note { margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
-
-  /* Tabla señal → acción */
-  table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: var(--radius); overflow: hidden; }
-  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { background: var(--panel-2); font-size: .9rem; text-transform: uppercase; letter-spacing: .4px; }
-  td:first-child { color: var(--amber); width: 45%; }
-  tr:last-child td { border-bottom: 0; }
-
-  /* Reglas */
-  ol.rules { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
-  ol.rules li::marker { color: var(--amber); font-weight: 700; }
-
-  /* Acordeón de estaciones */
-  .accordion details {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    margin-bottom: 8px;
-  }
-  .accordion summary {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 0.6ch;
-    padding: 12px 14px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .accordion summary::-webkit-details-marker { display: none; }
-  .accordion summary::before {
-    content: "▾";
-    display: inline-block;
-    rotate: -90deg;
-    color: var(--amber);
-  }
-  .accordion details[open] > summary::before { rotate: 0deg; }
-  .accordion summary:hover { background: var(--panel-2); }
-  .accordion .body { padding: 0 16px 12px 34px; }
-  .accordion .body ul { margin: 0; padding-left: 1.1em; }
-  details::details-content {
-    interpolate-size: allow-keywords;
-    overflow: clip;
-    contain: layout;
-  }
-  details:not([open])::details-content { block-size: 0; }
-  @media (prefers-reduced-motion: no-preference) {
-    .accordion summary::before { transition: rotate .2s; }
-    details::details-content {
-      transition: block-size .3s ease-in-out, content-visibility .3s ease-in-out allow-discrete;
-    }
-  }
-
-  .death {
-    background: #2a1d24;
-    border: 1px solid #6a4257;
-    border-radius: var(--radius);
-    padding: 14px 18px;
-  }
-  .death ul { margin: 6px 0 0; padding-left: 1.2em; }
-  footer { margin-top: 40px; color: var(--muted); font-size: .8rem; }
-  kbd { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font-size: .9em; }
-
-  @media print {
-    :root { color-scheme: light; --bg:#fff; --panel:#fff; --panel-2:#f1ece4; --line:#bbb; --text:#111; --muted:#444; --red:#b3261e; --amber:#8a5a00; --green:#2e6b1f; }
-    body { font-size: 12px; }
-    main { padding: 0; max-width: none; }
-    .banner { background: #eef6ea; border-color: #9bbf8f; }
-    .death { background: #f7eef3; border-color: #c9a3b6; }
-    .card, .bar, tr, .accordion details { break-inside: avoid; }
-    h2 { margin-top: 18px; break-after: avoid; }
-    .accordion details::details-content { block-size: auto; content-visibility: visible; }
-    .accordion summary::before { display: none; }
-  }
-</style>
 </head>
 <body>
-<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11V6a1.5 1.5 0 013 0v4M10 10V4.5a1.5 1.5 0 013 0V10M13 10V5.5a1.5 1.5 0 013 0V11M16 11V8a1.5 1.5 0 013 0v6a7 7 0 01-7 7h-1a6 6 0 01-5-2.7L4 14.5a1.6 1.6 0 012.6-1.8L8 14"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 010 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></symbol>
+</svg>
+<header class="top"><a class="brand" href="index.html"><img src="img/torch.webp" alt="" loading="lazy">Nuestra guía</a></header>
 
-  <h1>¿Por qué me morí?</h1>
-  <p class="lead">Las muertes más comunes en Don't Starve Together: cómo verlas venir, cómo evitarlas y qué hacer si ya está pasando. Léela una vez; vuelve aquí cuando mueras.</p>
-
-  <p class="banner">💀 <strong>Morir no es un drama.</strong> Jugamos en modo <strong>Endless</strong>: tu fantasma va al <strong>portal de inicio (Florid Postern)</strong> y revive. Avisa por Discord y sigue con tu tarea. No eres una carga.</p>
-
-  <h2>Las 3 barras (arriba a la derecha)</h2>
-  <div class="bars">
-    <div class="bar"><b>🍖 Hambre</b><p>A 0 empiezas a perder vida. <strong>Come antes de que llegue a la mitad.</strong></p></div>
-    <div class="bar"><b>🧠 Cordura</b><p>Por debajo del 15 % te atacan las sombras. <strong>Mantenla por encima de la mitad.</strong></p></div>
-    <div class="bar"><b>❤️ Vida</b><p><strong>No se recupera sola.</strong> Se cura comiendo bien, con vendas o durmiendo en una tienda.</p></div>
+<button class="pause-btn" id="menu-btn" type="button" aria-haspopup="dialog" aria-controls="pause">
+  <span class="slot" aria-hidden="true"><img src="img/torch.webp" alt="" loading="lazy"></span>Menú <kbd aria-hidden="true">M</kbd>
+</button>
+<div class="peek" id="peek" inert>
+  <div class="peek-head"><b>¿A dónde vamos?</b><span>Clic para ver todo</span></div>
+  <nav class="peek-grid" aria-label="Atajos"><a href="index.html"><div class="slot"><img src="img/campfire.webp" alt="" loading="lazy"></div>Inicio</a><a href="tareas.html"><div class="slot"><img src="img/drying-rack.webp" alt="" loading="lazy"></div>Tareas</a><a href="F-hoja-de-ruta.html"><div class="slot"><img src="img/shrouded-queen.webp" alt="" loading="lazy"></div>Ruta</a><a href="D-por-que-me-mori.html" aria-current="page"><div class="slot"><img src="img/telltale-heart.webp" alt="" loading="lazy"></div>Me morí</a></nav>
+  <div class="peek-chars" aria-label="Fichas de personaje"><a href="E-ficha-wigfrid.html" title="Wigfrid"><img src="img/wigfrid-dst.webp" alt="Wigfrid" loading="lazy"></a><a href="E-ficha-wolfgang.html" title="Wolfgang"><img src="img/wolfgang-dst.webp" alt="Wolfgang" loading="lazy"></a><a href="E-ficha-winona.html" title="Winona"><img src="img/winona-dst.webp" alt="Winona" loading="lazy"></a><a href="E-ficha-wilson.html" title="Wilson"><img src="img/wilson-dst.webp" alt="Wilson" loading="lazy"></a><a href="E-ficha-warly.html" title="Warly"><img src="img/warly-dst.webp" alt="Warly" loading="lazy"></a><a href="E-ficha-woodie.html" title="Woodie"><img src="img/woodie-dst.webp" alt="Woodie" loading="lazy"></a><a href="E-ficha-wickerbottom.html" title="Wickerbottom"><img src="img/wickerbottom-dst.webp" alt="Wickerbottom" loading="lazy"></a></div>
+</div>
+<dialog class="pause" id="pause" aria-labelledby="pause-t">
+  <div class="pause-inner" id="pause-inner">
+    <div class="pause-top">
+      <h2 id="pause-t">¿A dónde vamos?</h2>
+      <form method="dialog"><button class="close-btn" aria-label="Cerrar menú"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+    </div>
+    <nav class="pause-grid" aria-label="Secciones"><a class="pause-card" href="index.html"><img src="img/campfire.webp" alt="" loading="lazy"><b>Inicio</b><span>La portada del grupo</span></a><a class="pause-card" href="tareas.html"><img src="img/drying-rack.webp" alt="" loading="lazy"><b>Tareas en vivo</b><span>Qué toca hacer ahora</span></a><a class="pause-card" href="F-hoja-de-ruta.html"><img src="img/shrouded-queen.webp" alt="" loading="lazy"><b>Hoja de ruta</b><span>El camino hasta Charlie</span></a><a class="pause-card" href="D-por-que-me-mori.html" aria-current="page"><img src="img/telltale-heart.webp" alt="" loading="lazy"><b>¿Por qué me morí?</b><span>Muertes típicas y qué hacer</span></a></nav>
+    <div>
+      <h3 style="font-size:1.4rem;margin-block-end:.7rem">Fichas de personaje</h3>
+      <nav class="pause-chars" aria-label="Fichas de personaje"><a href="E-ficha-wigfrid.html"><img src="img/wigfrid-dst.webp" alt="" loading="lazy">Wigfrid</a><a href="E-ficha-wolfgang.html"><img src="img/wolfgang-dst.webp" alt="" loading="lazy">Wolfgang</a><a href="E-ficha-winona.html"><img src="img/winona-dst.webp" alt="" loading="lazy">Winona</a><a href="E-ficha-wilson.html"><img src="img/wilson-dst.webp" alt="" loading="lazy">Wilson</a><a href="E-ficha-warly.html"><img src="img/warly-dst.webp" alt="" loading="lazy">Warly</a><a href="E-ficha-woodie.html"><img src="img/woodie-dst.webp" alt="" loading="lazy">Woodie</a><a href="E-ficha-wickerbottom.html"><img src="img/wickerbottom-dst.webp" alt="" loading="lazy">Wickerbottom</a></nav>
+    </div>
   </div>
+</dialog>
+<nav class="dock" aria-label="Principal"><ul><li><a href="index.html"><div class="slot"><img src="img/campfire.webp" alt="" loading="lazy"></div><span>Inicio</span></a></li><li><a href="tareas.html"><div class="slot"><img src="img/drying-rack.webp" alt="" loading="lazy"></div><span>Tareas</span></a></li><li><a href="F-hoja-de-ruta.html"><div class="slot"><img src="img/shrouded-queen.webp" alt="" loading="lazy"></div><span>Ruta</span></a></li><li><a href="D-por-que-me-mori.html" aria-current="page"><div class="slot"><img src="img/telltale-heart.webp" alt="" loading="lazy"></div><span>Me morí</span></a></li><li><a href="index.html#personajes"><div class="slot"><img class="face" src="img/wilson-dst.webp" alt=""></div><span>Personajes</span></a></li></ul></nav>
+<main class="page">
 
-  <h2>Llévalo siempre encima</h2>
-  <ul class="kit">
-    <li>🔥 2 hierba + 2 ramitas (antorcha de emergencia)</li>
-    <li>🪵 3 troncos (fogata)</li>
-    <li>🛡️ Armadura puesta (desde el día 5)</li>
-    <li>🗡️ Un arma</li>
-    <li>🍲 Comida para 1 día</li>
-    <li>🩹 Algo para curarte</li>
-  </ul>
-
-  <h2>Las 15 muertes más comunes</h2>
-  <div class="grid">
-
-    <article class="card">
-      <h3><span class="n">1</span> La oscuridad</h3>
-      <dl>
-        <dt class="s">Señal</dt><dd>Pantalla totalmente negra, tu personaje dice "¿qué fue eso?" y suena un golpe.</dd>
-        <dt class="e">Evítalo</dt><dd>Cuando el reloj se pone naranja (atardecer), ten la antorcha lista.</dd>
-        <dt class="y">Ya pasa</dt><dd>Fabrica una antorcha o fogata <strong>YA</strong>, o corre hacia la luz de un compañero.</dd>
-      </dl>
-      <p class="note">Cada golpe quita 100 de vida: 2 golpes y estás muerto.</p>
-    </article>
-
-    <article class="card">
-      <h3><span class="n">2</span> El frío (invierno)</h3>
-      <dl>
-        <dt class="s">Señal</dt><dd>Hielo en los bordes de la pantalla y tu personaje tirita.</dd>
-        <dt class="e">Evítalo</dt><dd>Sombrero de invierno + Thermal Stone calentada junto al fuego, antes del día 21.</dd>
-        <dt class="y">Ya pasa</dt><dd>Fogata en ese mismo sitio (para eso llevas troncos).</dd>
-      </dl>
-    </article>
-
-    <article class="card">
-      <h3><span class="n">3</span> El hambre</h3>
-      <dl>
-        <dt class="s">Señal</dt><dd>El estómago está vacío y la vida baja sin que nadie te ataque.</dd>
-        <dt class="e">Evítalo</dt><dd>Come antes de la mitad. Usa la comida del Crock Pot de la base.</dd>
-        <dt class="y">Ya pasa</dt><dd>Come cualquier cosa (bayas, zanahorias) y pide comida por Discord.</dd>
-      </dl>
-      <p class="note">La comida con la barrita roja (podrida) no alimenta casi nada y quita cordura.</p>
-    </article>
-
-    <article class="card">
-      <h3><span class="n">4</span> Locura y sombras</h3>
-      <dl>
-        <dt class="s">Señal</dt><dd>Marcas rojas en los bordes, susurros y conejos con barba.</dd>
-        <dt class="e">Evítalo</dt><dd>No comas carne de monstruo cruda. Por la noche quédate junto al fuego. Lleva una corona de flores (Garland).</dd>
-        <dt class="y">Ya pasa</dt><dd>Vuelve a la base y come comida cocinada. Con armadura puedes matar una sombra, y eso te devuelve cordura.</dd>
-      </dl>
-    </article>
-
-    <article class="card">
-      <h3><span class="n">5</span> Los sabuesos (Hounds)</h3>
-      <dl>
-        <dt class="s">Señal</dt><dd>Gruñidos que van a más y tu personaje dice "¿oíste eso?".</dd>
-        <dt class="e">Evítalo</dt><dd>Lleva siempre la armadura y el arma puestas desde el día 5.</dd>
-        <dt class="y">Ya pasa</dt><dd><strong>Corre hacia el grupo</strong> y pelead juntos. No intentes escapar: son más rápidos que tú.</dd>
-      </dl>
-      <p class="note">Si el grupo está junto, llegan menos sabuesos en total.</p>
-    </article>
-
-    <article class="card">
-      <h3><span class="n">6</span> Pegarle a uno… y vienen todos</h3>
-      <dl>
-        <dt class="s">Señal</dt><dd>Arañas, abejas, cerdos o beefalos en grupo, y tú con el arma en la mano.</dd>
-        <dt class="e">Evítalo</dt><dd>No le pegues a uno que tiene a sus amigos cerca. En primavera, las abejas se vuelven rojas y agresivas.</dd>
-        <dt class="y">Ya pasa</dt><dd>Corre un trecho corto: se cansan y se vuelven.</dd>
-      </dl>
-    </article>
-
-    <article class="card">
-      <h3><span class="n">7</span> El calor (verano)</h3>
-      <dl>
-        <dt class="s">Señal</dt><dd>Bordes naranjas en la pantalla y un chisporroteo.</dd>
-        <dt class="e">Evítalo</dt><dd>Paraguas + Thermal Stone fría (guardada en el Ice Box). En la base, una Endothermic Fire (fogata fría).</dd>
-        <dt class="y">Ya pasa</dt><dd>Vete a la Endothermic Fire o baja a las cuevas, que son frescas.</dd>
-      </dl>
-    </article>
-
-    <article class="card">
-      <h3><span class="n">8</span> El árbol que camina (Treeguard)</h3>
-      <dl>
-        <dt class="s">Señal</dt><dd>Un árbol se levanta y ruge mientras talas.</dd>
-        <dt class="e">Evítalo</dt><dd>No es culpa tuya: talar a veces lo despierta.</dd>
-        <dt class="y">Ya pasa</dt><dd><strong>Aléjate caminando</strong>, es muy lento. Avisa al grupo.</dd>
-      </dl>
-    </article>
-
-    <article class="card">
-      <h3><span class="n">9</span> Tentáculos (pantano)</h3>
-      <dl>
-        <dt class="s">Señal</dt><dd>Te baja la cordura sin motivo y ves burbujas en el suelo.</dd>
-        <dt class="e">Evítalo</dt><dd>No cruces pantanos corriendo ni de noche.</dd>
-        <dt class="y">Ya pasa</dt><dd>Sal de su alcance: no se mueven ni te persiguen.</dd>
-      </dl>
-    </article>
-
-    <article class="card">
-      <h3><span class="n">10</span> Mojarse (primavera)</h3>
-      <dl>
-        <dt class="s">Señal</dt><dd>Aparece una gota bajo las barras y <strong>se te cae el arma de la mano</strong>.</dd>
-        <dt class="e">Evítalo</dt><dd>Usa paraguas o impermeable.</dd>
-        <dt class="y">Ya pasa</dt><dd>Sécate junto al fuego. Mojado te congelas antes y los rayos te hacen el doble de daño.</dd>
-      </dl>
-    </article>
-
-    <article class="card">
-      <h3><span class="n">11</span> Luna llena y cerdos</h3>
-      <dl>
-        <dt class="s">Señal</dt><dd>Luna llena en el reloj y aullidos.</dd>
-        <dt class="e">Evítalo</dt><dd>Esa noche, aléjate de las casas de cerdos. No les des carne de monstruo.</dd>
-        <dt class="y">Ya pasa</dt><dd>Corre. Se les pasa al amanecer.</dd>
-      </dl>
-    </article>
-
-    <article class="card">
-      <h3><span class="n">12</span> Krampus</h3>
-      <dl>
-        <dt class="s">Señal</dt><dd>Un siseo al matar un animalito… y aparece un bicho que roba.</dd>
-        <dt class="e">Evítalo</dt><dd>No mates conejos, pájaros ni cerdos sin motivo. <strong>Nunca mates a Glommer</strong> (el bicho volador).</dd>
-        <dt class="y">Ya pasa</dt><dd>Pega 50 por golpe: no lo pelees con poca vida.</dd>
-      </dl>
-    </article>
-
-    <article class="card">
-      <h3><span class="n">13</span> Las cuevas</h3>
-      <dl>
-        <dt class="s">Señal</dt><dd>La cámara tiembla y aparecen sombras circulares en el suelo, o ves una planta brillante mojada sin que llueva.</dd>
-        <dt class="e">Evítalo</dt><dd>Luz siempre encendida y casco puesto.</dd>
-        <dt class="y">Ya pasa</dt><dd>Apártate de las sombras circulares, porque ahí caen rocas. La planta mojada es un gusano disfrazado: aléjate.</dd>
-      </dl>
-    </article>
-
-    <article class="card">
-      <h3><span class="n">14</span> Los gigantes (Deerclops, Bearger…)</h3>
-      <dl>
-        <dt class="s">Señal</dt><dd>Rugidos fuertes y estructuras destrozadas.</dd>
-        <dt class="e">Evítalo</dt><dd>Nadie pelea con un jefe hasta que el líder diga <strong>"vamos"</strong>.</dd>
-        <dt class="y">Ya pasa</dt><dd>Pega 2-3 golpes y sal <strong>de lado</strong>, nunca en línea recta.</dd>
-      </dl>
-    </article>
-
-    <article class="card">
-      <h3><span class="n">15</span> Fuego en la base</h3>
-      <dl>
-        <dt class="s">Señal</dt><dd>Algo echa humo (en verano pasa solo).</dd>
-        <dt class="e">Evítalo</dt><dd>No uses antorchas dentro de la base. No pelees contra sabuesos rojos junto a los cofres.</dd>
-        <dt class="y">Ya pasa</dt><dd>Apaga lo que humea haciendo clic (cuesta un poco de vida) y avisa.</dd>
-      </dl>
-    </article>
-
+<nav class="crumbs" aria-label="Estás en"><a href="index.html">Inicio</a><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg><span aria-current="page">¿Por qué me morí?</span></nav>
+<section class="hero" style="grid-template-columns:1fr" aria-labelledby="h-d">
+  <div>
+    <h1 id="h-d">¿Por qué me <em>morí</em>?</h1>
+    <p class="lead">Las muertes más comunes: cómo verlas venir, cómo evitarlas y qué hacer si ya está pasando. Léela una vez; vuelve cuando mueras.</p>
   </div>
+</section>
 
-  <h2>Si ves esto → haz esto</h2>
-  <table>
-    <thead><tr><th>Si ves u oyes…</th><th>…haz esto ahora</th></tr></thead>
-    <tbody>
-      <tr><td>El reloj se pone naranja (atardecer)</td><td>Antorcha en la mano o vuelve al fuego</td></tr>
-      <tr><td>Hielo en los bordes de la pantalla</td><td>Fogata ya</td></tr>
-      <tr><td>Bordes naranjas en la pantalla</td><td>Sombra, Endothermic Fire o cuevas</td></tr>
-      <tr><td>Marcas rojas en los bordes</td><td>Vuelve a la base y come comida cocinada</td></tr>
-      <tr><td>Gruñidos y "¿oíste eso?"</td><td>Armadura puesta y corre hacia el grupo</td></tr>
-      <tr><td>Se te cae el arma</td><td>Estás mojado: paraguas y fuego</td></tr>
-      <tr><td>Te baja la cordura sin motivo</td><td>Hay tentáculos o un monstruo cerca: aléjate</td></tr>
-      <tr><td>Un árbol se mueve</td><td>Aléjate caminando</td></tr>
-      <tr><td>Sombras circulares en el suelo (cuevas)</td><td>Apártate: caen rocas</td></tr>
-      <tr><td>Te queda poca vida</td><td>Avisa en Discord <strong>antes</strong> de morir y ve hacia el grupo</td></tr>
-    </tbody>
-  </table>
+<div class="callout ok"><div class="slot lg"><img src="img/florid-postern.webp" alt="" loading="lazy"></div><p><strong>Morir no es un drama.</strong> Jugamos en modo <strong>Endless</strong>: tu fantasma va al <strong>portal de inicio (Florid Postern)</strong> y revive. Avisa por Discord y sigue con tu tarea. No eres una carga.</p></div>
 
-  <h2>Por estación</h2>
-  <section class="accordion" aria-label="Consejos por estación">
-    <details>
-      <summary>🍂 Otoño (días 1-20): la estación tranquila</summary>
-      <div class="body"><ul>
-        <li>Aprende lo básico: luz por la noche y comer a tiempo.</li>
-        <li>Primeros sabuesos desde el día 6: armadura puesta.</li>
-        <li>Antes del día 20: sombrero de invierno + Thermal Stone.</li>
-      </ul></div>
-    </details>
-    <details>
-      <summary>❄️ Invierno (días 21-35): frío y Deerclops</summary>
-      <div class="body"><ul>
-        <li>No te alejes de la base sin Thermal Stone caliente.</li>
-        <li>Deerclops llega hacia el día 30. Sus golpes congelan: pelea solo cuando el líder lo diga.</li>
-      </ul></div>
-    </details>
-    <details>
-      <summary>🌧️ Primavera (días 36-55): lluvia y rayos</summary>
-      <div class="body"><ul>
-        <li>Paraguas siempre. Si se te cae el arma, estás mojado.</li>
-        <li>Las abejas se vuelven agresivas. Hay un ganso gigante en los nidos: no te acerques.</li>
-      </ul></div>
-    </details>
-    <details>
-      <summary>☀️ Verano (días 56-70): calor e incendios</summary>
-      <div class="body"><ul>
-        <li>Paraguas + Thermal Stone fría.</li>
-        <li>Las cosas se prenden solas: si algo humea, apágalo.</li>
-        <li>Esconderse en las cuevas no te salva del Antlion: allí provoca derrumbes.</li>
-      </ul></div>
-    </details>
-  </section>
+<section class="panel" aria-label="Las 3 barras">
+  <div class="sec-head"><div><h2>Las 3 barras</h2><p>Arriba a la derecha de la pantalla.</p></div></div>
+  <div class="bars3"><div><img src="img/hunger-meter.webp" alt="" loading="lazy"><b>Hambre</b><p>A 0 empiezas a perder vida. <strong>Come antes de que llegue a la mitad.</strong></p></div><div><img src="img/sanity-meter.webp" alt="" loading="lazy"><b>Cordura</b><p>Por debajo del 15 % te atacan las sombras. <strong>Mantenla por encima de la mitad.</strong></p></div><div><img src="img/health-meter.webp" alt="" loading="lazy"><b>Vida</b><p><strong>No se recupera sola.</strong> Se cura comiendo bien, con Healing Salve <img class="gi" src="img/healing-salve.webp" alt=""> o durmiendo en una tienda.</p></div></div>
+</section>
 
-  <h2>Si mueres</h2>
-  <div class="death">
-    <strong>Morir cuesta un paseo, nada más.</strong>
-    <ul>
-      <li>Di en Discord dónde y de qué moriste.</li>
-      <li>Si hay un compañero cerca con un <strong>Telltale Heart</strong>, espera a que te reviva ahí.</li>
-      <li>Si no, ve al <strong>portal de inicio (Florid Postern)</strong> y revive.</li>
-      <li>Como fantasma, <strong>no toques</strong> el Crock Pot ni a los cerdos (los estropeas o los vuelves locos).</li>
-      <li>Revivir baja un poco tu vida máxima. Pide una <strong>Booster Shot</strong> en la base para recuperarla.</li>
-    </ul>
-  </div>
+<section class="panel" aria-label="Llévalo siempre encima">
+  <div class="sec-head"><img src="img/log-suit.webp" alt="" loading="lazy"><div><h2>Llévalo siempre encima</h2><p>Si llevas esto, casi ninguna muerte te pilla sin salida.</p></div></div>
+  <div class="inventory"><figure><div class="slot"><img src="img/torch.webp" alt="" loading="lazy"></div>Antorcha (o 2 hierba + 2 ramitas)</figure><figure><div class="slot"><img src="img/log.webp" alt="" loading="lazy"><span class="qty">×3</span></div>Troncos para una fogata</figure><figure><div class="slot"><img src="img/log-suit.webp" alt="" loading="lazy"></div>Armadura puesta (desde el día 5)</figure><figure><div class="slot"><img src="img/spear.webp" alt="" loading="lazy"></div>Un arma</figure><figure><div class="slot"><img src="img/meatballs.webp" alt="" loading="lazy"></div>Comida para un día</figure><figure><div class="slot"><img src="img/healing-salve.webp" alt="" loading="lazy"></div>Algo para curarte</figure></div>
+</section>
 
-  <h2>Reglas del grupo</h2>
-  <ol class="rules">
-    <li>Nunca mates al Rock Master ni a los murciélagos gigantes. Los necesitamos vivos para el final.</li>
-    <li>La Ancient Key y la Keystone nunca suben a la superficie.</li>
-    <li>De noche, siempre con luz.</li>
-    <li>Si no sabes qué hacer → haz tu <strong>tarea por defecto</strong> (está en tu ficha).</li>
-    <li>Avisa <strong>antes</strong> de morir, no después.</li>
-    <li>Si mueres → al portal y vuelves.</li>
-    <li>Nadie toca un jefe sin el "vamos" del líder.</li>
-  </ol>
+<section class="panel" aria-labelledby="h-15">
+  <div class="sec-head"><img src="img/telltale-heart.webp" alt="" loading="lazy"><div><h2 id="h-15">Las 15 muertes más comunes</h2><p>Filtra por estación para ver solo lo que te puede pasar ahora.</p></div></div>
+  <div class="chips" data-filter=".death" style="margin-block-end:1.1rem" aria-label="Filtrar por estación"><button class="chip" type="button" data-v="all" aria-pressed="true">Todas</button><button class="chip" type="button" data-v="otono" aria-pressed="false"><img src="img/berries.webp" alt="" loading="lazy">Otoño</button><button class="chip" type="button" data-v="invierno" aria-pressed="false"><img src="img/winter-hat.webp" alt="" loading="lazy">Invierno</button><button class="chip" type="button" data-v="primavera" aria-pressed="false"><img src="img/umbrella.webp" alt="" loading="lazy">Primavera</button><button class="chip" type="button" data-v="verano" aria-pressed="false"><img src="img/fire.webp" alt="" loading="lazy">Verano</button><button class="chip" type="button" data-v="cuevas" aria-pressed="false"><img src="img/miner-hat.webp" alt="" loading="lazy">Cuevas</button></div>
+  <div class="deaths"><article class="death" data-tags="otono invierno primavera verano cuevas">
+  <header><div class="portrait"><img src="img/lantern.webp" alt="" loading="lazy"></div>
+    <div><h3><span class="n">1</span>La oscuridad</h3><div class="seasons"><span>Siempre, cada noche</span></div></div></header>
+  <dl>
+    <div class="s"><dt><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span class="sr">Señal</span></dt><dd><span class="k" aria-hidden="true">Señal</span>Pantalla totalmente negra, tu personaje dice «¿qué fue eso?» y suena un golpe.</dd></div>
+    <div class="e"><dt><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="sr">Evítalo</span></dt><dd><span class="k" aria-hidden="true">Evítalo</span>Cuando el reloj se pone naranja (atardecer), ten la antorcha <img class="gi" src="img/torch.webp" alt=""> lista.</dd></div>
+    <div class="y"><dt><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span class="sr">Ya pasa</span></dt><dd><span class="k" aria-hidden="true">Ya pasa</span>Fabrica una antorcha o una fogata <img class="gi" src="img/campfire.webp" alt=""> <strong>ya</strong>, o corre hacia la luz de un compañero.</dd></div>
+  </dl>
+  <p class="note">Cada golpe quita 100 de vida: dos golpes y estás muerto.</p>
+</article><article class="death" data-tags="invierno">
+  <header><div class="portrait"><img src="img/ice.webp" alt="" loading="lazy"></div>
+    <div><h3><span class="n">2</span>El frío</h3><div class="seasons"><span>Invierno</span></div></div></header>
+  <dl>
+    <div class="s"><dt><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span class="sr">Señal</span></dt><dd><span class="k" aria-hidden="true">Señal</span>Hielo en los bordes de la pantalla y tu personaje tirita.</dd></div>
+    <div class="e"><dt><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="sr">Evítalo</span></dt><dd><span class="k" aria-hidden="true">Evítalo</span>Winter Hat <img class="gi" src="img/winter-hat.webp" alt=""> + Thermal Stone <img class="gi" src="img/thermal-stone.webp" alt=""> calentada junto al fuego, antes del día 21.</dd></div>
+    <div class="y"><dt><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span class="sr">Ya pasa</span></dt><dd><span class="k" aria-hidden="true">Ya pasa</span>Fogata <img class="gi" src="img/campfire.webp" alt=""> en ese mismo sitio: para eso llevas troncos <img class="gi" src="img/log.webp" alt="">.</dd></div>
+  </dl>
+  
+</article><article class="death" data-tags="otono invierno primavera verano cuevas">
+  <header><div class="portrait"><img src="img/hunger-meter.webp" alt="" loading="lazy"></div>
+    <div><h3><span class="n">3</span>El hambre</h3><div class="seasons"><span>Siempre</span></div></div></header>
+  <dl>
+    <div class="s"><dt><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span class="sr">Señal</span></dt><dd><span class="k" aria-hidden="true">Señal</span>El estómago está vacío y la vida baja sin que nadie te ataque.</dd></div>
+    <div class="e"><dt><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="sr">Evítalo</span></dt><dd><span class="k" aria-hidden="true">Evítalo</span>Come antes de la mitad. Usa la comida del Crock Pot <img class="gi" src="img/crock-pot.webp" alt=""> de la base.</dd></div>
+    <div class="y"><dt><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span class="sr">Ya pasa</span></dt><dd><span class="k" aria-hidden="true">Ya pasa</span>Come cualquier cosa (bayas <img class="gi" src="img/berries.webp" alt="">, zanahorias <img class="gi" src="img/carrot.webp" alt="">) y pide comida por Discord.</dd></div>
+  </dl>
+  <p class="note">La comida podrida <img class="gi" src="img/rot.webp" alt=""> casi no alimenta y quita cordura.</p>
+</article><article class="death" data-tags="otono invierno primavera verano cuevas">
+  <header><div class="portrait"><img src="img/crawling-horror.webp" alt="" loading="lazy"></div>
+    <div><h3><span class="n">4</span>Locura y sombras</h3><div class="seasons"><span>Siempre · sobre todo de noche</span></div></div></header>
+  <dl>
+    <div class="s"><dt><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span class="sr">Señal</span></dt><dd><span class="k" aria-hidden="true">Señal</span>Marcas rojas en los bordes, susurros y conejos con barba.</dd></div>
+    <div class="e"><dt><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="sr">Evítalo</span></dt><dd><span class="k" aria-hidden="true">Evítalo</span>No comas carne de monstruo <img class="gi" src="img/monster-meat.webp" alt=""> cruda. De noche, junto al fuego. Lleva una corona de flores (Garland <img class="gi" src="img/garland.webp" alt="">).</dd></div>
+    <div class="y"><dt><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span class="sr">Ya pasa</span></dt><dd><span class="k" aria-hidden="true">Ya pasa</span>Vuelve a la base y come comida cocinada. Con armadura puedes matar una sombra, y eso te devuelve cordura.</dd></div>
+  </dl>
+  
+</article><article class="death" data-tags="otono invierno primavera verano">
+  <header><div class="portrait"><img src="img/hound.webp" alt="" loading="lazy"></div>
+    <div><h3><span class="n">5</span>Los sabuesos</h3><div class="seasons"><span>Desde el día 6</span></div></div></header>
+  <dl>
+    <div class="s"><dt><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span class="sr">Señal</span></dt><dd><span class="k" aria-hidden="true">Señal</span>Gruñidos que van a más y tu personaje dice «¿oíste eso?».</dd></div>
+    <div class="e"><dt><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="sr">Evítalo</span></dt><dd><span class="k" aria-hidden="true">Evítalo</span>Log Suit <img class="gi" src="img/log-suit.webp" alt=""> y Football Helmet <img class="gi" src="img/football-helmet.webp" alt=""> puestos y arma en la mano desde el día 5.</dd></div>
+    <div class="y"><dt><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span class="sr">Ya pasa</span></dt><dd><span class="k" aria-hidden="true">Ya pasa</span><strong>Corre hacia el grupo</strong> y pelead juntos. No intentes escapar: son más rápidos que tú.</dd></div>
+  </dl>
+  <p class="note">Si el grupo está junto, llegan menos sabuesos en total.</p>
+</article><article class="death" data-tags="otono invierno primavera verano">
+  <header><div class="portrait"><img src="img/spider.webp" alt="" loading="lazy"></div>
+    <div><h3><span class="n">6</span>Pegarle a uno… y vienen todos</h3><div class="seasons"><span>Siempre</span></div></div></header>
+  <dl>
+    <div class="s"><dt><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span class="sr">Señal</span></dt><dd><span class="k" aria-hidden="true">Señal</span>Arañas <img class="gi" src="img/spider.webp" alt="">, abejas <img class="gi" src="img/killer-bee.webp" alt="">, cerdos <img class="gi" src="img/pig.webp" alt=""> o beefalos <img class="gi" src="img/beefalo.webp" alt=""> en grupo, y tú con el arma en la mano.</dd></div>
+    <div class="e"><dt><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="sr">Evítalo</span></dt><dd><span class="k" aria-hidden="true">Evítalo</span>No le pegues a uno que tiene a sus amigos cerca. En primavera las abejas se vuelven rojas y agresivas.</dd></div>
+    <div class="y"><dt><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span class="sr">Ya pasa</span></dt><dd><span class="k" aria-hidden="true">Ya pasa</span>Corre un trecho corto: se cansan y se vuelven.</dd></div>
+  </dl>
+  
+</article><article class="death" data-tags="verano">
+  <header><div class="portrait"><img src="img/thermal-stone.webp" alt="" loading="lazy"></div>
+    <div><h3><span class="n">7</span>El calor</h3><div class="seasons"><span>Verano</span></div></div></header>
+  <dl>
+    <div class="s"><dt><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span class="sr">Señal</span></dt><dd><span class="k" aria-hidden="true">Señal</span>Bordes naranjas en la pantalla y un chisporroteo.</dd></div>
+    <div class="e"><dt><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="sr">Evítalo</span></dt><dd><span class="k" aria-hidden="true">Evítalo</span>Paraguas <img class="gi" src="img/umbrella.webp" alt=""> + Thermal Stone <img class="gi" src="img/thermal-stone.webp" alt=""> fría (guardada en el Ice Box <img class="gi" src="img/ice-box.webp" alt="">). En la base, una Endothermic Fire <img class="gi" src="img/endothermic-fire.webp" alt="">.</dd></div>
+    <div class="y"><dt><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span class="sr">Ya pasa</span></dt><dd><span class="k" aria-hidden="true">Ya pasa</span>Vete a la Endothermic Fire <img class="gi" src="img/endothermic-fire.webp" alt=""> o baja a las cuevas, que son frescas.</dd></div>
+  </dl>
+  
+</article><article class="death" data-tags="otono invierno primavera verano">
+  <header><div class="portrait"><img src="img/treeguard.webp" alt="" loading="lazy"></div>
+    <div><h3><span class="n">8</span>El árbol que camina</h3><div class="seasons"><span>Al talar</span></div></div></header>
+  <dl>
+    <div class="s"><dt><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span class="sr">Señal</span></dt><dd><span class="k" aria-hidden="true">Señal</span>Un árbol se levanta y ruge mientras talas: es un Treeguard <img class="gi" src="img/treeguard.webp" alt="">.</dd></div>
+    <div class="e"><dt><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="sr">Evítalo</span></dt><dd><span class="k" aria-hidden="true">Evítalo</span>No es culpa tuya: talar a veces lo despierta.</dd></div>
+    <div class="y"><dt><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span class="sr">Ya pasa</span></dt><dd><span class="k" aria-hidden="true">Ya pasa</span><strong>Aléjate caminando</strong>, es muy lento. Avisa al grupo.</dd></div>
+  </dl>
+  
+</article><article class="death" data-tags="otono invierno primavera verano">
+  <header><div class="portrait"><img src="img/tentacle.webp" alt="" loading="lazy"></div>
+    <div><h3><span class="n">9</span>Tentáculos</h3><div class="seasons"><span>Pantanos</span></div></div></header>
+  <dl>
+    <div class="s"><dt><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span class="sr">Señal</span></dt><dd><span class="k" aria-hidden="true">Señal</span>Te baja la cordura sin motivo y ves burbujas en el suelo.</dd></div>
+    <div class="e"><dt><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="sr">Evítalo</span></dt><dd><span class="k" aria-hidden="true">Evítalo</span>No cruces pantanos corriendo ni de noche.</dd></div>
+    <div class="y"><dt><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span class="sr">Ya pasa</span></dt><dd><span class="k" aria-hidden="true">Ya pasa</span>Sal de su alcance: no se mueven ni te persiguen.</dd></div>
+  </dl>
+  
+</article><article class="death" data-tags="primavera">
+  <header><div class="portrait"><img src="img/umbrella.webp" alt="" loading="lazy"></div>
+    <div><h3><span class="n">10</span>Mojarse</h3><div class="seasons"><span>Primavera</span></div></div></header>
+  <dl>
+    <div class="s"><dt><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span class="sr">Señal</span></dt><dd><span class="k" aria-hidden="true">Señal</span>Aparece una gota bajo las barras y <strong>se te cae el arma de la mano</strong>.</dd></div>
+    <div class="e"><dt><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="sr">Evítalo</span></dt><dd><span class="k" aria-hidden="true">Evítalo</span>Paraguas <img class="gi" src="img/umbrella.webp" alt=""> o Rain Coat <img class="gi" src="img/rain-coat.webp" alt="">.</dd></div>
+    <div class="y"><dt><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span class="sr">Ya pasa</span></dt><dd><span class="k" aria-hidden="true">Ya pasa</span>Sécate junto al fuego <img class="gi" src="img/campfire.webp" alt="">. Mojado te congelas antes y los rayos te hacen el doble de daño.</dd></div>
+  </dl>
+  
+</article><article class="death" data-tags="otono invierno primavera verano">
+  <header><div class="portrait"><img src="img/werepig.webp" alt="" loading="lazy"></div>
+    <div><h3><span class="n">11</span>Luna llena y cerdos</h3><div class="seasons"><span>Noches de luna llena</span></div></div></header>
+  <dl>
+    <div class="s"><dt><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span class="sr">Señal</span></dt><dd><span class="k" aria-hidden="true">Señal</span>Luna llena en el reloj y aullidos: los cerdos se vuelven Werepigs <img class="gi" src="img/werepig.webp" alt="">.</dd></div>
+    <div class="e"><dt><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="sr">Evítalo</span></dt><dd><span class="k" aria-hidden="true">Evítalo</span>Esa noche, lejos de las casas de cerdos <img class="gi" src="img/pig-house.webp" alt="">. No les des carne de monstruo <img class="gi" src="img/monster-meat.webp" alt="">.</dd></div>
+    <div class="y"><dt><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span class="sr">Ya pasa</span></dt><dd><span class="k" aria-hidden="true">Ya pasa</span>Corre. Se les pasa al amanecer.</dd></div>
+  </dl>
+  
+</article><article class="death" data-tags="otono invierno primavera verano">
+  <header><div class="portrait"><img src="img/krampus.webp" alt="" loading="lazy"></div>
+    <div><h3><span class="n">12</span>Krampus</h3><div class="seasons"><span>Al matar animalitos</span></div></div></header>
+  <dl>
+    <div class="s"><dt><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span class="sr">Señal</span></dt><dd><span class="k" aria-hidden="true">Señal</span>Un siseo al matar un animalito… y aparece un bicho que roba.</dd></div>
+    <div class="e"><dt><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="sr">Evítalo</span></dt><dd><span class="k" aria-hidden="true">Evítalo</span>No mates conejos <img class="gi" src="img/rabbit.webp" alt="">, pájaros ni cerdos sin motivo. <strong>Nunca mates a Glommer</strong> <img class="gi" src="img/glommer.webp" alt="">.</dd></div>
+    <div class="y"><dt><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span class="sr">Ya pasa</span></dt><dd><span class="k" aria-hidden="true">Ya pasa</span>Pega 50 por golpe: no lo pelees con poca vida.</dd></div>
+  </dl>
+  
+</article><article class="death" data-tags="cuevas">
+  <header><div class="portrait"><img src="img/depths-worm.webp" alt="" loading="lazy"></div>
+    <div><h3><span class="n">13</span>Las cuevas</h3><div class="seasons"><span>Cuevas</span></div></div></header>
+  <dl>
+    <div class="s"><dt><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span class="sr">Señal</span></dt><dd><span class="k" aria-hidden="true">Señal</span>La cámara tiembla y aparecen sombras circulares en el suelo, o ves una planta brillante sin que llueva.</dd></div>
+    <div class="e"><dt><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="sr">Evítalo</span></dt><dd><span class="k" aria-hidden="true">Evítalo</span>Luz siempre encendida (Miner Hat <img class="gi" src="img/miner-hat.webp" alt=""> o Lantern <img class="gi" src="img/lantern.webp" alt="">) y casco puesto.</dd></div>
+    <div class="y"><dt><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span class="sr">Ya pasa</span></dt><dd><span class="k" aria-hidden="true">Ya pasa</span>Apártate de las sombras circulares: ahí caen rocas <img class="gi" src="img/rocks.webp" alt="">. La planta brillante es un gusano disfrazado <img class="gi" src="img/depths-worm.webp" alt="">: aléjate.</dd></div>
+  </dl>
+  
+</article><article class="death" data-tags="otono invierno primavera verano">
+  <header><div class="portrait"><img src="img/deerclops.webp" alt="" loading="lazy"></div>
+    <div><h3><span class="n">14</span>Los gigantes</h3><div class="seasons"><span>Jefes de cada estación</span></div></div></header>
+  <dl>
+    <div class="s"><dt><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span class="sr">Señal</span></dt><dd><span class="k" aria-hidden="true">Señal</span>Rugidos fuertes y estructuras destrozadas: Deerclops <img class="gi" src="img/deerclops.webp" alt="">, Bearger <img class="gi" src="img/bearger.webp" alt="">…</dd></div>
+    <div class="e"><dt><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="sr">Evítalo</span></dt><dd><span class="k" aria-hidden="true">Evítalo</span>Nadie pelea con un jefe hasta que el líder diga <strong>«vamos»</strong>.</dd></div>
+    <div class="y"><dt><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span class="sr">Ya pasa</span></dt><dd><span class="k" aria-hidden="true">Ya pasa</span>Pega 2-3 golpes y sal <strong>de lado</strong>, nunca en línea recta.</dd></div>
+  </dl>
+  
+</article><article class="death" data-tags="verano">
+  <header><div class="portrait"><img src="img/fire.webp" alt="" loading="lazy"></div>
+    <div><h3><span class="n">15</span>Fuego en la base</h3><div class="seasons"><span>Verano, sobre todo</span></div></div></header>
+  <dl>
+    <div class="s"><dt><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span class="sr">Señal</span></dt><dd><span class="k" aria-hidden="true">Señal</span>Algo echa humo (en verano pasa solo).</dd></div>
+    <div class="e"><dt><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="sr">Evítalo</span></dt><dd><span class="k" aria-hidden="true">Evítalo</span>No uses antorchas dentro de la base. No pelees contra sabuesos rojos junto a los cofres. Ice Flingomatic <img class="gi" src="img/ice-flingomatic.webp" alt=""> en la base.</dd></div>
+    <div class="y"><dt><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span class="sr">Ya pasa</span></dt><dd><span class="k" aria-hidden="true">Ya pasa</span>Apaga lo que humea haciendo clic (cuesta un poco de vida) y avisa.</dd></div>
+  </dl>
+  
+</article></div>
+</section>
 
-  <footer>
-    Fuente: wiki oficial dontstarve.wiki.gg, versión del juego de oct-2026 (Cursed Confrontation Part 2). Los mods Combined Status e Insight muestran en números lo que aquí se describe con señales.
-  </footer>
+<section class="panel" aria-label="Si ves esto, haz esto">
+  <div class="sec-head"><div><h2>Si ves esto → haz esto</h2><p>La versión de bolsillo.</p></div></div>
+  <ul class="react"><li><div class="slot sm"><img src="img/torch.webp" alt="" loading="lazy"></div><span class="see">El reloj se pone naranja (atardecer)</span><span class="arrow" aria-hidden="true">➜</span><span class="do">Antorcha en la mano o vuelve al fuego</span></li><li><div class="slot sm"><img src="img/ice.webp" alt="" loading="lazy"></div><span class="see">Hielo en los bordes de la pantalla</span><span class="arrow" aria-hidden="true">➜</span><span class="do">Fogata ya</span></li><li><div class="slot sm"><img src="img/thermal-stone.webp" alt="" loading="lazy"></div><span class="see">Bordes naranjas en la pantalla</span><span class="arrow" aria-hidden="true">➜</span><span class="do">Sombra, Endothermic Fire o cuevas</span></li><li><div class="slot sm"><img src="img/crawling-horror.webp" alt="" loading="lazy"></div><span class="see">Marcas rojas en los bordes</span><span class="arrow" aria-hidden="true">➜</span><span class="do">Vuelve a la base y come comida cocinada</span></li><li><div class="slot sm"><img src="img/hound.webp" alt="" loading="lazy"></div><span class="see">Gruñidos y «¿oíste eso?»</span><span class="arrow" aria-hidden="true">➜</span><span class="do">Armadura puesta y corre hacia el grupo</span></li><li><div class="slot sm"><img src="img/umbrella.webp" alt="" loading="lazy"></div><span class="see">Se te cae el arma</span><span class="arrow" aria-hidden="true">➜</span><span class="do">Estás mojado: paraguas y fuego</span></li><li><div class="slot sm"><img src="img/tentacle.webp" alt="" loading="lazy"></div><span class="see">Te baja la cordura sin motivo</span><span class="arrow" aria-hidden="true">➜</span><span class="do">Hay tentáculos o un monstruo cerca: aléjate</span></li><li><div class="slot sm"><img src="img/treeguard.webp" alt="" loading="lazy"></div><span class="see">Un árbol se mueve</span><span class="arrow" aria-hidden="true">➜</span><span class="do">Aléjate caminando</span></li><li><div class="slot sm"><img src="img/rocks.webp" alt="" loading="lazy"></div><span class="see">Sombras circulares en el suelo (cuevas)</span><span class="arrow" aria-hidden="true">➜</span><span class="do">Apártate: caen rocas</span></li><li><div class="slot sm"><img src="img/health-meter.webp" alt="" loading="lazy"></div><span class="see">Te queda poca vida</span><span class="arrow" aria-hidden="true">➜</span><span class="do">Avisa en Discord <strong>antes</strong> de morir y ve hacia el grupo</span></li></ul>
+</section>
+
+<section class="panel" aria-label="Por estación">
+  <div class="sec-head"><div><h2>Por estación</h2></div></div>
+  <div class="seasons4"><article class="season" style="--c:#c98b2b"><header><img src="img/berries.webp" alt="" loading="lazy"><div><h3>Otoño</h3><small>Días 1-20 · la estación tranquila</small></div></header><ul><li>Aprende lo básico: luz por la noche y comer a tiempo.</li><li>Primeros sabuesos <img class="gi" src="img/hound.webp" alt=""> desde el día 6: armadura puesta.</li><li>Antes del día 20: Winter Hat <img class="gi" src="img/winter-hat.webp" alt=""> + Thermal Stone <img class="gi" src="img/thermal-stone.webp" alt="">.</li></ul></article><article class="season" style="--c:#7fb3d5"><header><img src="img/winter-hat.webp" alt="" loading="lazy"><div><h3>Invierno</h3><small>Días 21-35 · frío y Deerclops</small></div></header><ul><li>No te alejes de la base sin Thermal Stone <img class="gi" src="img/thermal-stone.webp" alt=""> caliente.</li><li>Deerclops <img class="gi" src="img/deerclops.webp" alt=""> llega hacia el día 31. Sus golpes congelan: pelea solo cuando el líder lo diga.</li></ul></article><article class="season" style="--c:#7fb069"><header><img src="img/umbrella.webp" alt="" loading="lazy"><div><h3>Primavera</h3><small>Días 36-55 · lluvia y rayos</small></div></header><ul><li>Paraguas <img class="gi" src="img/umbrella.webp" alt=""> siempre. Si se te cae el arma, estás mojado.</li><li>Las abejas <img class="gi" src="img/killer-bee.webp" alt=""> se vuelven agresivas. Hay un ganso gigante <img class="gi" src="img/moose.webp" alt=""> en los nidos: no te acerques.</li></ul></article><article class="season" style="--c:#e0694a"><header><img src="img/fire.webp" alt="" loading="lazy"><div><h3>Verano</h3><small>Días 56-70 · calor e incendios</small></div></header><ul><li>Paraguas <img class="gi" src="img/umbrella.webp" alt=""> + Thermal Stone <img class="gi" src="img/thermal-stone.webp" alt=""> fría.</li><li>Las cosas se prenden solas: si algo humea, apágalo.</li><li>Esconderse en las cuevas no te salva del Antlion <img class="gi" src="img/antlion.webp" alt="">: allí provoca derrumbes.</li></ul></article></div>
+</section>
+
+<section class="grid-2" aria-label="Si mueres y reglas del grupo">
+  <div class="panel"><div class="sec-head"><img src="img/ghost-wilson.webp" alt="" loading="lazy"><div><h2>Si mueres</h2><p>Morir cuesta un paseo, nada más.</p></div></div><ul class="steps-death"><li><div class="slot sm"><img src="img/ghost-wilson.webp" alt="" loading="lazy"></div><span>Di en Discord dónde y de qué moriste.</span></li><li><div class="slot sm"><img src="img/telltale-heart.webp" alt="" loading="lazy"></div><span>Si hay un compañero cerca con un <strong>Telltale Heart</strong>, espera a que te reviva ahí.</span></li><li><div class="slot sm"><img src="img/florid-postern.webp" alt="" loading="lazy"></div><span>Si no, ve al <strong>portal de inicio (Florid Postern)</strong> y revive.</span></li><li><div class="slot sm"><img src="img/crock-pot.webp" alt="" loading="lazy"></div><span>Como fantasma, <strong>no toques</strong> el Crock Pot ni a los cerdos <img class="gi" src="img/pig.webp" alt="">: los estropeas o los vuelves locos.</span></li><li><div class="slot sm"><img src="img/booster-shot.webp" alt="" loading="lazy"></div><span>Revivir baja un poco tu vida máxima. Pide una <strong>Booster Shot</strong> en la base para recuperarla.</span></li></ul></div>
+  <div class="panel"><div class="sec-head"><div><h2>Reglas del grupo</h2></div></div><ol class="rules"><li><span>Nunca mates al Rock Master <img class="gi" src="img/rock-lobster.webp" alt=""> ni a los murciélagos gigantes. Los necesitamos vivos para el final.</span></li><li><span>La Ancient Key <img class="gi" src="img/ancient-key.webp" alt=""> y la Keystone nunca suben a la superficie.</span></li><li><span>De noche, siempre con luz <img class="gi" src="img/torch.webp" alt="">.</span></li><li><span>Si no sabes qué hacer → haz tu <strong>tarea por defecto</strong> (está en tu ficha).</span></li><li><span>Avisa <strong>antes</strong> de morir, no después.</span></li><li><span>Si mueres → al portal <img class="gi" src="img/florid-postern.webp" alt=""> y vuelves.</span></li><li><span>Nadie toca un jefe sin el «vamos» del líder.</span></li></ol></div>
+</section>
+
+<p class="muted" style="font-size:.85rem">Fuente: wiki oficial dontstarve.wiki.gg, versión del juego de oct-2026 (Cursed Confrontation Part 2). Los mods Combined Status e Insight muestran en números lo que aquí se describe con señales.</p>
 </main>
+<footer class="site-foot">
+  <span>Guía de fans, no oficial · Arte © Klei Entertainment</span>
+  <span>Versión del juego oct-2026</span>
+</footer>
 </body>
 </html>
