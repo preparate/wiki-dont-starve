@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WX-78 — Nuestra guía DST</title>
+<meta name="description" content="Ficha de WX-78: misión, equipo, comida y cómo no morir.">
+<meta name="theme-color" content="#121010">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<style>:root{--accent:#6d7b86;--accent-2:#e0b54e;--ghost:url(img/ghost-wx-78.webp)}</style>
+<script src="sitio.js" defer></script>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11V6a1.5 1.5 0 013 0v4M10 10V4.5a1.5 1.5 0 013 0V10M13 10V5.5a1.5 1.5 0 013 0V11M16 11V8a1.5 1.5 0 013 0v6a7 7 0 01-7 7h-1a6 6 0 01-5-2.7L4 14.5a1.6 1.6 0 012.6-1.8L8 14"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 010 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></symbol>
+</svg>
+<header class="top"><a class="brand" href="index.html"><img src="img/torch.webp" alt="" loading="lazy">Nuestra guía</a></header>
+
+<button class="pause-btn" id="menu-btn" type="button" aria-haspopup="dialog" aria-controls="pause">
+  <span class="slot" aria-hidden="true"><img src="img/torch.webp" alt="" loading="lazy"></span>Menú <kbd aria-hidden="true">M</kbd>
+</button>
+<div class="peek" id="peek" inert>
+  <div class="peek-head"><b>¿A dónde vamos?</b><span>Clic para ver todo</span></div>
+  <nav class="peek-grid" aria-label="Atajos"><a href="index.html"><div class="slot"><img src="img/campfire.webp" alt="" loading="lazy"></div>Inicio</a><a href="tareas.html"><div class="slot"><img src="img/drying-rack.webp" alt="" loading="lazy"></div>Tareas</a><a href="F-hoja-de-ruta.html"><div class="slot"><img src="img/shrouded-queen.webp" alt="" loading="lazy"></div>Ruta</a><a href="D-por-que-me-mori.html"><div class="slot"><img src="img/telltale-heart.webp" alt="" loading="lazy"></div>Me morí</a></nav>
+  <div class="peek-chars" aria-label="Fichas de personaje"><a href="E-ficha-wigfrid.html" title="Wigfrid"><img src="img/wigfrid-dst.webp" alt="Wigfrid" loading="lazy"></a><a href="E-ficha-wolfgang.html" title="Wolfgang"><img src="img/wolfgang-dst.webp" alt="Wolfgang" loading="lazy"></a><a href="E-ficha-winona.html" title="Winona"><img src="img/winona-dst.webp" alt="Winona" loading="lazy"></a><a href="E-ficha-wilson.html" title="Wilson"><img src="img/wilson-dst.webp" alt="Wilson" loading="lazy"></a><a href="E-ficha-warly.html" title="Warly"><img src="img/warly-dst.webp" alt="Warly" loading="lazy"></a><a href="E-ficha-woodie.html" title="Woodie"><img src="img/woodie-dst.webp" alt="Woodie" loading="lazy"></a><a href="E-ficha-wickerbottom.html" title="Wickerbottom"><img src="img/wickerbottom-dst.webp" alt="Wickerbottom" loading="lazy"></a></div>
+</div>
+<dialog class="pause" id="pause" aria-labelledby="pause-t">
+  <div class="pause-inner" id="pause-inner">
+    <div class="pause-top">
+      <h2 id="pause-t">¿A dónde vamos?</h2>
+      <form method="dialog"><button class="close-btn" aria-label="Cerrar menú"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+    </div>
+    <nav class="pause-grid" aria-label="Secciones"><a class="pause-card" href="index.html"><img src="img/campfire.webp" alt="" loading="lazy"><b>Inicio</b><span>La portada del grupo</span></a><a class="pause-card" href="tareas.html"><img src="img/drying-rack.webp" alt="" loading="lazy"><b>Tareas en vivo</b><span>Qué toca hacer ahora</span></a><a class="pause-card" href="F-hoja-de-ruta.html"><img src="img/shrouded-queen.webp" alt="" loading="lazy"><b>Hoja de ruta</b><span>El camino hasta Charlie</span></a><a class="pause-card" href="D-por-que-me-mori.html"><img src="img/telltale-heart.webp" alt="" loading="lazy"><b>¿Por qué me morí?</b><span>Muertes típicas y qué hacer</span></a></nav>
+    <div>
+      <h3 style="font-size:1.4rem;margin-block-end:.7rem">Fichas de personaje</h3>
+      <nav class="pause-chars" aria-label="Fichas de personaje"><a href="E-ficha-wigfrid.html"><img src="img/wigfrid-dst.webp" alt="" loading="lazy">Wigfrid</a><a href="E-ficha-wolfgang.html"><img src="img/wolfgang-dst.webp" alt="" loading="lazy">Wolfgang</a><a href="E-ficha-winona.html"><img src="img/winona-dst.webp" alt="" loading="lazy">Winona</a><a href="E-ficha-wilson.html"><img src="img/wilson-dst.webp" alt="" loading="lazy">Wilson</a><a href="E-ficha-warly.html"><img src="img/warly-dst.webp" alt="" loading="lazy">Warly</a><a href="E-ficha-woodie.html"><img src="img/woodie-dst.webp" alt="" loading="lazy">Woodie</a><a href="E-ficha-wickerbottom.html"><img src="img/wickerbottom-dst.webp" alt="" loading="lazy">Wickerbottom</a><a href="E-ficha-wendy.html"><img src="img/wendy-dst.webp" alt="" loading="lazy">Wendy</a><a href="E-ficha-wx-78.html" aria-current="page"><img src="img/wx-78-dst.webp" alt="" loading="lazy">WX-78</a><a href="E-ficha-maxwell.html"><img src="img/maxwell-dst.webp" alt="" loading="lazy">Maxwell</a><a href="E-ficha-wortox.html"><img src="img/wortox-dst.webp" alt="" loading="lazy">Wortox</a><a href="E-ficha-wanda.html"><img src="img/wanda-dst.webp" alt="" loading="lazy">Wanda</a><a href="E-ficha-willow.html"><img src="img/willow-dst.webp" alt="" loading="lazy">Willow</a><a href="E-ficha-wes.html"><img src="img/wes-dst.webp" alt="" loading="lazy">Wes</a><a href="E-ficha-webber.html"><img src="img/webber-dst.webp" alt="" loading="lazy">Webber</a><a href="E-ficha-wormwood.html"><img src="img/wormwood-dst.webp" alt="" loading="lazy">Wormwood</a><a href="E-ficha-walter.html"><img src="img/walter-dst.webp" alt="" loading="lazy">Walter</a><a href="E-ficha-wurt.html"><img src="img/wurt-dst.webp" alt="" loading="lazy">Wurt</a></nav>
+    </div>
+  </div>
+</dialog>
+<nav class="dock" aria-label="Principal"><ul><li><a href="index.html"><div class="slot"><img src="img/campfire.webp" alt="" loading="lazy"></div><span>Inicio</span></a></li><li><a href="tareas.html"><div class="slot"><img src="img/drying-rack.webp" alt="" loading="lazy"></div><span>Tareas</span></a></li><li><a href="F-hoja-de-ruta.html"><div class="slot"><img src="img/shrouded-queen.webp" alt="" loading="lazy"></div><span>Ruta</span></a></li><li><a href="D-por-que-me-mori.html"><div class="slot"><img src="img/telltale-heart.webp" alt="" loading="lazy"></div><span>Me morí</span></a></li><li><a href="index.html#personajes" aria-current="page"><div class="slot"><img class="face" src="img/wx-78-dst.webp" alt=""></div><span>Personajes</span></a></li></ul></nav>
+<main class="page">
+
+<nav class="crumbs" aria-label="Estás en"><a href="index.html">Inicio</a><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg><a href="index.html#personajes">Personajes</a><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg><span aria-current="page">WX-78</span></nav>
+<section class="f-hero" aria-labelledby="h-name">
+  <img class="card-art" src="img/wx-78-dst.webp" alt="WX-78" loading="lazy">
+  <div>
+    <span class="f-tag">Opción del líder · Robot</span>
+    <h1 id="h-name">WX-78</h1>
+    <p class="role">El robot que odia la carne y el agua. Se mejora con circuitos.</p>
+    <div class="stats">
+      <div class="meter"><img src="img/health-meter.webp" alt="" loading="lazy"><div><b>100</b><small>Vida</small></div></div>
+      <div class="meter"><img src="img/hunger-meter.webp" alt="" loading="lazy"><div><b>100</b><small>Hambre</small></div></div>
+      <div class="meter"><img src="img/sanity-meter.webp" alt="" loading="lazy"><div><b>100</b><small>Cordura</small></div></div>
+      <div class="diff">Dificultad<b aria-label="4 de 5">★★★★☆</b></div>
+    </div>
+  </div>
+</section>
+
+<p class="mission">Si lo juegas, eres el <strong>robot de rescate</strong>: con cuerpos de repuesto repartidos por el mapa nunca pierdes el progreso y llegas rápido a donde alguien está en apuros.</p>
+
+<section class="panel" aria-label="Tus piezas">
+  <div class="sec-head"><div><h2>Tus piezas</h2></div></div>
+  <div class="gear"><div class="gear-item"><div class="slots"><div><div class="slot"><img src="img/bio-scanalyzer.webp" alt="" loading="lazy"></div><div class="label">Escáner</div></div><span class="arrow" aria-hidden="true">➜</span><div><div class="slot"><img src="img/circuit.webp" alt="" loading="lazy"></div><div class="label">Circuito</div></div></div><p><b class="t">Escáner → Circuitos</b> Escaneas criaturas con el Bio Scanalyzer y desbloqueas <strong>circuitos</strong> que te dan más vida, más hambre, más cordura, luz o velocidad.<small>Los circuitos gastan carga. Sin carga, se apagan.</small></p></div><div class="gear-item stack"><div class="chain"><div class="slot sm"><img src="img/red-gem.webp" alt="" loading="lazy"></div><span class="arrow" aria-hidden="true">›</span><div class="slot sm"><img src="img/gears.webp" alt="" loading="lazy"></div></div><p><b class="t">Cuerpo de repuesto (Backup Chassis)</b> Con tu árbol fabricas cuerpos de repuesto con una gema roja y engranajes <img class="gi" src="img/gears.webp" alt="">. <strong>Si mueres, vuelves en uno de ellos.</strong><small>Repártelos: uno en la base, otro en las cuevas.</small></p></div><div class="gear-item"><div class="slots"><div><div class="slot"><img src="img/lightning-rod.webp" alt="" loading="lazy"></div><div class="label">Carga</div></div></div><p><b class="t">Cómo cargarte</b> Te recargas solo poco a poco, con rayos, con un pararrayos recién golpeado o con el generador de Winona. <strong>Los engranajes ya no cargan</strong>: solo dan vida, hambre y cordura.</p></div></div>
+</section>
+
+<section class="grid-2" aria-label="Qué hacer y qué no">
+  <div class="panel"><div class="sec-head"><div><h2>Haz esto</h2></div></div><ul class="dolist do"><li><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><strong>Escanea todo lo que veas.</strong><small>Cada criatura nueva puede darte un circuito.</small></li><li><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><strong>Ten siempre un cuerpo de repuesto en la base.</strong><small>Así morir no te cuesta nada.</small></li><li><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><strong>Lleva paraguas <img class="gi" src="img/umbrella.webp" alt=""> en primavera.</strong><small>El agua te quita vida y carga.</small></li></ul></div>
+  <div class="panel"><div class="sec-head"><div><h2>No hagas esto</h2></div></div><ul class="dolist dont"><li><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span><strong>No te mojes.</strong><small>La lluvia te hace daño y te descarga.</small></li><li><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span><strong>No pases hambre.</strong><small>Con hambre no recuperas carga.</small></li><li><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span><strong>No vayas delante los primeros días.</strong><small>Al principio eres el más frágil del grupo.</small></li></ul></div>
+</section>
+
+<section class="panel" aria-label="Tus ventajas">
+  <div class="sec-head"><div><h2>Tus ventajas</h2></div></div>
+  <div class="powers"><div class="power"><b><img class="gi" src="img/circuit.webp" alt="" loading="lazy">Circuitos</b><p>Te construyes a tu gusto: más vida, más hambre, luz, velocidad…</p></div><div class="power"><b><img class="gi" src="img/gears.webp" alt="" loading="lazy">Casi inmortal</b><p>Con cuerpos de repuesto vuelves solo, sin corazones ni ayuda.</p></div><div class="power"><b><span class="emo" aria-hidden="true">🛰️</span>Drones</b><p>Con el árbol: dron que dibuja el mapa, dron almacén y dron que ataca.</p></div></div>
+</section>
+
+<section class="default-task" aria-label="Tu tarea por defecto">
+  <div class="slot lg"><img src="img/bio-scanalyzer.webp" alt="" loading="lazy"></div>
+  <div><span class="label-tag">¿No sabes qué hacer? · Tu tarea por defecto</span><p><strong>Explora y escanea criaturas</strong> para tus circuitos, y marca en el mapa lo que encuentres.</p></div>
+</section>
+
+<section class="panel" aria-label="Tu plato favorito">
+  <div class="sec-head"><img src="img/crock-pot.webp" alt="" loading="lazy"><div><h2>Tu plato favorito</h2></div></div>
+  <div class="fav-meta"><h3>Butter Muffin</h3><span class="diff">Dificultad del plato <b>★★☆☆☆</b></span></div>
+  <div class="fav-recipe"><div class="slot"><img src="img/butterfly-wings.webp" alt="" loading="lazy"><span class="qty">×1</span></div><span class="op" aria-hidden="true">+</span><div class="slot"><img src="img/carrot.webp" alt="" loading="lazy"><span class="qty">×1</span></div><span class="op" aria-hidden="true">+</span><div class="slot"><img src="img/ice.webp" alt="" loading="lazy"><span class="qty">×2</span></div><span class="op" aria-hidden="true">➜</span><div class="slot"><img src="img/crock-pot.webp" alt="" loading="lazy"></div><span class="op" aria-hidden="true">➜</span><div class="slot lg gold"><img src="img/butter-muffin.webp" alt="" loading="lazy"></div></div>
+  <p style="margin-block-start:.7rem">1 ala de mariposa + 1 verdura + 2 de relleno, en el Crock Pot. <strong>Sin carne.</strong></p>
+  <div class="fav-cols">
+    <div><span class="label-tag">Qué te da</span><div class="fav-stats"><span><img src="img/hunger-meter.webp" alt="" loading="lazy"><b>52,5</b>&nbsp;hambre</span><span><img src="img/health-meter.webp" alt="" loading="lazy"><b>20</b>&nbsp;vida</span><span><img src="img/sanity-meter.webp" alt="" loading="lazy"><b>5</b>&nbsp;cordura</span></div><p>A ti te da 52,5 de hambre (a los demás, 37,5) y dura 15 días.</p></div>
+    <div><span class="label-tag">Lo difícil de conseguir</span><p>Las alas <img class="gi" src="img/butterfly-wings.webp" alt="">: atrapa mariposas con una red de día, junto a las flores.</p><p class="why">Dificultad 2: las mariposas salen solas de las flores.</p></div>
+  </div>
+</section>
+
+<section class="grid-2" aria-label="Comida y muertes típicas">
+  <div class="panel"><div class="sec-head"><div><h2>Qué comes</h2></div></div><div class="foods"><figure><div class="slot"><img src="img/butter-muffin.webp" alt="" loading="lazy"></div>Butter Muffin (favorito)</figure><figure><div class="slot"><img src="img/meatballs.webp" alt="" loading="lazy"></div>Meatballs</figure><figure><div class="slot"><img src="img/rot.webp" alt="" loading="lazy"></div>Comida pasada o podrida</figure></div><p class="muted" style="margin-block-start:.8rem;font-size:.93rem">Comes de todo, <strong>incluso comida pasada o podrida</strong> sin que te siente mal.</p></div>
+  <div class="panel"><div class="sec-head"><div><h2>Así suele morir WX-78</h2></div></div><ul class="ghosts"><li>Mojarse en primavera y quedarse sin carga en mitad del camino.</li><li>Ir delante los primeros días, con solo 100 de vida.</li><li>Pasar hambre: sin comida, la carga no vuelve.</li></ul>
+    <p class="muted" style="margin-block-start:.9rem;font-size:.9rem">¿Te ha pasado? Mira <a href="D-por-que-me-mori.html">¿Por qué me morí?</a></p></div>
+</section>
+
+<section class="panel" aria-label="Tu papel en el camino a Charlie">
+  <div class="sec-head"><div><h2>Tu papel en el camino a Charlie</h2></div></div>
+  <ol class="road"><li><div class="boss"><img src="img/bio-scanalyzer.webp" alt="" loading="lazy"></div><div><b>Al principio</b><span>Escaneas, exploras y montas tus primeros circuitos.</span></div></li><li><div class="boss"><img src="img/gears.webp" alt="" loading="lazy"></div><div><b>En las cuevas</b><span>Repartes cuerpos de repuesto: base, cuevas y zona del jefe.</span></div></li><li><div class="boss"><img src="img/umbrella.webp" alt="" loading="lazy"></div><div><b>Primavera</b><span>Tu peor estación: paraguas y techo.</span></div></li><li><div class="boss"><img src="img/shrouded-queen.webp" alt="" loading="lazy"></div><div><b>Pelea final</b><span>Si mueres dentro, vuelves en tu cuerpo de repuesto.</span></div></li></ol>
+</section>
+
+<section class="panel" aria-label="Puntos de habilidad">
+  <div class="sec-head"><div><h2>Cuando tengas puntos de habilidad</h2></div></div>
+  <div class="skill"><div class="icons"><div class="slot sm"><img src="img/gears.webp" alt="" loading="lazy"></div><div class="slot sm"><img src="img/red-gem.webp" alt="" loading="lazy"></div></div><div><strong>1.º Cold Standby I · 2.º Inhabited Machine I</strong><p>La primera te deja fabricar el cuerpo de repuesto; la segunda, volver a él al morir. Más tarde, <strong>Remote Transfer</strong>: saltar a cualquiera de tus cuerpos, como un teletransporte.</p></div></div>
+</section>
+
+<nav class="pager" aria-label="Otros personajes">
+  <a class="prev" href="E-ficha-wendy.html"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg><span class="face "><img src="img/wendy-dst.webp" alt="" loading="lazy"></span><span><small>Anterior</small><b>Wendy</b></span></a>
+  <a class="next" href="E-ficha-maxwell.html"><span><small>Siguiente</small><b>Maxwell</b></span><span class="face "><img src="img/maxwell-dst.webp" alt="" loading="lazy"></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+</nav>
+</main>
+<footer class="site-foot">
+  <span>Guía de fans, no oficial · Arte © Klei Entertainment</span>
+  <span>Versión del juego oct-2026</span>
+</footer>
+</body>
+</html>
