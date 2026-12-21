@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wickerbottom — Ficha de personaje</title>
+<link rel="stylesheet" href="ficha.css">
+<style>:root { --accent: #466a35; --accent-2: #dcb658; --ghost: url(img/ghost-wickerbottom.webp); }</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="5"/></filter>
+</svg>
+
+<nav class="nav" aria-label="Mini-wiki">
+  <a class="home" href="index.html">⚑ Nuestra guía DST</a>
+  <a href="F-hoja-de-ruta.html">Hoja de ruta</a>
+  <a href="tareas.html">Tareas en vivo</a>
+  <a href="D-por-que-me-mori.html">¿Por qué me morí?</a>
+  <a href="index.html#personajes">Personajes</a>
+</nav>
+
+<article class="sheet">
+  <header class="hero">
+    <div class="portrait"><img src="img/wickerbottom.webp" alt="Wickerbottom"></div>
+    <div>
+      <span class="tag">Puesto 7 · Bibliotecaria</span>
+      <h1>Wickerbottom</h1>
+      <p class="role">La sabia del grupo. Sus libros cambian el clima y hacen crecer la comida.</p>
+      <div class="stats">
+        <div class="meter"><img src="img/health-meter.webp" alt=""><span>125<small>Vida</small></span></div>
+        <div class="meter"><img src="img/hunger-meter.webp" alt=""><span>150<small>Hambre</small></span></div>
+        <div class="meter"><img src="img/sanity-meter.webp" alt=""><span>250<small>Cordura</small></span></div>
+        <div class="diff">Dificultad<b>★★★★☆</b></div>
+      </div>
+    </div>
+  </header>
+
+  <section><h2>Tu misión</h2><p class="mission">Eres la <strong>bibliotecaria</strong>: tus libros hacen crecer la comida y protegen a todo el grupo del frío, el calor y la lluvia.</p></section>
+
+  <section><h2>Tus libros útiles</h2><div class="gear"><div class="cardsbox"><p class="cards-title"><b>Para el grupo</b> </p><div class="minis"><div class="mini"><div class="slot sm"><img src="img/horticulture-abridged.webp" alt=""></div><div><b>Horticulture</b><span>Hace crecer de golpe hasta 10 cultivos.</span></div></div><div class="mini"><div class="slot sm"><img src="img/applied-silviculture.webp" alt=""></div><div><b>Applied Silviculture</b><span>Los árboles crecen al máximo.</span></div></div><div class="mini"><div class="slot sm"><img src="img/tempering-temperatures.webp" alt=""></div><div><b>Tempering Temperatures</b><span>Pone a todos los cercanos a temperatura cómoda y secos.</span></div></div><div class="mini"><div class="slot sm"><img src="img/practical-rain-rituals.webp" alt=""></div><div><b>Practical Rain Rituals</b><span>Para (o empieza) la lluvia. Salva la primavera.</span></div></div><div class="mini"><div class="slot sm"><img src="img/the-everything-encyclopedia.webp" alt=""></div><div><b>Everything Encyclopedia</b><span>Todos cerca pueden fabricar un nivel más.</span></div></div><div class="mini"><div class="slot sm"><img src="img/sleepytime-stories.webp" alt=""></div><div><b>Sleepytime Stories</b><span>Duerme a los bichos cercanos.</span></div></div></div></div></div></section>
+
+  <section class="two">
+    <div><h2>Haz esto</h2><ul class="list do"><li><span><strong>Cuida la granja con Horticulture <img class="ico" src="img/horticulture-abridged.webp" alt="">.</strong><small>Comida para todos sin esfuerzo.</small></span></li><li><span><strong>Usa tus libros de clima para salvar al grupo.</strong><small>Frío, calor o lluvia: tú lo arreglas.</small></span></li><li><span><strong>Vigila tu cordura.</strong><small>Cada lectura cuesta 33 o 50 de cordura.</small></span></li></ul></div>
+    <div><h2>No hagas esto</h2><ul class="list dont"><li><span><strong>No leas On Tentacles <img class="ico" src="img/on-tentacles.webp" alt=""> ni The End is Nigh <img class="ico" src="img/the-end-is-nigh.webp" alt=""> sin el líder.</strong><small>Tentáculos y rayos pueden matarte a ti o quemar la base.</small></span></li><li><span><strong>No leas con la cordura baja.</strong><small>Te llenas de sombras.</small></span></li><li><span><strong>No comas comida pasada.</strong><small>Casi no te alimenta y no te cura nada.</small></span></li></ul></div>
+  </section>
+
+  <section><h2>Tus ventajas</h2><div class="power"><div><b><img class="ico" src="img/science-machine.webp" alt=""> Ciencia gratis</b><p>Sabes todas las recetas de la Science Machine desde el principio.</p></div><div><b><img class="ico" src="img/sanity-meter.webp" alt=""> Cordura alta</b><p>250 de cordura: la más alta del grupo.</p></div><div><b>📚 Libros</b><p>Efectos para todo el grupo que nadie más puede hacer.</p></div></div></section>
+
+  <section>
+    <h2>¿No sabes qué hacer?</h2>
+    <div class="default">
+      <div class="slot"><img src="img/horticulture-abridged.webp" alt=""></div>
+      <div><span class="q">Tu tarea por defecto</span><p><strong>Cuida la granja</strong>: planta, riega y usa Horticulture. Si no, recoge flores y bayas.</p></div>
+    </div>
+  </section>
+
+  <section><h2>Tu plato favorito</h2>
+    <div class="fav">
+      <div class="fav-head"><b>Surf 'n' Turf</b><span class="fav-diff">Dificultad del plato <b>★★☆☆☆</b></span></div>
+      <div class="recipe"><div class="slot qty-slot"><img src="img/freshwater-fish.webp" alt=""><span class="qty">×2</span></div><span class="op" aria-hidden="true">+</span><div class="slot qty-slot"><img src="img/meat.webp" alt=""><span class="qty">×2</span></div><span class="op" aria-hidden="true">➜</span><div class="slot"><img src="img/crock-pot.webp" alt=""></div><span class="op" aria-hidden="true">➜</span><div class="slot big"><img src="img/surf-n-turf.webp" alt=""></div></div>
+      <p class="recipe-text">2 pescados + 2 carnes, en el Crock Pot. <strong>Sin hielo</strong> de relleno.</p>
+      <div class="fav-grid">
+        <div><span class="q">Qué te da</span><div class="fav-stats"><span><img src="img/hunger-meter.webp" alt=""><b>52.5</b> hambre</span><span><img src="img/health-meter.webp" alt=""><b>60</b> vida</span><span><img src="img/sanity-meter.webp" alt=""><b>33</b> cordura</span></div><p>Uno de los mejores platos del juego: <strong>60 de vida y 33 de cordura</strong>. A ti te da además 52,5 de hambre (a los demás, 37,5).</p></div>
+        <div><span class="q">Lo difícil de conseguir</span><p>El pescado <img class="ico" src="img/freshwater-fish.webp" alt="">: con una caña (Fishing Rod <img class="ico" src="img/fishing-rod.webp" alt="">) en un estanque o en el lago del Oasis, junto a la base.</p><p class="why">Dificultad 2: pescar es fácil y tranquilo, solo lleva un rato.</p></div>
+      </div>
+    </div></section>
+
+  <section class="two">
+    <div><h2>Qué comes</h2><div class="food"><figure><div class="slot"><img src="img/surf-n-turf.webp" alt=""></div>Surf &#x27;n&#x27; Turf (favorito)</figure><figure><div class="slot"><img src="img/meatballs.webp" alt=""></div>Meatballs</figure></div><p class="note">Comes de todo, pero <strong>fresco</strong>: la comida pasada casi no te sirve. <strong>No puedes dormir</strong> (ni en tienda ni en saco).</p></div>
+    <div><h2>Así suele morir Wickerbottom</h2><ul class="deaths"><li>Leer con poca cordura y quedar rodeada de sombras.</li><li>Comer comida pasada pensando que cura.</li><li>Un rayo de The End is Nigh encima de ella.</li></ul></div>
+  </section>
+
+  <section><h2>Tu papel en el camino a Charlie</h2><ol class="road"><li><div class="boss"><img src="img/horticulture-abridged.webp" alt=""></div><div><b>Al principio</b>Granja y comida para el invierno.</div></li><li><div class="boss"><img src="img/tempering-temperatures.webp" alt=""></div><div><b>Invierno y verano</b>Tempering Temperatures salva al grupo del frío y del calor.</div></li><li><div class="boss"><img src="img/practical-rain-rituals.webp" alt=""></div><div><b>Primavera</b>Paras la lluvia: menos mojados, menos rayos.</div></li><li><div class="boss"><img src="img/shrouded-queen.webp" alt=""></div><div><b>Pelea final</b>Apoyo: comida, libros útiles y daño a distancia cuando el líder diga.</div></li></ol></section>
+
+  <section>
+    <h2>Sin árbol de habilidades</h2>
+    <div class="skill"><div class="icons"><div class="slot sm"><img src="img/the-everything-encyclopedia.webp" alt=""></div></div><div><strong>Tu fuerza son los libros</strong><p>Wickerbottom no tiene árbol de habilidades. Empieza con Horticulture y Tempering Temperatures. La Everything Encyclopedia ayuda a todo el grupo a avanzar más rápido.</p></div></div>
+  </section>
+
+  <footer>
+    <span>¿Has muerto? Mira <a href="D-por-que-me-mori.html">¿Por qué me morí?</a></span>
+    <span>Puesto 7 · Guía de fans, no oficial · Arte © Klei Entertainment · Versión del juego oct-2026</span>
+  </footer>
+</article>
+</body>
+</html>

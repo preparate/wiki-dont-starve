@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woodie — Ficha de personaje</title>
+<link rel="stylesheet" href="ficha.css">
+<style>:root { --accent: #9a3a22; --accent-2: #e3b552; --ghost: url(img/ghost-woodie.webp); }</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="5"/></filter>
+</svg>
+
+<nav class="nav" aria-label="Mini-wiki">
+  <a class="home" href="index.html">⚑ Nuestra guía DST</a>
+  <a href="F-hoja-de-ruta.html">Hoja de ruta</a>
+  <a href="tareas.html">Tareas en vivo</a>
+  <a href="D-por-que-me-mori.html">¿Por qué me morí?</a>
+  <a href="index.html#personajes">Personajes</a>
+</nav>
+
+<article class="sheet">
+  <header class="hero">
+    <div class="portrait"><img src="img/woodie.webp" alt="Woodie"></div>
+    <div>
+      <span class="tag">Puesto 6 · Leñador y explorador</span>
+      <h1>Woodie</h1>
+      <p class="role">El leñador maldito. Madera sin fin con Lucy y tres formas de bestia.</p>
+      <div class="stats">
+        <div class="meter"><img src="img/health-meter.webp" alt=""><span>150<small>Vida</small></span></div>
+        <div class="meter"><img src="img/hunger-meter.webp" alt=""><span>150<small>Hambre</small></span></div>
+        <div class="meter"><img src="img/sanity-meter.webp" alt=""><span>200<small>Cordura</small></span></div>
+        <div class="diff">Dificultad<b>★★★☆☆</b></div>
+      </div>
+    </div>
+  </header>
+
+  <section><h2>Tu misión</h2><p class="mission">Eres el <strong>leñador y explorador</strong>: madera infinita con Lucy y, transformado en ganso, el más rápido del mapa (hasta cruzas el agua).</p></section>
+
+  <section><h2>Tu hacha y tus formas</h2><div class="gear"><div class="path single"><div><div class="slot"><img src="img/lucy-the-axe.webp" alt=""></div><div class="label">Inicial</div></div><p><b>Lucy the Axe</b> Tu hacha. <strong>Nunca se rompe</strong> y tala más rápido que un hacha normal. Además habla.</p></div><div class="cardsbox"><p class="cards-title"><b>Las formas de bestia</b> Te transformas comiendo un ídolo (Kitschy Idol), con la luna llena o comiendo 2 comidas de monstruo seguidas.</p><div class="minis"><div class="mini"><div class="slot sm"><img src="img/werebeaver.webp" alt=""></div><div><b>Castor (Werebeaver)</b><span>Tala, pica y cava rapidísimo. Ídolo: <img class="ico" src="img/kitschy-beaver-idol.webp" alt=""></span></div></div><div class="mini"><div class="slot sm"><img src="img/weremoose.webp" alt=""></div><div><b>Alce (Weremoose)</b><span>Para pelear: recibe un 90 % menos de daño. Ídolo: <img class="ico" src="img/kitschy-moose-idol.webp" alt=""></span></div></div><div class="mini"><div class="slot sm"><img src="img/weregoose.webp" alt=""></div><div><b>Ganso (Weregoose)</b><span>Corre muchísimo y <strong>cruza el agua</strong>. Ídolo: <img class="ico" src="img/kitschy-goose-idol.webp" alt=""></span></div></div></div></div></div></section>
+
+  <section class="two">
+    <div><h2>Haz esto</h2><ul class="list do"><li><span><strong>Tala troncos <img class="ico" src="img/log.webp" alt=""> para la base.</strong><small>Con Lucy nunca te quedas sin hacha.</small></span></li><li><span><strong>Explora el mapa (y el mar) en forma de ganso <img class="ico" src="img/weregoose.webp" alt="">.</strong><small>Eres quien mejor encuentra cosas lejanas.</small></span></li><li><span><strong>Antes de transformarte, guarda lo que llevas equipado.</strong><small>Al transformarte se cae todo lo equipado (menos la mochila).</small></span></li></ul></div>
+    <div><h2>No hagas esto</h2><ul class="list dont"><li><span><strong>No te transformes con poca vida.</strong><small>En forma de bestia cuesta mucho curarse.</small></span></li><li><span><strong>No comas justo antes de transformarte.</strong><small>Al volver a la forma humana tienes el hambre a 0.</small></span></li><li><span><strong>No olvides la luna llena.</strong><small>Te transformas sin querer: avisa al grupo.</small></span></li></ul></div>
+  </section>
+
+  <section><h2>Tus ventajas</h2><div class="power"><div><b><img class="ico" src="img/lucy-the-axe.webp" alt=""> Lucy</b><p>Hacha infinita y rápida.</p></div><div><b>🌙 Visión de noche</b><p>Transformado ves en la oscuridad y no pasas frío ni calor.</p></div><div><b><img class="ico" src="img/weregoose.webp" alt=""> Explorador</b><p>El ganso cruza el agua: ideal para buscar cosas en el mar.</p></div></div></section>
+
+  <section>
+    <h2>¿No sabes qué hacer?</h2>
+    <div class="default">
+      <div class="slot"><img src="img/log.webp" alt=""></div>
+      <div><span class="q">Tu tarea por defecto</span><p><strong>Tala troncos para el cofre común</strong>. Si sobran, explora y marca cosas en el mapa.</p></div>
+    </div>
+  </section>
+
+  <section><h2>Tu plato favorito</h2>
+    <div class="fav">
+      <div class="fav-head"><b>Honey Nuggets</b><span class="fav-diff">Dificultad del plato <b>★★☆☆☆</b></span></div>
+      <div class="recipe"><div class="slot qty-slot"><img src="img/honey.webp" alt=""><span class="qty">×1</span></div><span class="op" aria-hidden="true">+</span><div class="slot qty-slot"><img src="img/meat.webp" alt=""><span class="qty">×1</span></div><span class="op" aria-hidden="true">+</span><div class="slot qty-slot"><img src="img/berries.webp" alt=""><span class="qty">×2</span></div><span class="op" aria-hidden="true">➜</span><div class="slot"><img src="img/crock-pot.webp" alt=""></div><span class="op" aria-hidden="true">➜</span><div class="slot big"><img src="img/honey-nuggets.webp" alt=""></div></div>
+      <p class="recipe-text">1 miel + <strong>solo 1</strong> carne + 2 de relleno (bayas o hielo), en el Crock Pot. Con más carne sale Honey Ham; con ramitas, otro plato.</p>
+      <div class="fav-grid">
+        <div><span class="q">Qué te da</span><div class="fav-stats"><span><img src="img/hunger-meter.webp" alt=""><b>52.5</b> hambre</span><span><img src="img/health-meter.webp" alt=""><b>20</b> vida</span><span><img src="img/sanity-meter.webp" alt=""><b>5</b> cordura</span></div><p>A ti te da 52,5 de hambre (a los demás, 37,5) y dura 15 días.</p></div>
+        <div><span class="q">Lo difícil de conseguir</span><p>La miel <img class="ico" src="img/honey.webp" alt="">, de las colmenas (Bee Box <img class="ico" src="img/bee-box.webp" alt="">) de la base. Recógela de día con armadura, o de noche cuando las abejas duermen.</p><p class="why">Dificultad 2: con colmenas en la base es fácil; sin ellas hay que ir a por miel salvaje.</p></div>
+      </div>
+    </div></section>
+
+  <section class="two">
+    <div><h2>Qué comes</h2><div class="food"><figure><div class="slot"><img src="img/honey-nuggets.webp" alt=""></div>Honey Nuggets (favorito)</figure><figure><div class="slot"><img src="img/meatballs.webp" alt=""></div>Meatballs</figure><figure><div class="slot"><img src="img/kitschy-goose-idol.webp" alt=""></div>Ídolos (para transformarte)</figure></div><p class="note">Comes de todo. Los ídolos se «comen» para transformarte.</p></div>
+    <div><h2>Así suele morir Woodie</h2><ul class="deaths"><li>Transformarse con poca vida.</li><li>Luna llena en mal momento, soltando todo el equipo.</li><li>Despertar a un Treeguard <img class="ico" src="img/treeguard.webp" alt=""> al talar y no alejarse caminando.</li></ul></div>
+  </section>
+
+  <section><h2>Tu papel en el camino a Charlie</h2><ol class="road"><li><div class="boss"><img src="img/log.webp" alt=""></div><div><b>Al principio</b>Madera para toda la base.</div></li><li><div class="boss"><img src="img/weregoose.webp" alt=""></div><div><b>Explorando</b>En forma de ganso recorres el mapa y marcas lo importante.</div></li><li><div class="boss"><img src="img/boat.webp" alt=""></div><div><b>El mar</b>Ayudas a encontrar el <strong>remolino gigante</strong> del océano, que lleva a una zona clave del plan.</div></li><li><div class="boss"><img src="img/shrouded-queen.webp" alt=""></div><div><b>Pelea final</b>En forma de alce aguantas muchísimo. El líder dirá si te transformas.</div></li></ol></section>
+
+  <section>
+    <h2>Cuando tengas puntos de habilidad</h2>
+    <div class="skill"><div class="icons"><div class="slot sm"><img src="img/weremoose.webp" alt=""></div><div class="slot sm"><img src="img/lucy-the-axe.webp" alt=""></div></div><div><strong>1.º Transformation Timer I · 2.º The Weremoose I</strong><p>La primera hace que tus formas duren más. La segunda hace que el alce <img class="ico" src="img/weremoose.webp" alt=""> no se frene contra los obstáculos. «Quick Picker I» (recoger más rápido) también es buena elección.</p></div></div>
+  </section>
+
+  <footer>
+    <span>¿Has muerto? Mira <a href="D-por-que-me-mori.html">¿Por qué me morí?</a></span>
+    <span>Puesto 6 · Guía de fans, no oficial · Arte © Klei Entertainment · Versión del juego oct-2026</span>
+  </footer>
+</article>
+</body>
+</html>

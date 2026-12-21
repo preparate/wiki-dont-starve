@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestra guía DST</title>
+<link rel="stylesheet" href="ficha.css">
+<style>
+  :root { --accent: #7a4a1c; --accent-2: #e0b54e; }
+  .sheet { max-width: 960px; }
+  .lead { font-size: 1.1rem; max-width: 60ch; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .9rem; }
+  .tile { display: grid; grid-template-columns: 56px 1fr; gap: .8rem; align-items: center; text-decoration: none; color: inherit;
+    background: rgb(255 250 235 / .7); border: 2px solid #c9b48a; border-radius: 12px; padding: .8rem 1rem; transition: border-color .15s, transform .15s; }
+  .tile:hover, .tile:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+  .tile b { display: block; font-size: 1.05rem; color: var(--accent); }
+  .tile span { font-size: .9rem; }
+  .tile .slot { width: 52px; height: 52px; }
+  .chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .9rem; }
+  .char { text-align: center; text-decoration: none; color: inherit; background: rgb(255 250 235 / .6); border: 2px solid #c9b48a; border-radius: 12px; padding: .7rem .4rem; transition: border-color .15s, transform .15s; }
+  .char:hover, .char:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+  .char img { width: 96px; height: 96px; object-fit: contain; }
+  .char b { display: block; margin-top: .3rem; }
+  .char small { display: block; font-size: .8rem; opacity: .8; }
+  @media (prefers-reduced-motion: reduce) { .tile, .char { transition: none; } .tile:hover, .char:hover { transform: none; } }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Mini-wiki">
+  <a class="home" href="index.html" aria-current="page">⚑ Nuestra guía DST</a>
+  <a href="F-hoja-de-ruta.html">Hoja de ruta</a>
+  <a href="tareas.html">Tareas en vivo</a>
+  <a href="D-por-que-me-mori.html">¿Por qué me morí?</a>
+  <a href="#personajes">Personajes</a>
+</nav>
+
+<article class="sheet">
+  <h1>Nuestra guía DST</h1>
+  <p class="lead">Todo lo que necesitas para que lleguemos juntos hasta <strong>Charlie</strong>, sin agobios. Corto, con dibujos y al grano.</p>
+
+  <section>
+    <h2>Empieza aquí</h2>
+    <div class="tiles">
+      <a class="tile" href="tareas.html">
+        <div class="slot"><img src="img/science-machine.webp" alt=""></div>
+        <div><b>Tareas en vivo</b><span>Coge una tarea, hazla y márcala. Así nadie se queda sin saber qué hacer.</span></div>
+      </a>
+      <a class="tile" href="D-por-que-me-mori.html">
+        <div class="slot"><img src="img/telltale-heart.webp" alt=""></div>
+        <div><b>¿Por qué me morí?</b><span>Las muertes típicas, cómo verlas venir y qué hacer si te pasa.</span></div>
+      </a>
+      <a class="tile" href="F-hoja-de-ruta.html">
+        <div class="slot"><img src="img/shrouded-queen.webp" alt=""></div>
+        <div><b>Hoja de ruta</b><span>El camino hasta el jefe final, paso a paso.</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="personajes">
+    <h2>Personajes</h2>
+    <p>El líder te asigna uno. Abre su ficha: misión, equipo, comida, cómo suele morir y qué hacer si no sabes qué hacer.</p>
+    <div class="chars">
+      <a class="char" href="E-ficha-wigfrid.html"><img src="img/wigfrid.webp" alt=""><b>Wigfrid</b><small>Tanque</small></a>
+      <a class="char" href="E-ficha-wolfgang.html"><img src="img/wolfgang.webp" alt=""><b>Wolfgang</b><small>Daño y fuerza</small></a>
+      <a class="char" href="E-ficha-winona.html"><img src="img/winona.webp" alt=""><b>Winona</b><small>Ingeniera</small></a>
+      <a class="char" href="E-ficha-wilson.html"><img src="img/wilson.webp" alt=""><b>Wilson</b><small>Recolector y alquimista</small></a>
+      <a class="char" href="E-ficha-warly.html"><img src="img/warly.webp" alt=""><b>Warly</b><small>Cocinero</small></a>
+      <a class="char" href="E-ficha-woodie.html"><img src="img/woodie.webp" alt=""><b>Woodie</b><small>Leñador y explorador</small></a>
+      <a class="char" href="E-ficha-wickerbottom.html"><img src="img/wickerbottom.webp" alt=""><b>Wickerbottom</b><small>Bibliotecaria</small></a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Guía de fans, no oficial · Arte © Klei Entertainment</span>
+    <span>Versión del juego oct-2026</span>
+  </footer>
+</article>
+</body>
+</html>

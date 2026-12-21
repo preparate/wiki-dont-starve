@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wolfgang — Ficha de personaje</title>
+<link rel="stylesheet" href="ficha.css">
+<style>:root { --accent: #b5541c; --accent-2: #f0c24b; --ghost: url(img/ghost-wolfgang.webp); }</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="5"/></filter>
+</svg>
+
+<nav class="nav" aria-label="Mini-wiki">
+  <a class="home" href="index.html">⚑ Nuestra guía DST</a>
+  <a href="F-hoja-de-ruta.html">Hoja de ruta</a>
+  <a href="tareas.html">Tareas en vivo</a>
+  <a href="D-por-que-me-mori.html">¿Por qué me morí?</a>
+  <a href="index.html#personajes">Personajes</a>
+</nav>
+
+<article class="sheet">
+  <header class="hero">
+    <div class="portrait"><img src="img/wolfgang.webp" alt="Wolfgang"></div>
+    <div>
+      <span class="tag">Puesto 2 · Daño y fuerza</span>
+      <h1>Wolfgang</h1>
+      <p class="role">El forzudo del grupo. Cuanto más entrena y come, más pega y más rápido trabaja.</p>
+      <div class="stats">
+        <div class="meter"><img src="img/health-meter.webp" alt=""><span>200<small>Vida</small></span></div>
+        <div class="meter"><img src="img/hunger-meter.webp" alt=""><span>200<small>Hambre</small></span></div>
+        <div class="meter"><img src="img/sanity-meter.webp" alt=""><span>200<small>Cordura</small></span></div>
+        <div class="diff">Dificultad<b>★★☆☆☆</b></div>
+      </div>
+    </div>
+  </header>
+
+  <section><h2>Tu misión</h2><p class="mission">Eres el <strong>puño del grupo</strong>: en forma fuerte (Mighty) haces el <strong>doble de daño</strong>. Tu trabajo es mantenerte fuerte y bien comido.</p></section>
+
+  <section><h2>Tu equipo</h2><div class="gear"><div class="path"><div><div class="slot"><img src="img/dumbbell.webp" alt=""></div><div class="label">Inicial</div></div><span class="arrow" aria-hidden="true">➜</span><div><div class="slot"><img src="img/golden-dumbbell.webp" alt=""></div><div class="label">Mejor</div></div><p><b>Pesas</b> Levantar pesas te pone fuerte. Las de oro y mármol <img class="ico" src="img/marbell.webp" alt=""> suben la fuerza más rápido y duran más.<small>Dumbbell: 4 <img class="ico" src="img/rocks.webp" alt=""> rocas + 1 <img class="ico" src="img/twigs.webp" alt=""> ramita · Golden: 4 <img class="ico" src="img/gold-nugget.webp" alt=""> oro + 1 ramita · Marbell: 4 <img class="ico" src="img/marble.webp" alt=""> mármol + 1 ramita.</small></p></div><div class="path single"><div><div class="slot"><img src="img/mighty-gym.webp" alt=""></div><div class="label">Gimnasio</div></div><p><b>Mighty Gym</b> Entrenas con dos objetos pesados en un minijuego de ritmo. Es la forma más rápida de subir la fuerza en la base.<small>4 tablas, 2 piedra cortada y 3 cuerdas.</small></p></div><div class="path single"><div><div class="slot"><img src="img/coaching-whistle.webp" alt=""></div><div class="label">Silbato</div></div><p><b>Coaching Whistle</b> Con la habilidad «Coach Wolfgang»: tus seguidores hacen el doble de daño 10 s y los compañeros cercanos recuperan cordura.<small>1 <img class="ico" src="img/flint.webp" alt=""> pedernal + 1 cuerda.</small></p></div></div></section>
+
+  <section class="two">
+    <div><h2>Haz esto</h2><ul class="list do"><li><span><strong>Pica piedra, oro y pedernal <img class="ico" src="img/pickaxe.webp" alt="">.</strong><small>Cada golpe de pico te hace más fuerte. Trabajar es tu entrenamiento.</small></span></li><li><span><strong>Come mucho y a tiempo.</strong><small>Con el estómago bajo, tu fuerza se va mucho más rápido.</small></span></li><li><span><strong>Llega a los jefes en forma Mighty.</strong><small>Barra de fuerza arriba = el doble de daño.</small></span></li></ul></div>
+    <div><h2>No hagas esto</h2><ul class="list dont"><li><span><strong>No pelees en forma débil (Wimpy).</strong><small>Haces menos daño y trabajas más lento.</small></span></li><li><span><strong>No dejes que el hambre llegue a 0.</strong><small>Tu fuerza se desploma en segundos.</small></span></li><li><span><strong>No te quedes solo de noche.</strong><small>Pierdes más cordura que los demás si estás solo.</small></span></li></ul></div>
+  </section>
+
+  <section><h2>Tu superpoder: la barra de fuerza</h2><div class="power"><div><b>🥀 Wimpy (débil)</b><p>Por debajo de 25. Haces el 75 % del daño y trabajas más lento.</p></div><div><b>💪 Normal</b><p>Entre 25 y 75. Lo normal de cualquier personaje.</p></div><div><b>🔥 Mighty (fuerte)</b><p>75 o más: <strong>doble de daño</strong>, trabajas un 50 % más rápido y el equipo pesado no te frena.</p></div></div></section>
+
+  <section>
+    <h2>¿No sabes qué hacer?</h2>
+    <div class="default">
+      <div class="slot"><img src="img/pickaxe.webp" alt=""></div>
+      <div><span class="q">Tu tarea por defecto</span><p><strong>Pica piedra, oro y pedernal para el cofre común</strong>. Llenas el cofre y te pones fuerte a la vez.</p></div>
+    </div>
+  </section>
+
+  <section><h2>Tu plato favorito</h2>
+    <div class="fav">
+      <div class="fav-head"><b>Roasted Potato</b><span class="fav-diff">Dificultad del plato <b>★★☆☆☆</b></span></div>
+      <div class="recipe"><div class="slot qty-slot"><img src="img/potato.webp" alt=""><span class="qty">×1</span></div><span class="op" aria-hidden="true">➜</span><div class="slot"><img src="img/campfire.webp" alt=""></div><span class="op" aria-hidden="true">➜</span><div class="slot big"><img src="img/roasted-potato.webp" alt=""></div></div>
+      <p class="recipe-text">Una patata asada al fuego. <strong>No hace falta Crock Pot</strong>: se cocina en cualquier hoguera.</p>
+      <div class="fav-grid">
+        <div><span class="q">Qué te da</span><div class="fav-stats"><span><img src="img/hunger-meter.webp" alt=""><b>40</b> hambre</span><span><img src="img/health-meter.webp" alt=""><b>20</b> vida</span><span><img src="img/sanity-meter.webp" alt=""><b>0</b> cordura</span></div><p>A ti te da 40 de hambre (a los demás, 25) y 20 de vida. Es un tentempié rápido para no perder la fuerza.</p></div>
+        <div><span class="q">Lo difícil de conseguir</span><p>Las patatas <img class="ico" src="img/potato.webp" alt=""> salen de la <strong>granja</strong>: al plantar semillas <img class="ico" src="img/seeds.webp" alt=""> a veces sale patata. Pídeselas a quien lleve la granja.</p><p class="why">Dificultad 2: cocinarla es trivial; lo único es que la granja dé patatas.</p></div>
+      </div>
+    </div></section>
+
+  <section class="two">
+    <div><h2>Qué comes</h2><div class="food"><figure><div class="slot"><img src="img/roasted-potato.webp" alt=""></div>Roasted Potato (favorito)</figure><figure><div class="slot"><img src="img/meatballs.webp" alt=""></div>Meatballs</figure><figure><div class="slot"><img src="img/bacon-and-eggs.webp" alt=""></div>Bacon and Eggs</figure><figure><div class="slot"><img src="img/meat.webp" alt=""></div>Carne</figure></div><p class="note">Comes de todo, pero <strong>mucho</strong>: tienes 200 de hambre. Pide al cocinero que cuente contigo.</p></div>
+    <div><h2>Así suele morir Wolfgang</h2><ul class="deaths"><li>Llegar a un jefe en forma débil porque no comió.</li><li>Quedarse solo de noche y perder la cabeza.</li><li>Pelear sin armadura, confiando en que pega mucho.</li></ul></div>
+  </section>
+
+  <section><h2>Tu papel en el camino a Charlie</h2><ol class="road"><li><div class="boss"><img src="img/deerclops.webp" alt=""></div><div><b>Al principio</b>Picas y entrenas. Contra Deerclops eres quien más daño hace.</div></li><li><div class="boss"><img src="img/thulecite.webp" alt=""></div><div><b>En las cuevas y las Ruinas</b>Picas Thulecite <img class="ico" src="img/thulecite.webp" alt=""> y fósiles para el equipo de las Ruinas.</div></li><li><div class="boss"><img src="img/dragonfly.webp" alt=""></div><div><b>Jefes grandes</b>Eres el daño principal mientras Wigfrid aguanta delante.</div></li><li><div class="boss"><img src="img/shrouded-queen.webp" alt=""></div><div><b>Pelea final</b>Daño cuerpo a cuerpo en los momentos en que se puede pegar de cerca. El líder avisa cuándo.</div></li></ol></section>
+
+  <section>
+    <h2>Cuando tengas puntos de habilidad</h2>
+    <div class="skill"><div class="icons"><div class="slot sm"><img src="img/coaching-whistle.webp" alt=""></div><div class="slot sm"><img src="img/mighty-gym.webp" alt=""></div></div><div><strong>1.º Coach Wolfgang · 2.º Gym Mastery</strong><p>«Coach Wolfgang» te da el silbato <img class="ico" src="img/coaching-whistle.webp" alt=""> (cordura para el grupo). «Gym Mastery» hace que el gimnasio <img class="ico" src="img/mighty-gym.webp" alt=""> se complete solo, sin minijuego.</p></div></div>
+  </section>
+
+  <footer>
+    <span>¿Has muerto? Mira <a href="D-por-que-me-mori.html">¿Por qué me morí?</a></span>
+    <span>Puesto 2 · Guía de fans, no oficial · Arte © Klei Entertainment · Versión del juego oct-2026</span>
+  </footer>
+</article>
+</body>
+</html>

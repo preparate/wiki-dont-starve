@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoja de ruta — Nuestra guía DST</title>
+<link rel="stylesheet" href="ficha.css">
+<style>
+  :root { --accent: #7a4a1c; --accent-2: #e0b54e; }
+  .sheet { max-width: 960px; }
+  .lead { font-size: 1.1rem; max-width: 60ch; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .9rem; }
+  .tile { display: grid; grid-template-columns: 56px 1fr; gap: .8rem; align-items: center; text-decoration: none; color: inherit;
+    background: rgb(255 250 235 / .7); border: 2px solid #c9b48a; border-radius: 12px; padding: .8rem 1rem; transition: border-color .15s, transform .15s; }
+  .tile:hover, .tile:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+  .tile b { display: block; font-size: 1.05rem; color: var(--accent); }
+  .tile span { font-size: .9rem; }
+  .tile .slot { width: 52px; height: 52px; }
+  .chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .9rem; }
+  .char { text-align: center; text-decoration: none; color: inherit; background: rgb(255 250 235 / .6); border: 2px solid #c9b48a; border-radius: 12px; padding: .7rem .4rem; transition: border-color .15s, transform .15s; }
+  .char:hover, .char:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+  .char img { width: 96px; height: 96px; object-fit: contain; }
+  .char b { display: block; margin-top: .3rem; }
+  .char small { display: block; font-size: .8rem; opacity: .8; }
+  @media (prefers-reduced-motion: reduce) { .tile, .char { transition: none; } .tile:hover, .char:hover { transform: none; } }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Mini-wiki">
+  <a class="home" href="index.html" >⚑ Nuestra guía DST</a>
+  <a href="F-hoja-de-ruta.html" aria-current="page">Hoja de ruta</a>
+  <a href="tareas.html">Tareas en vivo</a>
+  <a href="D-por-que-me-mori.html">¿Por qué me morí?</a>
+  <a href="index.html#personajes">Personajes</a>
+</nav>
+
+<article class="sheet">
+  <h1>Hoja de ruta</h1>
+  <p class="lead">Esta página está en preparación: aquí verás el camino completo hasta Charlie, fase por fase.</p>
+  <p>Mientras tanto, mira las <a href="tareas.html">tareas en vivo</a>: están ordenadas por fases y te dicen qué toca ahora.</p>
+  <footer><span>Guía de fans, no oficial · Arte © Klei Entertainment</span><span>Versión del juego oct-2026</span></footer>
+</article>
+</body>
+</html>

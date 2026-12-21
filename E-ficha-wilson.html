@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wilson — Ficha de personaje</title>
+<link rel="stylesheet" href="ficha.css">
+<style>:root { --accent: #5a4790; --accent-2: #e0b54e; --ghost: url(img/ghost-wilson.webp); }</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="5"/></filter>
+</svg>
+
+<nav class="nav" aria-label="Mini-wiki">
+  <a class="home" href="index.html">⚑ Nuestra guía DST</a>
+  <a href="F-hoja-de-ruta.html">Hoja de ruta</a>
+  <a href="tareas.html">Tareas en vivo</a>
+  <a href="D-por-que-me-mori.html">¿Por qué me morí?</a>
+  <a href="index.html#personajes">Personajes</a>
+</nav>
+
+<article class="sheet">
+  <header class="hero">
+    <div class="portrait"><img src="img/wilson.webp" alt="Wilson"></div>
+    <div>
+      <span class="tag">Puesto 4 · Recolector y alquimista</span>
+      <h1>Wilson</h1>
+      <p class="role">El científico del grupo. Junta recursos y convierte unos en otros.</p>
+      <div class="stats">
+        <div class="meter"><img src="img/health-meter.webp" alt=""><span>150<small>Vida</small></span></div>
+        <div class="meter"><img src="img/hunger-meter.webp" alt=""><span>150<small>Hambre</small></span></div>
+        <div class="meter"><img src="img/sanity-meter.webp" alt=""><span>200<small>Cordura</small></span></div>
+        <div class="diff">Dificultad<b>★☆☆☆☆</b></div>
+      </div>
+    </div>
+  </header>
+
+  <section><h2>Tu misión</h2><p class="mission">Eres el <strong>recolector y alquimista</strong>: llenas los cofres y, con tu árbol, fabricas la <strong>gema iridiscente</strong> <img class="ico" src="img/iridescent-gem.webp" alt=""> que necesitamos para llegar al final.</p></section>
+
+  <section><h2>Tus herramientas</h2><div class="gear"><div class="chainbox"><div class="chain"><div class="slot sm"><img src="img/red-gem.webp" alt=""></div><span class="arrow sm" aria-hidden="true">›</span><div class="slot sm"><img src="img/blue-gem.webp" alt=""></div><span class="arrow sm" aria-hidden="true">›</span><div class="slot sm"><img src="img/purple-gem.webp" alt=""></div><span class="arrow sm" aria-hidden="true">›</span><div class="slot sm"><img src="img/orange-gem.webp" alt=""></div><span class="arrow sm" aria-hidden="true">›</span><div class="slot sm"><img src="img/yellow-gem.webp" alt=""></div><span class="arrow sm" aria-hidden="true">›</span><div class="slot sm"><img src="img/green-gem.webp" alt=""></div><span class="arrow sm" aria-hidden="true">›</span><div class="slot sm"><img src="img/iridescent-gem.webp" alt=""></div></div><p><b>Alquimia de gemas</b> Con tu árbol puedes convertir gemas: 2 rojas → 1 azul, roja + azul → morada, 3 moradas → naranja, 3 naranjas → amarilla, 3 amarillas → verde, y <strong>6 gemas de colores distintos → 1 Iridescent Gem</strong>.<small>La Iridescent Gem abre el camino al Sanctum. Es una pieza clave del plan.</small></p></div><div class="path"><div><div class="slot"><img src="img/razor.webp" alt=""></div><div class="label">Navaja</div></div><span class="arrow" aria-hidden="true">➜</span><div><div class="slot"><img src="img/beard-hair.webp" alt=""></div><div class="label">Pelo</div></div><p><b>Tu barba</b> Te abriga en invierno. Al afeitarla da <strong>pelo de barba</strong>: con 4 se hace una Meat Effigy, que sirve para revivir sin perder vida máxima.<small>Aféitate cuando acabe el invierno, no antes.</small></p></div><div class="path single"><div><div class="slot"><img src="img/torch.webp" alt=""></div><div class="label">Antorcha</div></div><p><b>Antorcha mejorada</b> Con el árbol de la antorcha, tus antorchas duran hasta el doble e iluminan más lejos.</p></div></div></section>
+
+  <section class="two">
+    <div><h2>Haz esto</h2><ul class="list do"><li><span><strong>Recoge hierba <img class="ico" src="img/cut-grass.webp" alt="">, ramitas <img class="ico" src="img/twigs.webp" alt=""> y troncos <img class="ico" src="img/log.webp" alt="">.</strong><small>Y trasplanta arbustos a la base: en el oasis no crecen solos.</small></span></li><li><span><strong>Guarda tu pelo de barba <img class="ico" src="img/beard-hair.webp" alt="">.</strong><small>4 hacen una Meat Effigy: revivir sin perder vida máxima.</small></span></li><li><span><strong>Convierte lo que sobra en lo que falta.</strong><small>Ramitas en troncos, rocas en pedernal, gemas en gemas mejores.</small></span></li></ul></div>
+    <div><h2>No hagas esto</h2><ul class="list dont"><li><span><strong>No vayas en primera línea.</strong><small>No tienes ninguna ventaja en combate.</small></span></li><li><span><strong>No te afeites en invierno.</strong><small>La barba es tu abrigo.</small></span></li><li><span><strong>No gastes gemas sin preguntar.</strong><small>Son para el plan: la Iridescent Gem y el equipo de las Ruinas.</small></span></li></ul></div>
+  </section>
+
+  <section><h2>Tus ventajas</h2><div class="power"><div><b>🧪 Alquimia</b><p>Conviertes recursos: lo más valioso son las gemas.</p></div><div><b>🧔 Barba</b><p>Abrigo gratis en invierno y pelo para la Meat Effigy.</p></div><div><b><img class="ico" src="img/torch.webp" alt=""> Antorcha</b><p>Con tu árbol, tus antorchas duran más e iluminan más.</p></div></div></section>
+
+  <section>
+    <h2>¿No sabes qué hacer?</h2>
+    <div class="default">
+      <div class="slot"><img src="img/cut-grass.webp" alt=""></div>
+      <div><span class="q">Tu tarea por defecto</span><p><strong>Recoge hierba, ramitas y troncos para el cofre común</strong>, o trasplanta arbustos a la base.</p></div>
+    </div>
+  </section>
+
+  <section><h2>Tu plato favorito</h2>
+    <div class="fav">
+      <div class="fav-head"><b>Bacon and Eggs</b><span class="fav-diff">Dificultad del plato <b>★★★☆☆</b></span></div>
+      <div class="recipe"><div class="slot qty-slot"><img src="img/egg.webp" alt=""><span class="qty">×2</span></div><span class="op" aria-hidden="true">+</span><div class="slot qty-slot"><img src="img/meat.webp" alt=""><span class="qty">×2</span></div><span class="op" aria-hidden="true">➜</span><div class="slot"><img src="img/crock-pot.webp" alt=""></div><span class="op" aria-hidden="true">➜</span><div class="slot big"><img src="img/bacon-and-eggs.webp" alt=""></div></div>
+      <p class="recipe-text">2 huevos + 2 carnes, en el Crock Pot. <strong>Sin verduras</strong>: con verdura sale otro plato.</p>
+      <div class="fav-grid">
+        <div><span class="q">Qué te da</span><div class="fav-stats"><span><img src="img/hunger-meter.webp" alt=""><b>90</b> hambre</span><span><img src="img/health-meter.webp" alt=""><b>20</b> vida</span><span><img src="img/sanity-meter.webp" alt=""><b>5</b> cordura</span></div><p>A ti te da 90 de hambre (a los demás, 75) y <strong>dura 20 días</strong>: ideal para llevar en expediciones largas.</p></div>
+        <div><span class="q">Lo difícil de conseguir</span><p>Los huevos <img class="ico" src="img/egg.webp" alt="">: atrapa un pájaro con una trampa, mételo en una jaula (Birdcage <img class="ico" src="img/birdcage.webp" alt="">) y dale carne: pone un huevo por cada carne.</p><p class="why">Dificultad 3: hay que montar antes la trampa, la jaula y el pájaro; después sale solo.</p></div>
+      </div>
+    </div></section>
+
+  <section class="two">
+    <div><h2>Qué comes</h2><div class="food"><figure><div class="slot"><img src="img/bacon-and-eggs.webp" alt=""></div>Bacon and Eggs (favorito)</figure><figure><div class="slot"><img src="img/meatballs.webp" alt=""></div>Meatballs</figure></div><p class="note">Comes de todo, sin manías.</p></div>
+    <div><h2>Así suele morir Wilson</h2><ul class="deaths"><li>En primera línea sin armadura.</li><li>Sin luz, lejos de la base.</li><li>Afeitado en pleno invierno.</li></ul></div>
+  </section>
+
+  <section><h2>Tu papel en el camino a Charlie</h2><ol class="road"><li><div class="boss"><img src="img/cut-grass.webp" alt=""></div><div><b>Al principio</b>Llenas los cofres y trasplantas lo que la base necesita.</div></li><li><div class="boss txt">⛏</div><div><b>En las cuevas</b>Picas fósiles y recoges lo que encuentres para el equipo de las Ruinas.</div></li><li><div class="boss"><img src="img/dragonfly.webp" alt=""></div><div><b>Verano</b>Con las gemas de la Dragonfly fabricas la <strong>Iridescent Gem</strong> <img class="ico" src="img/iridescent-gem.webp" alt="">.</div></li><li><div class="boss"><img src="img/shrouded-queen.webp" alt=""></div><div><b>Pelea final</b>Apoyo: llevas comida y curación de sobra y pegas cuando el líder diga.</div></li></ol></section>
+
+  <section>
+    <h2>Cuando tengas puntos de habilidad</h2>
+    <div class="skill"><div class="icons"><div class="slot sm"><img src="img/iridescent-gem.webp" alt=""></div><div class="slot sm"><img src="img/purple-gem.webp" alt=""></div></div><div><strong>1.º Transmutación de gemas (I, II y III) · 2.º Antorcha</strong><p>Ve directo a <strong>Transmute Gems III</strong>: es la que fabrica la Iridescent Gem <img class="ico" src="img/iridescent-gem.webp" alt="">. Después, las mejoras de antorcha.</p></div></div>
+  </section>
+
+  <footer>
+    <span>¿Has muerto? Mira <a href="D-por-que-me-mori.html">¿Por qué me morí?</a></span>
+    <span>Puesto 4 · Guía de fans, no oficial · Arte © Klei Entertainment · Versión del juego oct-2026</span>
+  </footer>
+</article>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warly — Ficha de personaje</title>
+<link rel="stylesheet" href="ficha.css">
+<style>:root { --accent: #2c6b66; --accent-2: #e8b54a; --ghost: url(img/ghost-warly.webp); }</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="5"/></filter>
+</svg>
+
+<nav class="nav" aria-label="Mini-wiki">
+  <a class="home" href="index.html">⚑ Nuestra guía DST</a>
+  <a href="F-hoja-de-ruta.html">Hoja de ruta</a>
+  <a href="tareas.html">Tareas en vivo</a>
+  <a href="D-por-que-me-mori.html">¿Por qué me morí?</a>
+  <a href="index.html#personajes">Personajes</a>
+</nav>
+
+<article class="sheet">
+  <header class="hero">
+    <div class="portrait"><img src="img/warly.webp" alt="Warly"></div>
+    <div>
+      <span class="tag">Puesto 5 · Cocinero</span>
+      <h1>Warly</h1>
+      <p class="role">El chef del grupo. Su comida con especias hace a todos más fuertes.</p>
+      <div class="stats">
+        <div class="meter"><img src="img/health-meter.webp" alt=""><span>150<small>Vida</small></span></div>
+        <div class="meter"><img src="img/hunger-meter.webp" alt=""><span>250<small>Hambre</small></span></div>
+        <div class="meter"><img src="img/sanity-meter.webp" alt=""><span>200<small>Cordura</small></span></div>
+        <div class="diff">Dificultad<b>★★★☆☆</b></div>
+      </div>
+    </div>
+  </header>
+
+  <section><h2>Tu misión</h2><p class="mission">Eres el <strong>chef</strong>: mantienes al grupo bien comido y, antes de cada jefe, repartes platos con especias que hacen a todos más duros.</p></section>
+
+  <section><h2>Tu cocina</h2><div class="gear"><div class="path single"><div><div class="slot"><img src="img/portable-crock-pot.webp" alt=""></div><div class="label">Olla</div></div><p><b>Portable Crock Pot</b> Tu olla de bolsillo: cocina más rápido y se lleva en el inventario. Solo en ella puedes hacer tus 11 platos únicos.</p></div><div class="path"><div><div class="slot"><img src="img/portable-grinding-mill.webp" alt=""></div><div class="label">Molino</div></div><span class="arrow" aria-hidden="true">➜</span><div><div class="slot"><img src="img/portable-seasoning-station.webp" alt=""></div><div class="label">Especiar</div></div><p><b>Molino → Estación de especias</b> El molino fabrica especias y la estación se las pone a un plato del Crock Pot. <strong>Los platos especiados los pueden comer todos.</strong></p></div><div class="cardsbox"><p class="cards-title"><b>Las especias</b> </p><div class="minis"><div class="mini"><div class="slot sm"><img src="img/garlic-powder.webp" alt=""></div><div><b>Garlic Powder</b><span>Recibes un 33 % menos de daño (4 min).</span></div></div><div class="mini"><div class="slot sm"><img src="img/chili-flakes.webp" alt=""></div><div><b>Chili Flakes</b><span>Haces un 20 % más de daño (4 min).</span></div></div><div class="mini"><div class="slot sm"><img src="img/honey-crystals.webp" alt=""></div><div><b>Honey Crystals</b><span>Talas, picas y martilleas el doble de rápido (4 min).</span></div></div><div class="mini"><div class="slot sm"><img src="img/seasoning-salt.webp" alt=""></div><div><b>Seasoning Salt</b><span>El plato cura un 25 % más.</span></div></div></div></div><div class="path single"><div><div class="slot"><img src="img/chef-pouch.webp" alt=""></div><div class="label">Bolsa</div></div><p><b>Chef Pouch</b> Va en el pecho: 6 casillas más y la comida dura un 33 % más.</p></div></div></section>
+
+  <section class="two">
+    <div><h2>Haz esto</h2><ul class="list do"><li><span><strong>Cocina para todos y llena el Ice Box <img class="ico" src="img/ice-box.webp" alt="">.</strong><small>Que nadie tenga que salir a por comida.</small></span></li><li><span><strong>Antes de cada jefe, ajo <img class="ico" src="img/garlic-powder.webp" alt=""> y chile <img class="ico" src="img/chili-flakes.webp" alt=""> para el grupo.</strong><small>Menos daño recibido y más daño hecho para todos.</small></span></li><li><span><strong>Varía tus platos.</strong><small>Si repites el mismo, cada vez te llena menos.</small></span></li></ul></div>
+    <div><h2>No hagas esto</h2><ul class="list dont"><li><span><strong>No intentes comer comida cruda.</strong><small>Solo comes platos del Crock Pot.</small></span></li><li><span><strong>No salgas lejos sin platos en la bolsa.</strong><small>Te da hambre más rápido que a los demás.</small></span></li><li><span><strong>No repitas el mismo plato.</strong><small>Tras 2 días sin comerlo vuelve a llenar como al principio.</small></span></li></ul></div>
+  </section>
+
+  <section><h2>Tus especias</h2><div class="power"><div><b><img class="ico" src="img/garlic-powder.webp" alt=""> Ajo</b><p>−33 % de daño recibido. Antes de los jefes.</p></div><div><b><img class="ico" src="img/chili-flakes.webp" alt=""> Chile</b><p>+20 % de daño. Antes de los jefes.</p></div><div><b><img class="ico" src="img/honey-crystals.webp" alt=""> Miel cristalizada</b><p>Trabajo al doble. Para días de picar y talar.</p></div></div></section>
+
+  <section>
+    <h2>¿No sabes qué hacer?</h2>
+    <div class="default">
+      <div class="slot"><img src="img/crock-pot.webp" alt=""></div>
+      <div><span class="q">Tu tarea por defecto</span><p><strong>Cocina</strong>: rellena los Crock Pots y el Ice Box. Si no hay ingredientes, sal a por bayas, carne o miel.</p></div>
+    </div>
+  </section>
+
+  <section><h2>Tu plato favorito</h2><div class="fav none"><p>Warly <strong>no tiene plato favorito</strong>. Su fuerza está en la variedad: sus platos únicos de la olla portátil <img class="ico" src="img/portable-crock-pot.webp" alt=""> y las especias <img class="ico" src="img/garlic-powder.webp" alt=""> que hacen más fuertes los platos de todo el grupo.</p></div></section>
+
+  <section class="two">
+    <div><h2>Qué comes</h2><div class="food"><figure><div class="slot"><img src="img/meatballs.webp" alt=""></div>Meatballs</figure><figure><div class="slot"><img src="img/bacon-and-eggs.webp" alt=""></div>Bacon and Eggs</figure><figure class="bad"><div class="slot"><img src="img/carrot.webp" alt=""></div>Comida cruda</figure><figure class="bad"><div class="slot"><img src="img/berries.webp" alt=""></div>Bayas crudas</figure></div><p class="note">Solo comes <strong>platos del Crock Pot</strong>, y cada plato repetido te llena menos.</p></div>
+    <div><h2>Así suele morir Warly</h2><ul class="deaths"><li>Morir de hambre en una expedición larga, sin platos encima.</li><li>Comer siempre lo mismo hasta que ya no le llena.</li><li>Quedarse en la cocina mientras el grupo pelea… y que el jefe llegue a la base.</li></ul></div>
+  </section>
+
+  <section><h2>Tu papel en el camino a Charlie</h2><ol class="road"><li><div class="boss"><img src="img/crock-pot.webp" alt=""></div><div><b>Al principio</b>Comida estable para pasar el invierno sin sustos.</div></li><li><div class="boss txt">⛏</div><div><b>En las cuevas</b>Llevas platos a las expediciones de las Ruinas.</div></li><li><div class="boss"><img src="img/dragonfly.webp" alt=""></div><div><b>Jefes grandes</b>Ajo y chile para todos antes de cada jefe.</div></li><li><div class="boss"><img src="img/shrouded-queen.webp" alt=""></div><div><b>Pelea final</b>Justo antes de la pelea final, platos con especias para todo el grupo.</div></li></ol></section>
+
+  <section>
+    <h2>Sin árbol de habilidades</h2>
+    <div class="skill"><div class="icons"><div class="slot sm"><img src="img/portable-crock-pot.webp" alt=""></div></div><div><strong>Tu fuerza está desde el día 1</strong><p>Warly no tiene árbol de habilidades. Aprende 3 o 4 platos fáciles (Meatballs <img class="ico" src="img/meatballs.webp" alt="">, Bacon and Eggs <img class="ico" src="img/bacon-and-eggs.webp" alt="">…) y ve rotándolos.</p></div></div>
+  </section>
+
+  <footer>
+    <span>¿Has muerto? Mira <a href="D-por-que-me-mori.html">¿Por qué me morí?</a></span>
+    <span>Puesto 5 · Guía de fans, no oficial · Arte © Klei Entertainment · Versión del juego oct-2026</span>
+  </footer>
+</article>
+</body>
+</html>

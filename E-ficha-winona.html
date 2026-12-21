@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winona — Ficha de personaje</title>
+<link rel="stylesheet" href="ficha.css">
+<style>:root { --accent: #2f6280; --accent-2: #e3b04b; --ghost: url(img/ghost-winona.webp); }</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="5"/></filter>
+</svg>
+
+<nav class="nav" aria-label="Mini-wiki">
+  <a class="home" href="index.html">⚑ Nuestra guía DST</a>
+  <a href="F-hoja-de-ruta.html">Hoja de ruta</a>
+  <a href="tareas.html">Tareas en vivo</a>
+  <a href="D-por-que-me-mori.html">¿Por qué me morí?</a>
+  <a href="index.html#personajes">Personajes</a>
+</nav>
+
+<article class="sheet">
+  <header class="hero">
+    <div class="portrait"><img src="img/winona.webp" alt="Winona"></div>
+    <div>
+      <span class="tag">Puesto 3 · Ingeniera</span>
+      <h1>Winona</h1>
+      <p class="role">La constructora del grupo. Monta la base y la defiende con sus máquinas.</p>
+      <div class="stats">
+        <div class="meter"><img src="img/health-meter.webp" alt=""><span>150<small>Vida</small></span></div>
+        <div class="meter"><img src="img/hunger-meter.webp" alt=""><span>150<small>Hambre</small></span></div>
+        <div class="meter"><img src="img/sanity-meter.webp" alt=""><span>200<small>Cordura</small></span></div>
+        <div class="diff">Dificultad<b>★★☆☆☆</b></div>
+      </div>
+    </div>
+  </header>
+
+  <section><h2>Tu misión</h2><p class="mission">Eres la <strong>ingeniera</strong>: construyes la base y la defiendes con catapultas y focos, para que los demás aprendan sin miedo.</p></section>
+
+  <section><h2>Tus máquinas</h2><div class="gear"><div class="path single"><div><div class="slot"><img src="img/trusty-tape.webp" alt=""></div><div class="label">Inicial</div></div><p><b>Trusty Tape</b> Empiezas con 3. Repara la ropa, tapa las fugas del barco <img class="ico" src="img/boat.webp" alt=""> y es material de tus máquinas.</p></div><div class="path"><div><div class="slot"><img src="img/winonas-generator.webp" alt=""></div><div class="label">Energía</div></div><span class="arrow" aria-hidden="true">➜</span><div><div class="slot"><img src="img/winonas-catapult.webp" alt=""></div><div class="label">Defensa</div></div><p><b>Generador → Catapulta</b> El generador funciona con salitre <img class="ico" src="img/nitre.webp" alt=""> y da energía a tus <strong>catapultas</strong>, que disparan solas a los enemigos que se acercan a la base.<small>El G.E.M.erator <img class="ico" src="img/winonas-g-e-m-erator.webp" alt=""> funciona con gemas y dura hasta 6 días.</small></p></div><div class="path single"><div><div class="slot"><img src="img/winonas-spotlight.webp" alt=""></div><div class="label">Luz</div></div><p><b>Foco (Spotlight)</b> Ilumina a los jugadores cercanos. Necesita energía del generador.</p></div></div></section>
+
+  <section class="two">
+    <div><h2>Haz esto</h2><ul class="list do"><li><span><strong>Construye y ordena la base.</strong><small>Cofres con cartel, Crock Pots <img class="ico" src="img/crock-pot.webp" alt="">, secaderos… Tú fabricas el doble de rápido.</small></span></li><li><span><strong>Defiende la base con catapultas.</strong><small>Siempre con el generador alimentado.</small></span></li><li><span><strong>Lleva comida encima.</strong><small>Fabricar te da algo de hambre.</small></span></li></ul></div>
+    <div><h2>No hagas esto</h2><ul class="list dont"><li><span><strong>No construyas máquinas sin la habilidad «Portability».</strong><small>Sin ella no podrás moverlas y pierdes los materiales.</small></span></li><li><span><strong>No fabriques sin parar con hambre baja.</strong><small>Por debajo de 50 de hambre fabricas lentísimo.</small></span></li><li><span><strong>No dejes los generadores sin combustible.</strong><small>Una catapulta sin energía no defiende nada.</small></span></li></ul></div>
+  </section>
+
+  <section><h2>Tus ventajas</h2><div class="power"><div><b>⚙️ Manos rápidas</b><p>Fabricas el doble de rápido que nadie.</p></div><div><b>🌑 Truco contra la oscuridad</b><p>Esquivas el <strong>primer</strong> golpe de la oscuridad. Solo el primero: lleva luz igual.</p></div><div><b>🏗️ Tus máquinas</b><p>Catapultas, focos y generadores que solo tú sabes construir.</p></div></div></section>
+
+  <section>
+    <h2>¿No sabes qué hacer?</h2>
+    <div class="default">
+      <div class="slot"><img src="img/winonas-generator.webp" alt=""></div>
+      <div><span class="q">Tu tarea por defecto</span><p><strong>Mejora la base</strong>: cofres con cartel, recargar generadores, reparar con cinta. Si todo está listo, recoge piedra y madera.</p></div>
+    </div>
+  </section>
+
+  <section><h2>Tu plato favorito</h2>
+    <div class="fav">
+      <div class="fav-head"><b>Vegetable Stinger</b><span class="fav-diff">Dificultad del plato <b>★★★☆☆</b></span></div>
+      <div class="recipe"><div class="slot qty-slot"><img src="img/toma-root.webp" alt=""><span class="qty">×1</span></div><span class="op" aria-hidden="true">+</span><div class="slot qty-slot"><img src="img/ice.webp" alt=""><span class="qty">×1</span></div><span class="op" aria-hidden="true">+</span><div class="slot qty-slot"><img src="img/carrot.webp" alt=""><span class="qty">×2</span></div><span class="op" aria-hidden="true">➜</span><div class="slot"><img src="img/crock-pot.webp" alt=""></div><span class="op" aria-hidden="true">➜</span><div class="slot big"><img src="img/vegetable-stinger.webp" alt=""></div></div>
+      <p class="recipe-text">1 tomate (Toma Root) o espárrago <img class="ico" src="img/asparagus.webp" alt=""> + 1 hielo + 2 verduras, en el Crock Pot. <strong>Nada de carne ni ramitas.</strong></p>
+      <div class="fav-grid">
+        <div><span class="q">Qué te da</span><div class="fav-stats"><span><img src="img/hunger-meter.webp" alt=""><b>40</b> hambre</span><span><img src="img/health-meter.webp" alt=""><b>3</b> vida</span><span><img src="img/sanity-meter.webp" alt=""><b>33</b> cordura</span></div><p>A ti te da 40 de hambre (a los demás, 25) y <strong>33 de cordura</strong>: perfecto tras una noche dura. Dura 15 días.</p></div>
+        <div><span class="q">Lo difícil de conseguir</span><p>El tomate y el espárrago salen de la <strong>granja</strong>. El hielo <img class="ico" src="img/ice.webp" alt="">, picando Mini Glaciers <img class="ico" src="img/mini-glacier.webp" alt=""> en invierno o recogiendo el granizo de primavera.</p><p class="why">Dificultad 3: necesita granja y hielo a la vez; guarda hielo en el Ice Box <img class="ico" src="img/ice-box.webp" alt="">.</p></div>
+      </div>
+    </div></section>
+
+  <section class="two">
+    <div><h2>Qué comes</h2><div class="food"><figure><div class="slot"><img src="img/meatballs.webp" alt=""></div>Meatballs</figure><figure><div class="slot"><img src="img/vegetable-stinger.webp" alt=""></div>Vegetable Stinger (favorito)</figure></div><p class="note">Comes de todo. Fabricar te da hambre, así que lleva siempre algo encima.</p></div>
+    <div><h2>Así suele morir Winona</h2><ul class="deaths"><li>Hambre por fabricar sin parar.</li><li>Oscuridad: el truco solo la salva del primer golpe.</li><li>Salir de la base sin armadura porque «solo construye».</li></ul></div>
+  </section>
+
+  <section><h2>Tu papel en el camino a Charlie</h2><ol class="road"><li><div class="boss"><img src="img/science-machine.webp" alt=""></div><div><b>Al principio</b>Montas la base: Science Machine, Crock Pots, secaderos y cofres.</div></li><li><div class="boss"><img src="img/winonas-spotlight.webp" alt=""></div><div><b>En las cuevas</b>Montas una base de cuevas con luz junto a la entrada.</div></li><li><div class="boss"><img src="img/winonas-catapult.webp" alt=""></div><div><b>Jefes grandes</b>Tus catapultas ayudan en las peleas cerca de la base.</div></li><li><div class="boss"><img src="img/shrouded-queen.webp" alt=""></div><div><b>Pelea final</b>La base lista y todo ordenado. En la pelea, daño a distancia cuando el líder lo diga.</div></li></ol></section>
+
+  <section>
+    <h2>Cuando tengas puntos de habilidad</h2>
+    <div class="skill"><div class="icons"><div class="slot sm"><img src="img/handy-remote.webp" alt=""></div><div class="slot sm"><img src="img/winonas-spotlight.webp" alt=""></div></div><div><strong>1.º Portability · 2.º Energy-Saver</strong><p>«Portability» es la más importante: te deja desmontar y mover tus máquinas, y desbloquea el mando a distancia <img class="ico" src="img/handy-remote.webp" alt="">. «Energy-Saver» hace que los generadores no gasten cuando no hay nada encendido.</p></div></div>
+  </section>
+
+  <footer>
+    <span>¿Has muerto? Mira <a href="D-por-que-me-mori.html">¿Por qué me morí?</a></span>
+    <span>Puesto 3 · Guía de fans, no oficial · Arte © Klei Entertainment · Versión del juego oct-2026</span>
+  </footer>
+</article>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wigfrid — Ficha de personaje</title>
+<link rel="stylesheet" href="ficha.css">
+<style>:root { --accent: #a8352b; --accent-2: #d9a441; --ghost: url(img/ghost-wigfrid.webp); }</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="5"/></filter>
+</svg>
+
+<nav class="nav" aria-label="Mini-wiki">
+  <a class="home" href="index.html">⚑ Nuestra guía DST</a>
+  <a href="F-hoja-de-ruta.html">Hoja de ruta</a>
+  <a href="tareas.html">Tareas en vivo</a>
+  <a href="D-por-que-me-mori.html">¿Por qué me morí?</a>
+  <a href="index.html#personajes">Personajes</a>
+</nav>
+
+<article class="sheet">
+  <header class="hero">
+    <div class="portrait"><img src="img/wigfrid.webp" alt="Wigfrid"></div>
+    <div>
+      <span class="tag">Puesto 1 · Tanque</span>
+      <h1>Wigfrid</h1>
+      <p class="role">La guerrera del grupo. Va delante, aguanta los golpes y mantiene vivos a los demás.</p>
+      <div class="stats">
+        <div class="meter"><img src="img/health-meter.webp" alt=""><span>200<small>Vida</small></span></div>
+        <div class="meter"><img src="img/hunger-meter.webp" alt=""><span>120<small>Hambre</small></span></div>
+        <div class="meter"><img src="img/sanity-meter.webp" alt=""><span>120<small>Cordura</small></span></div>
+        <div class="diff">Dificultad<b>★☆☆☆☆</b></div>
+      </div>
+    </div>
+  </header>
+
+  <section><h2>Tu misión</h2><p class="mission">Eres el <strong>escudo del grupo</strong>: tú recibes los golpes para que los demás puedan pegar y trabajar tranquilos.</p></section>
+
+  <section><h2>Tu equipo</h2><div class="gear"><div class="path"><div><div class="slot"><img src="img/battle-helm.webp" alt=""></div><div class="label">Inicial</div></div><span class="arrow" aria-hidden="true">➜</span><div><div class="slot"><img src="img/commanders-helm.webp" alt=""></div><div class="label">Mejora</div></div><p><b>Battle Helm → Commander's Helm</b> Empiezas con el Battle Helm. Con puntos de habilidad desbloqueas el <strong>Commander's Helm</strong>: ya no te empujan, y una mejora suya te da defensa contra el daño de las sombras.<small>Commander's Helm: 2 <img class="ico" src="img/gold-nugget.webp" alt=""> oro, 2 <img class="ico" src="img/beefalo-wool.webp" alt=""> lana de beefalo y 1 <img class="ico" src="img/marble.webp" alt=""> mármol.</small></p></div><div class="path"><div><div class="slot"><img src="img/battle-spear.webp" alt=""></div><div class="label">Inicial</div></div><span class="arrow" aria-hidden="true">➜</span><div><div class="slot"><img src="img/elding-spear.webp" alt=""></div><div class="label">Mejora</div></div><p><b>Battle Spear → Elding Spear</b> La <strong>Elding Spear</strong> es eléctrica: hace más daño a enemigos mojados y, con su mejora, tiene una embestida (clic derecho).<small>Elding Spear: 2 <img class="ico" src="img/twigs.webp" alt=""> ramitas, 2 <img class="ico" src="img/volt-goat-horn.webp" alt=""> cuernos de Volt Goat y 1 <img class="ico" src="img/beefalo-wool.webp" alt=""> lana de beefalo.</small></p></div><div class="path single"><div><div class="slot"><img src="img/battle-rond.webp" alt=""></div><div class="label">Escudo</div></div><p><b>Battle Rönd</b> Un escudo que <strong>bloquea golpes</strong> y además sirve para atacar. Se desbloquea después del casco o de la lanza mejorados.<small>4 <img class="ico" src="img/gold-nugget.webp" alt=""> oro y 3 <img class="ico" src="img/beefalo-wool.webp" alt=""> lana de beefalo.</small></p></div></div></section>
+
+  <section class="two">
+    <div><h2>Haz esto</h2><ul class="list do"><li><span><strong>Ve delante en las peleas y las oleadas de sabuesos.</strong><small>Recibes un 25 % menos de daño y te curas al pegar.</small></span></li><li><span><strong>Lleva siempre el casco y la lanza.</strong><small>Si se rompen, fabrícalos otra vez en tu pestaña de personaje.</small></span></li><li><span><strong>Consigue tu propia carne y llena los secaderos <img class="ico" src="img/drying-rack.webp" alt="">.</strong><small>La carne seca (Jerky <img class="ico" src="img/jerky.webp" alt="">) dura mucho y además cura.</small></span></li></ul></div>
+    <div><h2>No hagas esto</h2><ul class="list dont"><li><span><strong>No cargues verduras.</strong><small>No puedes comerlas. Ese hueco es para carne.</small></span></li><li><span><strong>No te quedes pegando a un gigante.</strong><small>2-3 golpes y sales de lado. Ser fuerte no te hace inmortal.</small></span></li><li><span><strong>No te alejes sola del grupo.</strong><small>Tu fuerza está en proteger a los demás, no en explorar.</small></span></li></ul></div>
+  </section>
+
+  <section><h2>Tu superpoder: las canciones</h2><div class="power"><div><b>⚡ Inspiración</b><p>Cada golpe que das llena tu barra de inspiración. Contra jefes se llena el triple de rápido.</p></div><div><b>🎵 Canciones</b><p>Las fabricas en tu pestaña y cantas hasta 3 a la vez. Siguen activas mientras mantengas la barra alta.</p></div><div><b>❤️ Para el grupo</b><p>Hay canciones que curan a tus compañeros en cada golpe que das y otras que les dan cordura.</p></div></div></section>
+
+  <section>
+    <h2>¿No sabes qué hacer?</h2>
+    <div class="default">
+      <div class="slot"><img src="img/drying-rack.webp" alt=""></div>
+      <div><span class="q">Tu tarea por defecto</span><p><strong>Ve a por carne para los secaderos</strong>: mejor de bichos hostiles, que no enfadan a Krampus <img class="ico" src="img/krampus.webp" alt="">. Si no, <strong>escolta a quien esté picando o talando</strong>.</p></div>
+    </div>
+  </section>
+
+  <section><h2>Tu plato favorito</h2>
+    <div class="fav">
+      <div class="fav-head"><b>Turkey Dinner</b><span class="fav-diff">Dificultad del plato <b>★★★☆☆</b></span></div>
+      <div class="recipe"><div class="slot qty-slot"><img src="img/drumstick.webp" alt=""><span class="qty">×2</span></div><span class="op" aria-hidden="true">+</span><div class="slot qty-slot"><img src="img/meat.webp" alt=""><span class="qty">×1</span></div><span class="op" aria-hidden="true">+</span><div class="slot qty-slot"><img src="img/berries.webp" alt=""><span class="qty">×1</span></div><span class="op" aria-hidden="true">➜</span><div class="slot"><img src="img/crock-pot.webp" alt=""></div><span class="op" aria-hidden="true">➜</span><div class="slot big"><img src="img/turkey-dinner.webp" alt=""></div></div>
+      <p class="recipe-text">2 muslos <strong>crudos</strong> + 1 carne + 1 baya o verdura, en el Crock Pot. Con muslos ya cocinados sale Meatballs.</p>
+      <div class="fav-grid">
+        <div><span class="q">Qué te da</span><div class="fav-stats"><span><img src="img/hunger-meter.webp" alt=""><b>90</b> hambre</span><span><img src="img/health-meter.webp" alt=""><b>20</b> vida</span><span><img src="img/sanity-meter.webp" alt=""><b>5</b> cordura</span></div><p>Llena muchísimo: a ti te da 90 de hambre (a los demás, 75) y dura 6 días antes de pudrirse.</p></div>
+        <div><span class="q">Lo difícil de conseguir</span><p>Los muslos (Drumstick <img class="ico" src="img/drumstick.webp" alt="">) los sueltan los <strong>Gobblers</strong> <img class="ico" src="img/gobbler.webp" alt="">: pavos que salen de los arbustos de bayas cuando tienen bayas maduras.</p><p class="why">Dificultad 3: los Gobblers salen pocas veces, huyen corriendo y se comen tus bayas.</p></div>
+      </div>
+    </div></section>
+
+  <section class="two">
+    <div><h2>Qué comes</h2><div class="food"><figure><div class="slot"><img src="img/meat.webp" alt=""></div>Carne</figure><figure><div class="slot"><img src="img/jerky.webp" alt=""></div>Jerky</figure><figure><div class="slot"><img src="img/turkey-dinner.webp" alt=""></div>Turkey Dinner (favorito)</figure><figure><div class="slot"><img src="img/taffy.webp" alt=""></div>Dulces</figure><figure class="bad"><div class="slot"><img src="img/carrot.webp" alt=""></div>Verduras</figure><figure class="bad"><div class="slot"><img src="img/berries.webp" alt=""></div>Frutas</figure></div></div>
+    <div><h2>Así suele morir Wigfrid</h2><ul class="deaths"><li>Sin carne en invierno, con la mochila llena de cosas que no puede comer.</li><li>Confiada contra un gigante, sin salir después de 2-3 golpes.</li><li>Con el casco roto en mitad de una pelea.</li></ul></div>
+  </section>
+
+  <section><h2>Tu papel en el camino a Charlie</h2><ol class="road"><li><div class="boss"><img src="img/deerclops.webp" alt=""></div><div><b>Al principio</b>Vas delante en las oleadas de sabuesos y contra Deerclops (el primer jefe del invierno).</div></li><li><div class="boss txt">⛏</div><div><b>En las cuevas y las Ruinas</b>Proteges a los que pican. Tus canciones mantienen vivo y cuerdo al grupo.</div></li><li><div class="boss"><img src="img/beefalo.webp" alt=""></div><div><b>Jefes grandes</b>Eres la primera línea: el jefe te mira a ti mientras el resto pega. Si te lo pide el líder, peleas montada en un beefalo.</div></li><li><div class="boss"><img src="img/shrouded-queen.webp" alt=""></div><div><b>Pelea final</b>Aguantas delante de Charlie (la Shrouded Queen) y <strong>revives a compañeros caídos</strong> sin que pierdan vida máxima.</div></li></ol></section>
+
+  <section>
+    <h2>Cuando tengas puntos de habilidad</h2>
+    <div class="skill"><div class="icons"><div class="slot sm"><img src="img/beefalo-horn.webp" alt=""></div><div class="slot sm"><img src="img/down-feather.webp" alt=""></div></div><div><strong>1.º «Warrior's Reprise» · 2.º Commander's Helm</strong><p>Warrior's Reprise es una canción que <strong>revive a 2 compañeros a la vez</strong> sin que pierdan vida máxima. Se desbloquea tocando un <strong>Beefalo Horn</strong> <img class="ico" src="img/beefalo-horn.webp" alt="">, y para fabricarla hacen falta 3 plumas <img class="ico" src="img/down-feather.webp" alt=""> del ganso gigante de primavera: avisa al líder y las conseguimos en grupo.</p></div></div>
+  </section>
+
+  <footer>
+    <span>¿Has muerto? Mira <a href="D-por-que-me-mori.html">¿Por qué me morí?</a></span>
+    <span>Puesto 1 · Guía de fans, no oficial · Arte © Klei Entertainment · Versión del juego oct-2026</span>
+  </footer>
+</article>
+</body>
+</html>
