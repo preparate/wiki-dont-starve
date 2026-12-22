@@ -71,6 +71,50 @@
       items().forEach((it) => { it.hidden = v !== "all" && !(it.dataset.tags || "").split(" ").includes(v); });
     });
   });
+  /* ── Apartados plegables: un enlace #id abre el <details> y lo enseña ── */
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el instanceof HTMLDetailsElement) { el.open = true; el.scrollIntoView({ block: "start" }); }
+  };
+  addEventListener("hashchange", openTarget);
+  openTarget();
+
+  /* ── Árbol de habilidades: texto emergente al pasar el ratón, enfocar o tocar ── */
+  document.querySelectorAll(".stree").forEach((tree) => {
+    const tip = tree.querySelector(".st-tip");
+    let pinned = null;
+    const show = (b) => {
+      tip.replaceChildren();
+      const add = (tag, cls, txt) => { if (!txt) return; const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = txt; tip.append(e); };
+      add("b", "", b.dataset.t);
+      add("span", "es", b.dataset.es);
+      add("p", "", b.dataset.d);
+      if (b.dataset.r) add("p", b.classList.contains("rec") ? "why" : "why no", b.dataset.r);
+      tip.hidden = false;
+      const t = tree.getBoundingClientRect(), r = b.getBoundingClientRect();
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      let x = r.left - t.left + r.width / 2 - w / 2;
+      x = Math.max(4, Math.min(x, t.width - w - 4));
+      let y = r.bottom - t.top + 8;
+      if (y + h > t.height - 4) y = r.top - t.top - h - 8;
+      tip.style.left = `${x}px`; tip.style.top = `${Math.max(4, y)}px`;
+    };
+    const hide = () => { if (!pinned) tip.hidden = true; };
+    tree.querySelectorAll(".st-node").forEach((b) => {
+      b.addEventListener("pointerenter", () => show(b));
+      b.addEventListener("pointerleave", hide);
+      b.addEventListener("focus", () => show(b));
+      b.addEventListener("blur", () => { if (pinned === b) { pinned.classList.remove("on"); pinned = null; } hide(); });
+      b.addEventListener("click", () => {
+        if (pinned) pinned.classList.remove("on");
+        pinned = pinned === b ? null : b;
+        if (pinned) { b.classList.add("on"); show(b); } else hide();
+      });
+    });
+    tree.addEventListener("keydown", (e) => { if (e.key === "Escape" && pinned) { pinned.classList.remove("on"); pinned = null; tip.hidden = true; } });
+  });
+
   /* Enlace directo a un filtro: página.html#ver-<valor> pulsa ese chip */
   const want = location.hash.match(/^#ver-([\w-]+)$/);
   const wanted = want && document.querySelector(`.chips[data-filter] .chip[data-v="${want[1]}"]`);
