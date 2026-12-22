@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WX-78: ruta de evolución — Nuestra guía DST</title>
+<meta name="description" content="WX-78: qué circuitos sacar en cada fase, cómo llevar las barras y su árbol de habilidades.">
+<meta name="theme-color" content="#121010">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+
+<script src="sitio.js" defer></script>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11V6a1.5 1.5 0 013 0v4M10 10V4.5a1.5 1.5 0 013 0V10M13 10V5.5a1.5 1.5 0 013 0V11M16 11V8a1.5 1.5 0 013 0v6a7 7 0 01-7 7h-1a6 6 0 01-5-2.7L4 14.5a1.6 1.6 0 012.6-1.8L8 14"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 010 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></symbol>
+</svg>
+<header class="top"><a class="brand" href="index.html"><img src="img/torch.webp" alt="" loading="lazy">Nuestra guía</a></header>
+
+<button class="pause-btn" id="menu-btn" type="button" aria-haspopup="dialog" aria-controls="pause">
+  <span class="slot" aria-hidden="true"><img src="img/torch.webp" alt="" loading="lazy"></span>Menú <kbd aria-hidden="true">M</kbd>
+</button>
+<div class="peek" id="peek" inert>
+  <div class="peek-head"><b>¿A dónde vamos?</b><span>Clic para ver todo</span></div>
+  <nav class="peek-grid" aria-label="Atajos"><a href="index.html"><div class="slot"><img src="img/campfire.webp" alt="" loading="lazy"></div>Inicio</a><a href="tareas.html"><div class="slot"><img src="img/drying-rack.webp" alt="" loading="lazy"></div>Tareas</a><a href="F-hoja-de-ruta.html"><div class="slot"><img src="img/shrouded-queen.webp" alt="" loading="lazy"></div>Ruta</a><a href="G-guias.html" aria-current="page"><div class="slot"><img src="img/the-everything-encyclopedia.webp" alt="" loading="lazy"></div>Guías</a><a href="D-por-que-me-mori.html"><div class="slot"><img src="img/telltale-heart.webp" alt="" loading="lazy"></div>Me morí</a></nav>
+  <div class="peek-chars" aria-label="Fichas de personaje"><a href="E-ficha-wigfrid.html" title="Wigfrid"><img src="img/wigfrid-dst.webp" alt="Wigfrid" loading="lazy"></a><a href="E-ficha-wolfgang.html" title="Wolfgang"><img src="img/wolfgang-dst.webp" alt="Wolfgang" loading="lazy"></a><a href="E-ficha-winona.html" title="Winona"><img src="img/winona-dst.webp" alt="Winona" loading="lazy"></a><a href="E-ficha-wilson.html" title="Wilson"><img src="img/wilson-dst.webp" alt="Wilson" loading="lazy"></a><a href="E-ficha-warly.html" title="Warly"><img src="img/warly-dst.webp" alt="Warly" loading="lazy"></a><a href="E-ficha-woodie.html" title="Woodie"><img src="img/woodie-dst.webp" alt="Woodie" loading="lazy"></a><a href="E-ficha-wickerbottom.html" title="Wickerbottom"><img src="img/wickerbottom-dst.webp" alt="Wickerbottom" loading="lazy"></a></div>
+</div>
+<dialog class="pause" id="pause" aria-labelledby="pause-t">
+  <div class="pause-inner" id="pause-inner">
+    <div class="pause-top">
+      <h2 id="pause-t">¿A dónde vamos?</h2>
+      <form method="dialog"><button class="close-btn" aria-label="Cerrar menú"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+    </div>
+    <nav class="pause-grid" aria-label="Secciones"><a class="pause-card" href="index.html"><img src="img/campfire.webp" alt="" loading="lazy"><b>Inicio</b><span>La portada del grupo</span></a><a class="pause-card" href="tareas.html"><img src="img/drying-rack.webp" alt="" loading="lazy"><b>Tareas en vivo</b><span>Qué toca hacer ahora</span></a><a class="pause-card" href="F-hoja-de-ruta.html"><img src="img/shrouded-queen.webp" alt="" loading="lazy"><b>Hoja de ruta</b><span>El camino hasta Charlie</span></a><a class="pause-card" href="G-guias.html" aria-current="page"><img src="img/the-everything-encyclopedia.webp" alt="" loading="lazy"><b>Guías</b><span>Huerto, cuevas, isla lunar, equipo, mods…</span></a><a class="pause-card" href="D-por-que-me-mori.html"><img src="img/telltale-heart.webp" alt="" loading="lazy"><b>¿Por qué me morí?</b><span>Muertes típicas y qué hacer</span></a></nav>
+    <div>
+      <h3 style="font-size:1.4rem;margin-block-end:.7rem">Fichas de personaje</h3>
+      <nav class="pause-chars" aria-label="Fichas de personaje"><a href="E-ficha-wigfrid.html"><img src="img/wigfrid-dst.webp" alt="" loading="lazy">Wigfrid</a><a href="E-ficha-wolfgang.html"><img src="img/wolfgang-dst.webp" alt="" loading="lazy">Wolfgang</a><a href="E-ficha-winona.html"><img src="img/winona-dst.webp" alt="" loading="lazy">Winona</a><a href="E-ficha-wilson.html"><img src="img/wilson-dst.webp" alt="" loading="lazy">Wilson</a><a href="E-ficha-warly.html"><img src="img/warly-dst.webp" alt="" loading="lazy">Warly</a><a href="E-ficha-woodie.html"><img src="img/woodie-dst.webp" alt="" loading="lazy">Woodie</a><a href="E-ficha-wickerbottom.html"><img src="img/wickerbottom-dst.webp" alt="" loading="lazy">Wickerbottom</a><a href="E-ficha-wendy.html"><img src="img/wendy-dst.webp" alt="" loading="lazy">Wendy</a><a href="E-ficha-wx-78.html"><img src="img/wx-78-dst.webp" alt="" loading="lazy">WX-78</a><a href="E-ficha-maxwell.html"><img src="img/maxwell-dst.webp" alt="" loading="lazy">Maxwell</a><a href="E-ficha-wortox.html"><img src="img/wortox-dst.webp" alt="" loading="lazy">Wortox</a><a href="E-ficha-wanda.html"><img src="img/wanda-dst.webp" alt="" loading="lazy">Wanda</a><a href="E-ficha-willow.html"><img src="img/willow-dst.webp" alt="" loading="lazy">Willow</a><a href="E-ficha-wes.html"><img src="img/wes-dst.webp" alt="" loading="lazy">Wes</a><a href="E-ficha-webber.html"><img src="img/webber-dst.webp" alt="" loading="lazy">Webber</a><a href="E-ficha-wormwood.html"><img src="img/wormwood-dst.webp" alt="" loading="lazy">Wormwood</a><a href="E-ficha-walter.html"><img src="img/walter-dst.webp" alt="" loading="lazy">Walter</a><a href="E-ficha-wurt.html"><img src="img/wurt-dst.webp" alt="" loading="lazy">Wurt</a></nav>
+    </div>
+  </div>
+</dialog>
+<nav class="dock" aria-label="Principal"><ul><li><a href="index.html"><div class="slot"><img src="img/campfire.webp" alt="" loading="lazy"></div><span>Inicio</span></a></li><li><a href="tareas.html"><div class="slot"><img src="img/drying-rack.webp" alt="" loading="lazy"></div><span>Tareas</span></a></li><li><a href="F-hoja-de-ruta.html"><div class="slot"><img src="img/shrouded-queen.webp" alt="" loading="lazy"></div><span>Ruta</span></a></li><li><a href="G-guias.html" aria-current="page"><div class="slot"><img src="img/the-everything-encyclopedia.webp" alt="" loading="lazy"></div><span>Guías</span></a></li><li><a href="D-por-que-me-mori.html"><div class="slot"><img src="img/telltale-heart.webp" alt="" loading="lazy"></div><span>Me morí</span></a></li><li><a href="index.html#personajes"><div class="slot"><img class="face" src="img/wilson-dst.webp" alt=""></div><span>Personajes</span></a></li></ul></nav>
+<main class="page">
+<nav class="crumbs" aria-label="Estás en"><a href="index.html">Inicio</a><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg><a href="G-guias.html">Guías</a><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg><span aria-current="page">WX-78: ruta de evolución</span></nav><section class="hero" style="grid-template-columns:1fr" aria-labelledby="h-wx"><div><h1 id="h-wx">WX-78: <em>ruta de evolución</em></h1><p class="lead">WX-78 se mejora instalando circuitos que fabrica escaneando bichos. Esta guía te dice qué circuito sacar en cada momento de la partida y cómo llevar las barras, para que practiques solo antes de jugar con el grupo.</p></div></section><nav class="gtoc" aria-label="En esta guía"><a href="#wx-como"><img src="img/bio-scanalyzer.webp" alt="" loading="lazy"><span>Cómo funciona</span></a><a href="#wx-ruta"><img src="img/circuit.webp" alt="" loading="lazy"><span>La ruta</span></a><a href="#wx-arbol"><img src="img/wx-78-dst.webp" alt="" loading="lazy"><span>Árbol</span></a><a href="#wx-cat"><img src="img/gears.webp" alt="" loading="lazy"><span>Todos los circuitos</span></a></nav><section class="panel g-panel" id="wx-como"><div class="sec-head"><img src="img/bio-scanalyzer.webp" alt="" loading="lazy"><div><h2>Cómo funciona (versión 2026)</h2><p>Ha cambiado mucho: tres barras, carga que se recupera sola, chasis de repuesto y drones.</p></div></div><div class="gcards "><div class="gcard"><div class="slot"><img src="img/bio-scanalyzer.webp" alt="" loading="lazy"></div><div><b>Escanear</b><p>Suelta el bioescanalizador cerca de un bicho. Si su circuito es nuevo para ti, aprendes la receta (10 s; 20 s si es un jefe). Además da <b>biodatos</b>, el material de los circuitos.</p></div></div><div class="gcard"><div class="slot"><img src="img/circuit.webp" alt="" loading="lazy"></div><div><b>Tres barras</b><p><b>Alfa</b> (vida, cordura, hambre), <b>beta</b> (velocidad, luz, temperatura) y <b>gamma</b> (habilidades). Cada circuito ocupa 1 a 6 huecos.</p></div></div><div class="gcard"><div class="slot"><img src="img/electrical-doodad.webp" alt="" loading="lazy"></div><div><b>La carga</b><p>Tienes 6 de carga (7 con la habilidad «Uno más»). <b>Cada barra</b> funciona hasta donde llega la carga: con 4 de carga, solo los 4 primeros huecos de cada barra.</p></div></div><div class="gcard"><div class="slot"><img src="img/lightning-rod.webp" alt="" loading="lazy"></div><div><b>Recargar</b><p>Se recupera sola: 1 cada 90 s (cada 36 s con «Continúa»). También con rayos y con los generadores de Winona.</p></div></div><div class="gcard"><div class="slot"><img src="img/circuit-extractor.webp" alt="" loading="lazy"></div><div><b>Quitar circuitos</b><p>Con el extractor. Quitar uno encendido gasta carga y desgasta el circuito: piensa antes de cambiar.</p></div></div><div class="gcard"><div class="slot"><img src="img/gears.webp" alt="" loading="lazy"></div><div><b>Chasis de repuesto</b><p>Con la habilidad, fabricas un cuerpo de reserva (engranaje + gema roja). Si mueres, lo embrujas y vuelves. Una vida extra.</p></div></div></div><div class="callout "><div class="slot lg"><img src="img/hunger-meter.webp" alt="" loading="lazy"></div><p>Con el hambre a 0 WX pierde carga, y congelarse le quita 2. El agua le hace daño: en primavera, paraguas.</p></div></section><section class="panel g-panel"><div class="sec-head"><img src="img/wx-78-dst.webp" alt="" loading="lazy"><div><h2>Practicar antes de la partida</h2><p>Lo que ganas jugando solo se queda en tu cuenta.</p></div></div><ul class="gcheck"><li><div class="slot sm"><img src="img/bio-scanalyzer.webp" alt="" loading="lazy"></div><span>Aprende a soltar y recoger el escáner, y qué bichos pita.</span></li><li><div class="slot sm"><img src="img/circuit.webp" alt="" loading="lazy"></div><span>Saca los 6 circuitos básicos: robusto, procesador, alimenticio, acelerador, lumínico y largoalcance.</span></li><li><div class="slot sm"><img src="img/the-everything-encyclopedia.webp" alt="" loading="lazy"></div><span>Juega días: con 68 días en total tienes los 15 puntos del árbol (ver tabla en <a href="G-arboles.html">Árboles</a>).</span></li><li><div class="slot sm"><img src="img/gears.webp" alt="" loading="lazy"></div><span>Prueba el chasis de repuesto: muere a propósito y revive.</span></li><li><div class="slot sm"><img src="img/thermal-stone.webp" alt="" loading="lazy"></div><span>Prueba el térmico en invierno junto a otro jugador o un muñeco: verás cómo calienta.</span></li></ul></section><section class="panel g-panel" id="wx-ruta">
+  <div class="sec-head"><img src="img/circuit.webp" alt="" loading="lazy"><div><h2>La ruta, fase a fase</h2><p>Las fases son las de nuestra <a href="F-hoja-de-ruta.html">hoja de ruta</a>.</p></div></div>
+  <ol class="wx-phases"><li class="wx-phase"><div class="wx-num">0</div><div>
+  <h3><img class="gi" src="img/bio-scanalyzer.webp" alt="" loading="lazy"> Práctica en solitario (antes de la partida)</h3><p>Un mundo solo para ti. Objetivo: aprender a escanear, probar el chasis de repuesto y ganar puntos de habilidad (se guardan en tu cuenta).</p>
+  <div class="grid-2"><div><h4 class="gsub">Qué hacer</h4><ul class="gnotes"><li>Empiezas con el bioescanalizador y el extractor de circuitos: suelta el escáner cerca de un bicho y espera a que lo escanee.</li><li>Saca los 5 circuitos básicos de la lista y prueba combinaciones.</li><li>Sobrevive todo lo que puedas: con 68 días acumulados tienes los 15 puntos.</li><li>Prueba a morir con un chasis de repuesto puesto para ver cómo revives.</li></ul></div>
+  <div><h4 class="gsub">Circuitos nuevos en esta fase</h4><ul class="modlist"><li><img class="gi" src="img/hardy-circuit.webp" alt="" loading="lazy"> <b>Circuito robusto</b> (1 hueco, alpha) — escanea: Araña — receta: 2 Biodatos + 1 Glándula de araña</li><li><img class="gi" src="img/processing-circuit.webp" alt="" loading="lazy"> <b>Circuito procesador</b> (1 hueco, alpha) — escanea: Mariposa, Polilla lunar — receta: 1 Biodatos + 1 Pétalos</li><li><img class="gi" src="img/gastrogain-circuit.webp" alt="" loading="lazy"> <b>Circuito alimenticio</b> (1 hueco, alpha) — escanea: Sabueso — receta: 2 Biodatos + 1 Colmillo de sabueso</li><li><img class="gi" src="img/acceleration-circuit.webp" alt="" loading="lazy"> <b>Circuito acelerador</b> (6 huecos, beta) — escanea: Conejo — receta: 2 Biodatos + 1 Conejo</li><li><img class="gi" src="img/illumination-circuit.webp" alt="" loading="lazy"> <b>Circuito lumínico</b> (3 huecos, beta) — escanea: Luciérnagas — receta: 2 Biodatos + 1 Bulbo de luz</li></ul></div></div></div></li><li class="wx-phase"><div class="wx-num">1</div><div>
+  <h3><img class="gi" src="img/walking-cane.webp" alt="" loading="lazy"> Otoño: explorar la costa</h3><p>Correr y aguantar. El acelerador ocupa toda la barra beta, pero da +25 % de velocidad para la vuelta a la costa.</p>
+  <div class="grid-2"><div><h4 class="gsub">Qué hacer</h4><ul class="gnotes"><li>Ten 2 robustos, 2 procesadores y 2 alimenticios en alfa.</li><li>Escanea cuervos o petirrojos: el largoalcance amplía lo que ves del mapa.</li><li>Si hay sabuesos rojos en un ataque, escanéalos: es el circuito térmico para el invierno.</li></ul></div>
+  <div><h4 class="gsub">Circuitos nuevos en esta fase</h4><ul class="modlist"><li><img class="gi" src="img/circuit.webp" alt="" loading="lazy"> <b>Circuito largoalcance</b> (1 hueco, beta) — escanea: Cuervo, Petirrojo, Pinzón de las nieves, Monaguillo, Canario — receta: 2 Biodatos + 1 Brújula</li></ul></div></div><h4 class="gsub">Cómo llevar las barras</h4><div class="loadout"><div class="cbar"><b>Alfa</b><div class="cslots" style="--cap:6"><span class="cslot alpha one" style="--n:1" title="Circuito robusto (1 huecos)"><img src="img/hardy-circuit.webp" alt="" loading="lazy"><em>robusto</em></span><span class="cslot alpha one" style="--n:1" title="Circuito robusto (1 huecos)"><img src="img/hardy-circuit.webp" alt="" loading="lazy"><em>robusto</em></span><span class="cslot alpha one" style="--n:1" title="Circuito procesador (1 huecos)"><img src="img/processing-circuit.webp" alt="" loading="lazy"><em>procesador</em></span><span class="cslot alpha one" style="--n:1" title="Circuito procesador (1 huecos)"><img src="img/processing-circuit.webp" alt="" loading="lazy"><em>procesador</em></span><span class="cslot alpha one" style="--n:1" title="Circuito alimenticio (1 huecos)"><img src="img/gastrogain-circuit.webp" alt="" loading="lazy"><em>alimenticio</em></span><span class="cslot alpha one" style="--n:1" title="Circuito alimenticio (1 huecos)"><img src="img/gastrogain-circuit.webp" alt="" loading="lazy"><em>alimenticio</em></span></div><small>6/6</small></div><div class="cbar"><b>Beta</b><div class="cslots" style="--cap:6"><span class="cslot beta" style="--n:6" title="Circuito acelerador (6 huecos)"><img src="img/acceleration-circuit.webp" alt="" loading="lazy"><em>acelerador</em></span></div><small>6/6</small></div><div class="cbar"><b>Gamma</b><div class="cslots" style="--cap:6"><span class="cslot empty" style="--n:1"></span><span class="cslot empty" style="--n:1"></span><span class="cslot empty" style="--n:1"></span><span class="cslot empty" style="--n:1"></span><span class="cslot empty" style="--n:1"></span><span class="cslot empty" style="--n:1"></span></div><small>0/6</small></div></div></div></li><li class="wx-phase"><div class="wx-num">2</div><div>
+  <h3><img class="gi" src="img/thermal-stone.webp" alt="" loading="lazy"> Invierno: la estufa del grupo</h3><p>El circuito térmico sube tu temperatura 20 grados y calienta a los que tienes cerca. Con nuestro plan sin gorros, eres la hoguera andante.</p>
+  <div class="grid-2"><div><h4 class="gsub">Qué hacer</h4><ul class="gnotes"><li>Térmico (gema roja) + lumínico para las noches largas.</li><li>Escanea los sabuesos azules: el refrigerante te salvará en verano.</li><li>Ojo: congelarte te quita 2 de carga.</li></ul></div>
+  <div><h4 class="gsub">Circuitos nuevos en esta fase</h4><ul class="modlist"><li><img class="gi" src="img/thermal-circuit.webp" alt="" loading="lazy"> <b>Circuito térmico</b> (3 huecos, beta) — escanea: Sabueso ígneo, Geotermita, Mosca dragón — receta: 4 Biodatos + 1 Gema roja</li><li><img class="gi" src="img/refrigerant-circuit.webp" alt="" loading="lazy"> <b>Circuito refrigerante</b> (3 huecos, beta) — escanea: Sabueso azul, Ciérclope — receta: 4 Biodatos + 1 Gema azul</li></ul></div></div><h4 class="gsub">Cómo llevar las barras</h4><div class="loadout"><div class="cbar"><b>Alfa</b><div class="cslots" style="--cap:6"><span class="cslot alpha one" style="--n:1" title="Circuito robusto (1 huecos)"><img src="img/hardy-circuit.webp" alt="" loading="lazy"><em>robusto</em></span><span class="cslot alpha one" style="--n:1" title="Circuito robusto (1 huecos)"><img src="img/hardy-circuit.webp" alt="" loading="lazy"><em>robusto</em></span><span class="cslot alpha one" style="--n:1" title="Circuito procesador (1 huecos)"><img src="img/processing-circuit.webp" alt="" loading="lazy"><em>procesador</em></span><span class="cslot alpha one" style="--n:1" title="Circuito procesador (1 huecos)"><img src="img/processing-circuit.webp" alt="" loading="lazy"><em>procesador</em></span><span class="cslot alpha one" style="--n:1" title="Circuito alimenticio (1 huecos)"><img src="img/gastrogain-circuit.webp" alt="" loading="lazy"><em>alimenticio</em></span><span class="cslot alpha one" style="--n:1" title="Circuito alimenticio (1 huecos)"><img src="img/gastrogain-circuit.webp" alt="" loading="lazy"><em>alimenticio</em></span></div><small>6/6</small></div><div class="cbar"><b>Beta</b><div class="cslots" style="--cap:6"><span class="cslot beta" style="--n:3" title="Circuito térmico (3 huecos)"><img src="img/thermal-circuit.webp" alt="" loading="lazy"><em>térmico</em></span><span class="cslot beta" style="--n:3" title="Circuito lumínico (3 huecos)"><img src="img/illumination-circuit.webp" alt="" loading="lazy"><em>lumínico</em></span></div><small>6/6</small></div><div class="cbar"><b>Gamma</b><div class="cslots" style="--cap:6"><span class="cslot empty" style="--n:1"></span><span class="cslot empty" style="--n:1"></span><span class="cslot empty" style="--n:1"></span><span class="cslot empty" style="--n:1"></span><span class="cslot empty" style="--n:1"></span><span class="cslot empty" style="--n:1"></span></div><small>0/6</small></div></div></div></li><li class="wx-phase"><div class="wx-num">3</div><div>
+  <h3><img class="gi" src="img/miner-hat.webp" alt="" loading="lazy"> Cuevas y Ruinas (primavera)</h3><p>Visión nocturna, más vida y el bloqueo. Con «Uno más» ya tienes 7 huecos por barra.</p>
+  <div class="grid-2"><div><h4 class="gsub">Qué hacer</h4><ul class="gnotes"><li>Optoelectrónico: ves en la oscuridad (se enciende de noche y en las cuevas).</li><li>Superlumínico: luz en solo 1 hueco (gusano de las profundidades o gusiluz).</li><li>Bloqueador: un bloqueo con 80 % de armadura cada 20 s.</li><li>Superprocesador: escanea criaturas de sombra cuando estés loco.</li><li>En primavera llueve: el agua le hace daño a WX. Paraguas.</li></ul></div>
+  <div><h4 class="gsub">Circuitos nuevos en esta fase</h4><ul class="modlist"><li><img class="gi" src="img/optoelectronic-circuit.webp" alt="" loading="lazy"> <b>Circuito optoelectrónico</b> (4 huecos, beta) — escanea: Topolombriz — receta: 4 Biodatos + 1 Topolombriz + 1 Circuito lumínico</li><li><img class="gi" src="img/circuit.webp" alt="" loading="lazy"> <b>Circuito superlumínico</b> (1 hueco, beta) — escanea: Calamar huidizo, Gusano de las profundidades, Gusiluz bulboso — receta: 6 Biodatos + 1 Luciérnagas + 1 Circuito lumínico</li><li><img class="gi" src="img/super-hardy-circuit.webp" alt="" loading="lazy"> <b>Circuito superrobusto</b> (2 huecos, alpha) — escanea: Araña sanadora — receta: 4 Biodatos + 2 Glándula de araña + 1 Circuito robusto</li><li><img class="gi" src="img/super-gastrogain-circuit.webp" alt="" loading="lazy"> <b>Circuito superalimenticio</b> (2 huecos, alpha) — escanea: Osotejón, Sorbedor — receta: 3 Biodatos + 1 Piel de sorbedor + 1 Circuito alimenticio</li><li><img class="gi" src="img/super-processing-circuit.webp" alt="" loading="lazy"> <b>Circuito superprocesador</b> (2 huecos, alpha) — escanea: Horror reptante, Pesadilla reptante, Picoterror, Picopesadilla, Garraterror, Pesadilla acechante — receta: 3 Biodatos + 1 Fuel de pesadilla + 1 Circuito procesador</li><li><img class="gi" src="img/circuit.webp" alt="" loading="lazy"> <b>Circuito bloqueador</b> (4 huecos, gamma) — escanea: Langosta de roca, Langostirano de roca, Babortuga, Torturacol — receta: 4 Biodatos + 1 Babasco</li><li><img class="gi" src="img/circuit.webp" alt="" loading="lazy"> <b>Circuito sónico</b> (3 huecos, gamma) — escanea: Murcitopo desnudo — receta: 4 Biodatos + 1 Hocico pelado</li></ul></div></div><h4 class="gsub">Cómo llevar las barras</h4><div class="loadout"><div class="cbar"><b>Alfa</b><div class="cslots" style="--cap:7"><span class="cslot alpha" style="--n:2" title="Circuito superrobusto (2 huecos)"><img src="img/super-hardy-circuit.webp" alt="" loading="lazy"><em>superrobusto</em></span><span class="cslot alpha" style="--n:2" title="Circuito superrobusto (2 huecos)"><img src="img/super-hardy-circuit.webp" alt="" loading="lazy"><em>superrobusto</em></span><span class="cslot alpha" style="--n:2" title="Circuito superprocesador (2 huecos)"><img src="img/super-processing-circuit.webp" alt="" loading="lazy"><em>superprocesador</em></span><span class="cslot alpha one" style="--n:1" title="Circuito alimenticio (1 huecos)"><img src="img/gastrogain-circuit.webp" alt="" loading="lazy"><em>alimenticio</em></span></div><small>7/7</small></div><div class="cbar"><b>Beta</b><div class="cslots" style="--cap:7"><span class="cslot beta" style="--n:4" title="Circuito optoelectrónico (4 huecos)"><img src="img/optoelectronic-circuit.webp" alt="" loading="lazy"><em>optoelectrónico</em></span><span class="cslot beta one" style="--n:1" title="Circuito superlumínico (1 huecos)"><img src="img/circuit.webp" alt="" loading="lazy"><em>superlumínico</em></span><span class="cslot beta one" style="--n:1" title="Circuito largoalcance (1 huecos)"><img src="img/circuit.webp" alt="" loading="lazy"><em>largoalcance</em></span><span class="cslot empty" style="--n:1"></span></div><small>6/7</small></div><div class="cbar"><b>Gamma</b><div class="cslots" style="--cap:7"><span class="cslot gamma" style="--n:4" title="Circuito bloqueador (4 huecos)"><img src="img/circuit.webp" alt="" loading="lazy"><em>bloqueador</em></span><span class="cslot gamma" style="--n:3" title="Circuito sónico (3 huecos)"><img src="img/circuit.webp" alt="" loading="lazy"><em>sónico</em></span></div><small>7/7</small></div></div></div></li><li class="wx-phase"><div class="wx-num">4</div><div>
+  <h3><img class="gi" src="img/ice-flingomatic.webp" alt="" loading="lazy"> Verano y Arsenal</h3><p>Refrigerante para no recalentarte (y enfriar a los demás). En las Ruinas, el superacelerador: 2 huecos y mejor que el de 6.</p>
+  <div class="grid-2"><div><h4 class="gsub">Qué hacer</h4><ul class="gnotes"><li>Superacelerador: escanea una torre mecánica o al Ancient Guardian. Hasta 3 juntos (+25 %, +15 %, +10 %).</li><li>Giraciclo (escanea un gansierzuelo en primavera): giras con hacha o pico. Perfecto para romper Dreadstone.</li><li>Electrificador (cabra eléctrica): dañas a quien te pega y eres inmune a la electricidad.</li></ul></div>
+  <div><h4 class="gsub">Circuitos nuevos en esta fase</h4><ul class="modlist"><li><img class="gi" src="img/super-acceleration-circuit.webp" alt="" loading="lazy"> <b>Circuito superacelerador</b> (2 huecos, beta) — escanea: Guardián anciano, Torre mecánica, Torre dañada — receta: 6 Biodatos + 1 Engranajes + 1 Circuito acelerador</li><li><img class="gi" src="img/circuit.webp" alt="" loading="lazy"> <b>Circuito giraciclo</b> (3 huecos, gamma) — escanea: Gansierzuelo — receta: 6 Biodatos + 1 Pluma baja</li><li><img class="gi" src="img/electrification-circuit.webp" alt="" loading="lazy"> <b>Circuito electrificador</b> (2 huecos, beta) — escanea: Cabra eléctrica — receta: 5 Biodatos + 1 Leche eléctrica</li><li><img class="gi" src="img/circuit.webp" alt="" loading="lazy"> <b>Circuito de as del ajedrez</b> (1 hueco, gamma) — escanea: Caballo mecánico, Caballo dañado, Caballo dorado — receta: 3 Biodatos + 1 Engranajes</li></ul></div></div><h4 class="gsub">Cómo llevar las barras</h4><div class="loadout"><div class="cbar"><b>Alfa</b><div class="cslots" style="--cap:7"><span class="cslot alpha" style="--n:2" title="Circuito superrobusto (2 huecos)"><img src="img/super-hardy-circuit.webp" alt="" loading="lazy"><em>superrobusto</em></span><span class="cslot alpha" style="--n:2" title="Circuito superrobusto (2 huecos)"><img src="img/super-hardy-circuit.webp" alt="" loading="lazy"><em>superrobusto</em></span><span class="cslot alpha" style="--n:2" title="Circuito superprocesador (2 huecos)"><img src="img/super-processing-circuit.webp" alt="" loading="lazy"><em>superprocesador</em></span><span class="cslot alpha one" style="--n:1" title="Circuito alimenticio (1 huecos)"><img src="img/gastrogain-circuit.webp" alt="" loading="lazy"><em>alimenticio</em></span></div><small>7/7</small></div><div class="cbar"><b>Beta</b><div class="cslots" style="--cap:7"><span class="cslot beta" style="--n:3" title="Circuito refrigerante (3 huecos)"><img src="img/refrigerant-circuit.webp" alt="" loading="lazy"><em>refrigerante</em></span><span class="cslot beta" style="--n:2" title="Circuito superacelerador (2 huecos)"><img src="img/super-acceleration-circuit.webp" alt="" loading="lazy"><em>superacelerador</em></span><span class="cslot beta" style="--n:2" title="Circuito superacelerador (2 huecos)"><img src="img/super-acceleration-circuit.webp" alt="" loading="lazy"><em>superacelerador</em></span></div><small>7/7</small></div><div class="cbar"><b>Gamma</b><div class="cslots" style="--cap:7"><span class="cslot gamma" style="--n:3" title="Circuito giraciclo (3 huecos)"><img src="img/circuit.webp" alt="" loading="lazy"><em>giraciclo</em></span><span class="cslot gamma" style="--n:4" title="Circuito bloqueador (4 huecos)"><img src="img/circuit.webp" alt="" loading="lazy"><em>bloqueador</em></span></div><small>7/7</small></div></div></div></li><li class="wx-phase"><div class="wx-num">5</div><div>
+  <h3><img class="gi" src="img/shrouded-queen.webp" alt="" loading="lazy"> Jefe final</h3><p>Vida, curación, velocidad y bloqueo. Si el grupo mata a la Abeja reina, el regenerador es la joya.</p>
+  <div class="grid-2"><div><h4 class="gsub">Qué hacer</h4><ul class="gnotes"><li>Regenerador (Abeja reina + jalea real + superprocesador): cura 5 cada 30 s y +100 de cordura máxima.</li><li>Mantén la carga llena: si baja, se apagan los circuitos del final de cada barra.</li><li>Llevad Magiluminescence: Charlie apaga antorchas y hogueras.</li></ul></div>
+  <div><h4 class="gsub">Circuitos nuevos en esta fase</h4><ul class="modlist"><li><img class="gi" src="img/beanbooster-circuit.webp" alt="" loading="lazy"> <b>Circuito regenerador</b> (3 huecos, alpha) — escanea: Abeja reina — receta: 8 Biodatos + 1 Jalea real + 1 Circuito superprocesador</li></ul></div></div><h4 class="gsub">Cómo llevar las barras</h4><div class="loadout"><div class="cbar"><b>Alfa</b><div class="cslots" style="--cap:7"><span class="cslot alpha" style="--n:3" title="Circuito regenerador (3 huecos)"><img src="img/beanbooster-circuit.webp" alt="" loading="lazy"><em>regenerador</em></span><span class="cslot alpha" style="--n:2" title="Circuito superrobusto (2 huecos)"><img src="img/super-hardy-circuit.webp" alt="" loading="lazy"><em>superrobusto</em></span><span class="cslot alpha" style="--n:2" title="Circuito superrobusto (2 huecos)"><img src="img/super-hardy-circuit.webp" alt="" loading="lazy"><em>superrobusto</em></span></div><small>7/7</small></div><div class="cbar"><b>Beta</b><div class="cslots" style="--cap:7"><span class="cslot beta" style="--n:2" title="Circuito superacelerador (2 huecos)"><img src="img/super-acceleration-circuit.webp" alt="" loading="lazy"><em>superacelerador</em></span><span class="cslot beta" style="--n:2" title="Circuito superacelerador (2 huecos)"><img src="img/super-acceleration-circuit.webp" alt="" loading="lazy"><em>superacelerador</em></span><span class="cslot beta one" style="--n:1" title="Circuito superlumínico (1 huecos)"><img src="img/circuit.webp" alt="" loading="lazy"><em>superlumínico</em></span><span class="cslot beta" style="--n:2" title="Circuito electrificador (2 huecos)"><img src="img/electrification-circuit.webp" alt="" loading="lazy"><em>electrificador</em></span></div><small>7/7</small></div><div class="cbar"><b>Gamma</b><div class="cslots" style="--cap:7"><span class="cslot gamma" style="--n:4" title="Circuito bloqueador (4 huecos)"><img src="img/circuit.webp" alt="" loading="lazy"><em>bloqueador</em></span><span class="cslot gamma" style="--n:3" title="Circuito giraciclo (3 huecos)"><img src="img/circuit.webp" alt="" loading="lazy"><em>giraciclo</em></span></div><small>7/7</small></div></div></div></li></ol>
+</section><section class="panel g-panel" id="wx-arbol"><div class="sec-head"><img src="img/wx-78-dst.webp" alt="" loading="lazy"><div><h2>Árbol de habilidades de WX-78</h2><p>Orden recomendado para nuestro plan. El árbol entero está en <a href="G-arboles.html">Árboles</a>.</p></div></div><ol class="pts"><li><b>Continúa</b><span>La regeneración de carga pasiva es mucho más rápida y se pierde una carga menos al desconectar un circuito cargado con dos o más espacios.</span></li><li><b>Espera en frío I</b><span>Aprende a fabricar un buen chasis de repuesto.</span></li><li><b>Máquina habitada I</b><span>Embrujar un chasis de repuesto transfiere tu conciencia a su interior, consumiendo todas sus unidades de carga.</span></li><li><b>Estudio de campo</b><span>Aprende a fabricar un rotomapeador para explorar y cartografiar zonas desconocidas.</span></li><li><b>Ajuste de circuitos alfa I</b><span>Los circuitos procesadores obtienen un nuevo efecto que se suma al original. Potencia los circuitos alimenticios.</span></li><li><b>Ajuste de circuitos alfa II</b><span>Los circuitos robustos y procesadores y el regenerador obtienen un nuevo efecto que se suma al original. Potencia los circuitos alimenticios.</span></li><li><b>Uno más</b><span>Añade un espacio adicional a todas tus barras de circuitos.</span></li><li><b>Ajuste de circuitos beta I</b><span>Los circuitos térmico, refrigerante, optoelectrónico, coral y largoalcance obtienen un nuevo efecto que se suma al original.</span></li><li><b>Ajuste de circuitos beta II</b><span>Los circuitos aceleradores y lumínicos y el electrificador obtienen un nuevo efecto que se suma al original.</span></li><li><b>Máquina habitada II</b><span>Si mueres con la carga completa y sin alcanzar la cantidad máxima de chasis de repuesto, se deja uno.</span></li><li><b>Máquina habitada III</b><span>Revivir con un chasis de repuesto restaura tu salud por completo.</span></li><li><b>Transporte I</b><span>Aprende a fabricar una unidad de almacenamiento portátil para enviar objetos a cualquier sitio del mapa.</span></li><li><b>Derecho de modificación</b><span>Obtienes la capacidad de desconectar cualquier circuito de la barra y los circuitos pierden la mitad de la durabilidad habitual al desconectarse.</span></li><li><b>Espera en frío II</b><span>Fabrica hasta dos chasis de repuesto.</span></li><li><b>Sirviente de sombra</b><span>Permite insertar ciertos componentes sombríos en los circuitos, otorgando varias habilidades al chasis, independientemente de si está habitado o no.</span></li></ol><div class="callout "><div class="slot lg"><img src="img/ancient-fuelweaver.webp" alt="" loading="lazy"></div><p><b>Sirviente de sombra</b> se desbloquea al matar al Fuelweaver (y teniendo el chasis de repuesto). Da dos drones de sombra: el autoagarrador recoge cosas y el exploterador marca enemigos para que les hagas más daño.</p></div></section><section class="panel g-panel" id="wx-cat">
+  <div class="sec-head"><img src="img/gears.webp" alt="" loading="lazy"><div><h2>Todos los circuitos</h2><p>Datos y textos oficiales del juego.</p></div></div>
+  <div class="chips" data-filter=".modcard" aria-label="Filtrar por barra"><button class="chip" type="button" data-v="all" aria-pressed="true">Todos</button><button class="chip" type="button" data-v="alpha" aria-pressed="false">Alfa</button><button class="chip" type="button" data-v="beta" aria-pressed="false">Beta</button><button class="chip" type="button" data-v="gamma" aria-pressed="false">Gamma</button></div>
+  <div class="modcards wx-cat"><article class="modcard" data-tags="alpha">
+  <header><div class="slot"><img src="img/hardy-circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito robusto</h3><span class="muted">Hardy Circuit</span>
+  <span class="gtag ok">alpha · 1 hueco</span></div></header>
+  <p><b>Receta:</b> 2 Biodatos + 1 Glándula de araña</p>
+  <p class="muted">Se enchufa en la placa de circuitos alfa de WX-78. La receta de fabricación se escanea de una araña.
+
+Necesita 1 hueco y aumenta la salud máxima +40.
+
+El ajuste de circuitos alfa II potencia este circuito para otorgar un 2,5 % de armadura.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos alfa de WX-78. La receta de fabricación se escanea de una araña.
+
+Necesita 1 hueco y aumenta la salud máxima +40.
+
+El ajuste de circuitos alfa II potencia este circuito para otorgar un 2,5 % de armadura.</p></details></article><article class="modcard" data-tags="alpha">
+  <header><div class="slot"><img src="img/processing-circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito procesador</h3><span class="muted">Processing Circuit</span>
+  <span class="gtag ok">alpha · 1 hueco</span></div></header>
+  <p><b>Receta:</b> 1 Biodatos + 1 Pétalos</p>
+  <p class="muted">Se enchufa en la placa de circuitos alfa de WX-78. La receta de fabricación se escanea de una mariposa o polilla lunar.
+
+Necesita 1 hueco y aumenta la cordura máxima +40.
+
+El ajuste de circuitos alfa I potencia este circuito para añadir un modificador del 80 % a las auras de cordura negativas.
+
+El ajuste de circuitos alfa II potencia este circuito para aumentar la ganancia de cordura de las prendas en un 10 %.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos alfa de WX-78. La receta de fabricación se escanea de una mariposa o polilla lunar.
+
+Necesita 1 hueco y aumenta la cordura máxima +40.
+
+El ajuste de circuitos alfa I potencia este circuito para añadir un modificador del 80 % a las auras de cordura negativas.
+
+El ajuste de circuitos alfa II potencia este circuito para aumentar la ganancia de cordura de las prendas en un 10 %.</p></details></article><article class="modcard" data-tags="alpha">
+  <header><div class="slot"><img src="img/super-processing-circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito superprocesador</h3><span class="muted">Super-Processing Circuit</span>
+  <span class="gtag ok">alpha · 2 huecos</span></div></header>
+  <p><b>Receta:</b> 3 Biodatos + 1 Fuel de pesadilla + 1 Circuito procesador</p>
+  <p class="muted">Se enchufa en la placa de circuitos alfa de WX-78. La receta de fabricación se escanea de las criaturas de sombra.
+
+Necesita 2 huecos y aumenta la cordura máxima +100.
+
+El ajuste de circuitos alfa I potencia este circuito para añadir un modificador del 50 % a las auras de cordura negativas.
+
+El ajuste de circuitos alfa II potencia este circuito para aumentar la ganancia de cordura de las prendas en un 30 %.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos alfa de WX-78. La receta de fabricación se escanea de las criaturas de sombra.
+
+Necesita 2 huecos y aumenta la cordura máxima +100.
+
+El ajuste de circuitos alfa I potencia este circuito para añadir un modificador del 50 % a las auras de cordura negativas.
+
+El ajuste de circuitos alfa II potencia este circuito para aumentar la ganancia de cordura de las prendas en un 30 %.</p></details></article><article class="modcard" data-tags="beta">
+  <header><div class="slot"><img src="img/acceleration-circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito acelerador</h3><span class="muted">Acceleration Circuit</span>
+  <span class="gtag warn">beta · 6 huecos</span></div></header>
+  <p><b>Receta:</b> 2 Biodatos + 1 Conejo</p>
+  <p class="muted">Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de un conejo.
+
+Necesita 6 huecos y aumenta la velocidad de movimiento en un 25 %.
+
+El ajuste de circuitos beta II potencia este circuito para reducir los efectos de la ralentización en un 25 %.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de un conejo.
+
+Necesita 6 huecos y aumenta la velocidad de movimiento en un 25 %.
+
+El ajuste de circuitos beta II potencia este circuito para reducir los efectos de la ralentización en un 25 %.</p></details></article><article class="modcard" data-tags="beta">
+  <header><div class="slot"><img src="img/super-acceleration-circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito superacelerador</h3><span class="muted">Super-Acceleration Circuit</span>
+  <span class="gtag warn">beta · 2 huecos</span></div></header>
+  <p><b>Receta:</b> 6 Biodatos + 1 Engranajes + 1 Circuito acelerador</p>
+  <p class="muted">Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de una torre o del guardián anciano.
+
+Necesita 2 huecos.
+El primero aumenta la velocidad de movimiento en un 25 %.
+El segundo aumenta la velocidad de movimiento en un 15 %.
+El tercero aumenta la velocidad de movimiento en un 10 %.
+La velocidad puede aumentar hasta un máximo del 50 %.
+
+El ajuste de circuitos beta II potencia este circuito para reducir los efectos de la ralentización en un 25 %.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de una torre o del guardián anciano.
+
+Necesita 2 huecos.
+El primero aumenta la velocidad de movimiento en un 25 %.
+El segundo aumenta la velocidad de movimiento en un 15 %.
+El tercero aumenta la velocidad de movimiento en un 10 %.
+La velocidad puede aumentar hasta un máximo del 50 %.
+
+El ajuste de circuitos beta II potencia este circuito para reducir los efectos de la ralentización en un 25 %.</p></details></article><article class="modcard" data-tags="beta">
+  <header><div class="slot"><img src="img/thermal-circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito térmico</h3><span class="muted">Thermal Circuit</span>
+  <span class="gtag warn">beta · 3 huecos</span></div></header>
+  <p><b>Receta:</b> 4 Biodatos + 1 Gema roja</p>
+  <p class="muted">Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de un sabueso ígneo, una geotermita o una mosca dragón.
+
+Necesita 3 huecos, aumenta la temperatura corporal en 20 grados, el índice de deterioro del inventario en un 25 % y el índice de secado en un 10 %. También calienta a los supervivientes cercanos.
+
+El ajuste de circuitos beta I potencia este circuito para otorgar resistencia a la congelación e inmunidad total a esta cuando se enchufan dos.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de un sabueso ígneo, una geotermita o una mosca dragón.
+
+Necesita 3 huecos, aumenta la temperatura corporal en 20 grados, el índice de deterioro del inventario en un 25 % y el índice de secado en un 10 %. También calienta a los supervivientes cercanos.
+
+El ajuste de circuitos beta I potencia este circuito para otorgar resistencia a la congelación e inmunidad total a esta cuando se enchufan dos.</p></details></article><article class="modcard" data-tags="beta">
+  <header><div class="slot"><img src="img/optoelectronic-circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito optoelectrónico</h3><span class="muted">Optoelectronic Circuit</span>
+  <span class="gtag warn">beta · 4 huecos</span></div></header>
+  <p><b>Receta:</b> 4 Biodatos + 1 Topolombriz + 1 Circuito lumínico</p>
+  <p class="muted">Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de un topolombriz.
+
+Necesita 4 huecos y permite a quien lo lleve ver en la oscuridad. Se activa por la noche o al entrar en las cuevas.
+
+El ajuste de circuitos beta II potencia este circuito para evitar la visión de topo.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de un topolombriz.
+
+Necesita 4 huecos y permite a quien lo lleve ver en la oscuridad. Se activa por la noche o al entrar en las cuevas.
+
+El ajuste de circuitos beta II potencia este circuito para evitar la visión de topo.</p></details></article><article class="modcard" data-tags="beta">
+  <header><div class="slot"><img src="img/refrigerant-circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito refrigerante</h3><span class="muted">Refrigerant Circuit</span>
+  <span class="gtag warn">beta · 3 huecos</span></div></header>
+  <p><b>Receta:</b> 4 Biodatos + 1 Gema azul</p>
+  <p class="muted">Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de un sabueso gélido o un ciérclope.
+
+Necesita 3 huecos, reduce la temperatura corporal en 20 grados y el índice de deterioro del inventario en un 25 %. También enfría a los supervivientes cercanos.
+
+Si la mojadura de WX-78 llega al 95 %, caerá al 0 % y se generarán 2 de hielo.
+
+El ajuste de circuitos beta I potencia este circuito para otorgar un 50 % de resistencia al daño por fuego.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de un sabueso gélido o un ciérclope.
+
+Necesita 3 huecos, reduce la temperatura corporal en 20 grados y el índice de deterioro del inventario en un 25 %. También enfría a los supervivientes cercanos.
+
+Si la mojadura de WX-78 llega al 95 %, caerá al 0 % y se generarán 2 de hielo.
+
+El ajuste de circuitos beta I potencia este circuito para otorgar un 50 % de resistencia al daño por fuego.</p></details></article><article class="modcard" data-tags="beta">
+  <header><div class="slot"><img src="img/electrification-circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito electrificador</h3><span class="muted">Electrification Circuit</span>
+  <span class="gtag warn">beta · 2 huecos</span></div></header>
+  <p><b>Receta:</b> 5 Biodatos + 1 Leche eléctrica</p>
+  <p class="muted">Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de una cabra eléctrica.
+
+Necesita 2 huecos e inflige 20 de daño eléctrico a los atacantes de WX-78.
+
+Este módulo también otorga a WX-78 inmunidad a las descargas eléctricas.
+
+El ajuste de circuitos beta II potencia este circuito para que WX-78 pueda sobrecargarse al recibir un golpe, resultando en 50 de daño eléctrico de área cuando tenga suficientes golpes.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de una cabra eléctrica.
+
+Necesita 2 huecos e inflige 20 de daño eléctrico a los atacantes de WX-78.
+
+Este módulo también otorga a WX-78 inmunidad a las descargas eléctricas.
+
+El ajuste de circuitos beta II potencia este circuito para que WX-78 pueda sobrecargarse al recibir un golpe, resultando en 50 de daño eléctrico de área cuando tenga suficientes golpes.</p></details></article><article class="modcard" data-tags="beta">
+  <header><div class="slot"><img src="img/illumination-circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito lumínico</h3><span class="muted">Illumination Circuit</span>
+  <span class="gtag warn">beta · 3 huecos</span></div></header>
+  <p><b>Receta:</b> 2 Biodatos + 1 Bulbo de luz</p>
+  <p class="muted">Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de las luciérnagas.
+
+Necesita 3 huecos y emite luz.
+
+El ajuste de circuitos beta II potencia este circuito para otorgar un cono de luz direccional delante de WX-78.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de las luciérnagas.
+
+Necesita 3 huecos y emite luz.
+
+El ajuste de circuitos beta II potencia este circuito para otorgar un cono de luz direccional delante de WX-78.</p></details></article><article class="modcard" data-tags="alpha">
+  <header><div class="slot"><img src="img/super-gastrogain-circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito superalimenticio</h3><span class="muted">Super-Gastrogain Circuit</span>
+  <span class="gtag ok">alpha · 2 huecos</span></div></header>
+  <p><b>Receta:</b> 3 Biodatos + 1 Piel de sorbedor + 1 Circuito alimenticio</p>
+  <p class="muted">Se enchufa en la placa de circuitos alfa de WX-78. La receta de fabricación se escanea de un sorbedor o un osotejón.
+
+Necesita 2 huecos, aumenta el hambre máxima en 100 puntos y reduce el hambre en un 20 %.
+
+El ajuste de circuitos alfa I aumenta la reducción de hambre al 25 %.
+
+El ajuste de circuitos alfa II aumenta la reducción del hambre al 30 %.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos alfa de WX-78. La receta de fabricación se escanea de un sorbedor o un osotejón.
+
+Necesita 2 huecos, aumenta el hambre máxima en 100 puntos y reduce el hambre en un 20 %.
+
+El ajuste de circuitos alfa I aumenta la reducción de hambre al 25 %.
+
+El ajuste de circuitos alfa II aumenta la reducción del hambre al 30 %.</p></details></article><article class="modcard" data-tags="alpha">
+  <header><div class="slot"><img src="img/gastrogain-circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito alimenticio</h3><span class="muted">Gastrogain Circuit</span>
+  <span class="gtag ok">alpha · 1 hueco</span></div></header>
+  <p><b>Receta:</b> 2 Biodatos + 1 Colmillo de sabueso</p>
+  <p class="muted">Se enchufa en la placa de circuitos alfa de WX-78. La receta de fabricación se escanea de un sabueso normal.
+
+Necesita 1 hueco y aumenta el hambre máxima en 40 puntos.
+
+El ajuste de circuitos alfa I potencia este circuito para reducir el hambre en un 5 %.
+
+El ajuste de circuitos alfa II aumenta la reducción del hambre al 10 %.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos alfa de WX-78. La receta de fabricación se escanea de un sabueso normal.
+
+Necesita 1 hueco y aumenta el hambre máxima en 40 puntos.
+
+El ajuste de circuitos alfa I potencia este circuito para reducir el hambre en un 5 %.
+
+El ajuste de circuitos alfa II aumenta la reducción del hambre al 10 %.</p></details></article><article class="modcard" data-tags="beta">
+  <header><div class="slot"><img src="img/chorusbox-circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito coral</h3><span class="muted">Chorusbox Circuit</span>
+  <span class="gtag warn">beta · 3 huecos</span></div></header>
+  <p><b>Receta:</b> 4 Biodatos + 1 Camparacola barítona</p>
+  <p class="muted">Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de la cangreja ermitaña o del rey cangrejo.
+
+Necesita 3 huecos, aumenta la cordura de los supervivientes cercanos en 5 puntos por minuto y la felicidad de las plantas de jardín por la música.
+
+El ajuste de circuitos beta I potencia este circuito para reclutar a los hombres cerdo y conejo que escuchen la canción.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de la cangreja ermitaña o del rey cangrejo.
+
+Necesita 3 huecos, aumenta la cordura de los supervivientes cercanos en 5 puntos por minuto y la felicidad de las plantas de jardín por la música.
+
+El ajuste de circuitos beta I potencia este circuito para reclutar a los hombres cerdo y conejo que escuchen la canción.</p></details></article><article class="modcard" data-tags="alpha">
+  <header><div class="slot"><img src="img/beanbooster-circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito regenerador</h3><span class="muted">Beanbooster Circuit</span>
+  <span class="gtag ok">alpha · 3 huecos</span></div></header>
+  <p><b>Receta:</b> 8 Biodatos + 1 Jalea real + 1 Circuito superprocesador</p>
+  <p class="muted">Se enchufa en la placa de circuitos alfa de WX-78. La receta de fabricación se escanea de la abeja reina.
+
+Necesita 3 huecos, cura 5 de salud cada 30 segundos, gana 2 de cordura cada minuto y aumenta la cordura máxima en 100 puntos.
+
+El ajuste de circuitos alfa I potencia este circuito para añadir un modificador del 50 % a las auras de cordura negativas.
+
+El ajuste de circuitos alfa II potencia este circuito para aumentar la ganancia de cordura de las prendas en un 30 % y otorga un escudo regenerador cuando la salud de WX-78 está al máximo. El escudo evita que los ataques dañen su salud si WX-78 tiene más de 15 de escudo.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos alfa de WX-78. La receta de fabricación se escanea de la abeja reina.
+
+Necesita 3 huecos, cura 5 de salud cada 30 segundos, gana 2 de cordura cada minuto y aumenta la cordura máxima en 100 puntos.
+
+El ajuste de circuitos alfa I potencia este circuito para añadir un modificador del 50 % a las auras de cordura negativas.
+
+El ajuste de circuitos alfa II potencia este circuito para aumentar la ganancia de cordura de las prendas en un 30 % y otorga un escudo regenerador cuando la salud de WX-78 está al máximo. El escudo evita que los ataques dañen su salud si WX-78 tiene más de 15 de escudo.</p></details></article><article class="modcard" data-tags="alpha">
+  <header><div class="slot"><img src="img/super-hardy-circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito superrobusto</h3><span class="muted">Super-Hardy Circuit</span>
+  <span class="gtag ok">alpha · 2 huecos</span></div></header>
+  <p><b>Receta:</b> 4 Biodatos + 2 Glándula de araña + 1 Circuito robusto</p>
+  <p class="muted">Se enchufa en la placa de circuitos alfa de WX-78. La receta de fabricación se escanea de una araña sanadora.
+
+Necesita 2 huecos y aumenta la salud máxima en 100 puntos.
+
+El ajuste de circuitos alfa II potencia este circuito para otorgar un 5 % de armadura.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos alfa de WX-78. La receta de fabricación se escanea de una araña sanadora.
+
+Necesita 2 huecos y aumenta la salud máxima en 100 puntos.
+
+El ajuste de circuitos alfa II potencia este circuito para otorgar un 5 % de armadura.</p></details></article><article class="modcard" data-tags="beta">
+  <header><div class="slot"><img src="img/circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito largoalcance</h3><span class="muted">Rangebooster Circuit</span>
+  <span class="gtag warn">beta · 1 hueco</span></div></header>
+  <p><b>Receta:</b> 2 Biodatos + 1 Brújula</p>
+  <p class="muted">Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de un cuervo, petirrojo, pinzón de las nieves, monaguillo o canario.
+
+Necesita 1 hueco y aumenta el campo de visión de WX-78.
+
+El ajuste de circuitos beta I potencia este circuito para aumentar el alcance del rotomapeador y el electrocutor, la zona de operación del bioescanalizador y el bloqueo de objetivos de B.U.S.M.I.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de un cuervo, petirrojo, pinzón de las nieves, monaguillo o canario.
+
+Necesita 1 hueco y aumenta el campo de visión de WX-78.
+
+El ajuste de circuitos beta I potencia este circuito para aumentar el alcance del rotomapeador y el electrocutor, la zona de operación del bioescanalizador y el bloqueo de objetivos de B.U.S.M.I.</p></details></article><article class="modcard" data-tags="gamma">
+  <header><div class="slot"><img src="img/circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito sónico</h3><span class="muted">Sonic-Invoker Circuit</span>
+  <span class="gtag bad">gamma · 3 huecos</span></div></header>
+  <p><b>Receta:</b> 4 Biodatos + 1 Hocico pelado</p>
+  <p class="muted">Se enchufa en la placa de circuitos gamma de WX-78. La receta de fabricación se escanea de un murcitopo desnudo.
+
+Necesita 3 huecos y permite que WX-78 realice un ataque sónico, provocando el pánico de las criaturas cercanas y con un tiempo de recarga de 20 segundos.
+
+El ajuste de circuitos gamma I permite que WX-78 mantenga el ataque sónico.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos gamma de WX-78. La receta de fabricación se escanea de un murcitopo desnudo.
+
+Necesita 3 huecos y permite que WX-78 realice un ataque sónico, provocando el pánico de las criaturas cercanas y con un tiempo de recarga de 20 segundos.
+
+El ajuste de circuitos gamma I permite que WX-78 mantenga el ataque sónico.</p></details></article><article class="modcard" data-tags="beta">
+  <header><div class="slot"><img src="img/circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito espacializador</h3><span class="muted">Spatializer Circuit</span>
+  <span class="gtag warn">beta · 1 hueco</span></div></header>
+  <p><b>Receta:</b> 8 Biodatos + 1 Fragmento lunar cargado</p>
+  <p class="muted">Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de Krampus.
+
+Necesita 1 hueco y coloca un contenedor infinito de 1 espacio en el extremo derecho del inventario de WX-78.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de Krampus.
+
+Necesita 1 hueco y coloca un contenedor infinito de 1 espacio en el extremo derecho del inventario de WX-78.</p></details></article><article class="modcard" data-tags="beta">
+  <header><div class="slot"><img src="img/circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito superlumínico</h3><span class="muted">Super-Illumination Circuit</span>
+  <span class="gtag warn">beta · 1 hueco</span></div></header>
+  <p><b>Receta:</b> 6 Biodatos + 1 Luciérnagas + 1 Circuito lumínico</p>
+  <p class="muted">Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de un gusano de las profundidades, un gusiluz bulboso o un calamar huidizo.
+
+Necesita 1 hueco y emite luz.
+
+El ajuste de circuitos beta II potencia este circuito para otorgar un cono de luz direccional delante de WX-78.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos beta de WX-78. La receta de fabricación se escanea de un gusano de las profundidades, un gusiluz bulboso o un calamar huidizo.
+
+Necesita 1 hueco y emite luz.
+
+El ajuste de circuitos beta II potencia este circuito para otorgar un cono de luz direccional delante de WX-78.</p></details></article><article class="modcard" data-tags="gamma">
+  <header><div class="slot"><img src="img/circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito de redigestión</h3><span class="muted">Redigestion Circuit</span>
+  <span class="gtag bad">gamma · 2 huecos</span></div></header>
+  <p><b>Receta:</b> 2 Biodatos + 1 Cola de gato</p>
+  <p class="muted">Se enchufa en la placa de circuitos gamma de WX-78. La receta de fabricación se escanea de un gapache.
+
+Necesita 2 huecos y permite que WX-78 procese comida deteriorada, como la podredumbre, para preparar nutriladrillos.
+
+El ajuste de circuitos gamma I permite que WX-78 también procese comida casi estropeada para preparar nutriladrillos.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos gamma de WX-78. La receta de fabricación se escanea de un gapache.
+
+Necesita 2 huecos y permite que WX-78 procese comida deteriorada, como la podredumbre, para preparar nutriladrillos.
+
+El ajuste de circuitos gamma I permite que WX-78 también procese comida casi estropeada para preparar nutriladrillos.</p></details></article><article class="modcard" data-tags="gamma">
+  <header><div class="slot"><img src="img/circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito giraciclo</h3><span class="muted">Spin-Cycle Circuit</span>
+  <span class="gtag bad">gamma · 3 huecos</span></div></header>
+  <p><b>Receta:</b> 6 Biodatos + 1 Pluma baja</p>
+  <p class="muted">Se enchufa en la placa de circuitos gamma de WX-78. La receta de fabricación se escanea de un gansierzuelo.
+
+Necesita 3 huecos y permite que WX-78 realice un giro al usar un hacha o un pico al trabajar o atacar.
+
+El ajuste de circuitos gamma II hace que WX-78 gire más rápido.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos gamma de WX-78. La receta de fabricación se escanea de un gansierzuelo.
+
+Necesita 3 huecos y permite que WX-78 realice un giro al usar un hacha o un pico al trabajar o atacar.
+
+El ajuste de circuitos gamma II hace que WX-78 gire más rápido.</p></details></article><article class="modcard" data-tags="gamma">
+  <header><div class="slot"><img src="img/circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito bloqueador</h3><span class="muted">Blocking Circuit</span>
+  <span class="gtag bad">gamma · 4 huecos</span></div></header>
+  <p><b>Receta:</b> 4 Biodatos + 1 Babasco</p>
+  <p class="muted">Se enchufa en la placa de circuitos gamma de WX-78. La receta de fabricación se escanea de una langosta de roca, babortuga o torturacol.
+
+Necesita 4 huecos y permite que WX-78 realice un bloqueo, otorgando un 80 % de armadura, con un tiempo de recarga de 20 segundos.
+
+El ajuste de circuitos gamma II otorga inmunidad a los derribos a WX-78 durante el bloqueo.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos gamma de WX-78. La receta de fabricación se escanea de una langosta de roca, babortuga o torturacol.
+
+Necesita 4 huecos y permite que WX-78 realice un bloqueo, otorgando un 80 % de armadura, con un tiempo de recarga de 20 segundos.
+
+El ajuste de circuitos gamma II otorga inmunidad a los derribos a WX-78 durante el bloqueo.</p></details></article><article class="modcard" data-tags="gamma">
+  <header><div class="slot"><img src="img/circuit.webp" alt="" loading="lazy"></div><div><h3>Circuito de as del ajedrez</h3><span class="muted">Chessmaster Circuit</span>
+  <span class="gtag bad">gamma · 1 hueco</span></div></header>
+  <p><b>Receta:</b> 3 Biodatos + 1 Engranajes</p>
+  <p class="muted">Se enchufa en la placa de circuitos gamma de WX-78. La receta de fabricación se escanea de un caballo.
+
+Necesita 1 hueco y permite a WX-78 llevar 1 mecanismo seguidor más. Ya no es necesario que los mecanismos estén aturdidos para interactuar con ellos.
+
+El ajuste de circuitos gamma I permite que WX-78 se acerque a los mecanismos sin atraer agresividad.</p>
+  <details><summary>Detalle oficial</summary><p>Se enchufa en la placa de circuitos gamma de WX-78. La receta de fabricación se escanea de un caballo.
+
+Necesita 1 hueco y permite a WX-78 llevar 1 mecanismo seguidor más. Ya no es necesario que los mecanismos estén aturdidos para interactuar con ellos.
+
+El ajuste de circuitos gamma I permite que WX-78 se acerque a los mecanismos sin atraer agresividad.</p></details></article></div>
+</section>
+</main>
+<footer class="site-foot">
+  <span>Guía de fans, no oficial · Arte © Klei Entertainment</span>
+  <span>Versión del juego oct-2026</span>
+</footer>
+</body>
+</html>

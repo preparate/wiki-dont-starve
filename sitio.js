@@ -71,6 +71,10 @@
       items().forEach((it) => { it.hidden = v !== "all" && !(it.dataset.tags || "").split(" ").includes(v); });
     });
   });
+  /* Enlace directo a un filtro: página.html#ver-<valor> pulsa ese chip */
+  const want = location.hash.match(/^#ver-([\w-]+)$/);
+  const wanted = want && document.querySelector(`.chips[data-filter] .chip[data-v="${want[1]}"]`);
+  if (wanted) { wanted.click(); wanted.closest("section")?.scrollIntoView(); }
 
   /* ── Menús «⋯»: posición de respaldo si no hay anchor positioning ── */
   if (!CSS.supports("position-area: block-end")) {
