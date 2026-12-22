@@ -25,6 +25,7 @@ const SEED = [
   [1, "Atrapar un pájaro y hacer la jaula (Birdcage)", "birdcage"],
   [1, "Esquilar beefalos dormidos: lana para los chalecos", "beefalo-wool"],
   [1, "Thermal Stone para cada jugador", "thermal-stone"],
+  [1, "Cazar koalefantes normales → Breezy Vest (abriga hasta el Puffy)", "breezy-vest"],
   [1, "Football Helmet + Log Suit para cada jugador", "football-helmet"],
   [1, "Casas de cerdo cerca de la base (piel de cerdo)", "pig-house"],
   [1, "Viaje a la isla lunar: piedrafruta y arbustos", "stone-fruit"],
