@@ -713,3 +713,29 @@ dialog.box .btn-row { justify-content: end; margin-block-start: .3rem; }
 
 .f-tree { margin-block: .8rem 0; font-weight: 700; }
 .f-tree a { color: var(--gold); }
+
+/* ── guía de crafteos ── */
+.slot.xs { inline-size: 38px; block-size: 38px; border-radius: 8px; }
+.slot.xs .qty { font-size: .6rem; padding: .1rem .25rem; }
+.cmini { display: flex; flex-wrap: wrap; gap: 4px; margin-block-start: .45rem; }
+.who { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35rem; font-size: .82rem; font-weight: 700; color: var(--gold); margin-block: .15rem; }
+.who .face { inline-size: 24px; block-size: 24px; border-radius: 50%; overflow: hidden; border: 1px solid var(--slot-line); flex: none; }
+.who .gtag { margin: 0; }
+.revs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: .8rem; }
+.rev { padding: 1rem; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); display: grid; gap: .5rem; align-content: start; }
+.rev header { display: flex; gap: .8rem; align-items: flex-start; }
+.rev h3 { margin: 0; font-size: 1.05rem; }
+.rev p { margin: 0; font-size: .93rem; }
+.procon { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; font-size: .88rem; }
+.procon li { padding: .45rem .6rem; border-radius: 8px; border-inline-start: 3px solid; }
+.procon .pro { border-color: var(--ok); background: color-mix(in oklab, var(--ok) 10%, transparent); }
+.procon .con { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 10%, transparent); }
+.hcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: .7rem; margin-block-start: .8rem; }
+.hcard { display: grid; grid-template-columns: auto 1fr; gap: .8rem; padding: .8rem; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); align-items: start; }
+.hcard h3 { margin: 0; font-size: 1rem; }
+.hcard p { margin: .3rem 0 0; font-size: .9rem; color: var(--ink-soft); }
+.hcard[hidden], .ctree[hidden] { display: none; }
+.crows { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: .6rem; }
+.crow { display: grid; grid-template-columns: auto 1fr; gap: .7rem; padding: .7rem; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); align-items: start; }
+.crow b { display: block; }
+.crow p { margin: .25rem 0 0; font-size: .88rem; color: var(--ink-soft); }
