@@ -148,4 +148,22 @@
     clearTimeout(tt);
     tt = setTimeout(() => el.classList.remove("show"), 2600);
   };
+
+  /* ── Sin conexión: la guía se guarda sola; los dibujos, si se piden ── */
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
+  const bg = $("#b-guardar"), mg = $("#m-guardar");
+  if (bg) {
+    if (!("serviceWorker" in navigator)) { bg.disabled = true; mg.textContent = "Este navegador no lo permite."; }
+    bg.addEventListener("click", async () => {
+      bg.disabled = true; mg.textContent = "Empezando…";
+      const reg = await navigator.serviceWorker.ready;
+      const canal = new MessageChannel();
+      canal.port1.onmessage = ({ data: d }) => {
+        if (!d.fin) { mg.textContent = `${Math.round((d.n / d.total) * 100)} %`; return; }
+        bg.disabled = false;
+        mg.textContent = d.mal ? `Faltan ${d.mal}. Vuelve a pulsar cuando tengas mejor conexión.` : "Listo: ya funciona sin conexión.";
+      };
+      reg.active.postMessage("guardar-todo", [canal.port2]);
+    });
+  }
 })();
