@@ -78,9 +78,15 @@
 <section class="hero" style="grid-template-columns:1fr;padding-block-end:0" aria-labelledby="h-t">
   <div>
     <h1 id="h-t">Tareas en <em>vivo</em></h1>
-    <p class="lead">Coge una tarea, hazla y márcala como hecha. Todos ven al momento quién está con qué. Solo hay <strong>tareas únicas</strong>: construir algo, encontrar algo, matar a un jefe.</p>
+    <p class="lead">Coge una tarea, hazla y márcala como hecha. Todos ven al momento quién está con qué. Solo hay <strong>tareas únicas</strong>: construir algo, encontrar algo, matar a un jefe. ¿Se te ocurre una? Pulsa <strong>Nueva tarea</strong>: la puede crear cualquiera del grupo.</p>
   </div>
 </section>
+
+<details class="panel leader" id="siempre">
+  <summary><img class="gi" src="img/campfire.webp" alt="" loading="lazy">¿No sabes qué hacer? Esto siempre ayuda en invierno<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary>
+  <p class="muted" style="margin-block:.8rem">No hace falta apuntarse ni preguntar: si lo ves a medias, hazlo.</p>
+  <ul class="gcheck"><li><div class="slot sm"><img src="img/log.webp" alt="" loading="lazy"></div><span><b>Leña y hierba.</b> Que el cofre no baje de 20 troncos: las hogueras son lo que nos salva del frío.</span></li><li><div class="slot sm"><img src="img/drying-rack.webp" alt="" loading="lazy"></div><span><b>Secaderos llenos.</b> Recoge la carne seca y cuelga más, también la de monstruo.</span></li><li><div class="slot sm"><img src="img/ice-box.webp" alt="" loading="lazy"></div><span><b>Comida.</b> Cocina con lo que esté más pasado y deja los platos en la Ice Box.</span></li><li><div class="slot sm"><img src="img/birdcage.webp" alt="" loading="lazy"></div><span><b>El pájaro.</b> Carne de monstruo → huevos. Verdura del huerto → semillas.</span></li><li><div class="slot sm"><img src="img/weed.webp" alt="" loading="lazy"></div><span><b>El huerto.</b> Riega, habla con las plantas y quita las malas hierbas con pala (<a href="G-huerto.html#h-weed">cómo reconocerlas</a>).</span></li><li><div class="slot sm"><img src="img/manure.webp" alt="" loading="lazy"></div><span><b>Estiércol.</b> Una bombilla <img class="gi" src="img/light-bulb.webp" alt=""> a cada cerdo cada 15 segundos (<a href="G-huerto.html#h-cerdos">el truco</a>).</span></li><li><div class="slot sm"><img src="img/winter-koalefant.webp" alt="" loading="lazy"></div><span><b>Huellas en la nieve.</b> Si ves un montón de tierra sospechoso, avisa y seguid el rastro: trompa y 8 carnes.</span></li><li><div class="slot sm"><img src="img/walrus-camp.webp" alt="" loading="lazy"></div><span><b>Los iglús.</b> MacTusk vuelve cada 2,5-3 días. Id 3 y con armadura.</span></li><li><div class="slot sm"><img src="img/chest.webp" alt="" loading="lazy"></div><span><b>Ordenar.</b> Cada cosa en su cofre, y lo que lleves de más, a la base.</span></li></ul>
+</details>
 
 <section id="v-setup" class="panel" hidden><strong>La lista todavía no está conectada.</strong> <span class="muted">Falta la dirección del servidor en tareas-config.js.</span></section>
 
@@ -118,6 +124,7 @@
     </div>
     <details class="panel leader" id="leader" hidden>
       <summary><svg class="ic" aria-hidden="true" style="margin:0"><use href="#i-users"/></svg>Panel del líder <span class="count" id="pending-count" hidden></span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary>
+      <label class="field" id="now-wrap" style="margin-block-start:1rem" hidden>¿En qué fase estáis?<select id="s-now"></select><small>Sale la primera en la lista de todos.</small></label>
       <p class="label-tag" style="margin-block-start:1rem">Esperando aprobación</p>
       <ul class="people" id="pending"></ul>
       <p class="label-tag">Miembros</p>

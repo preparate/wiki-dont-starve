@@ -40,6 +40,17 @@ const SEED = [
   [2, "Huerto de invierno (Patata + Zanahoria + Ajo)", "potato"],
   [2, "Lightning Rods en la base antes de la primavera", "lightning-rod"],
   [2, "Umbrella para cada jugador antes del día 35", "umbrella"],
+  [2, "Leña de reserva: 40 troncos en un cofre", "log"],
+  [2, "Revisar que todos llevan Thermal Stone y materiales de hoguera", "campfire"],
+  [2, "Marcar en el mapa los iglús de MacTusk", "walrus-camp"],
+  [2, "Juntar seda para los Puffy Vest (8 por chaleco)", "silk"],
+  [2, "Juntar lana de beefalo para los Puffy Vest (2 por chaleco)", "beefalo-wool"],
+  [2, "Elegir y marcar dónde pelear con Deerclops, lejos de la base", "sign"],
+  [2, "Ham Bat y armadura de repuesto para la pelea con Deerclops", "ham-bat"],
+  [2, "Guardar semillas en la Ice Box: 8 de cada cultivo", "seeds"],
+  [2, "Quitar con pala todas las malas hierbas del huerto", "weed"],
+  [2, "Juntar 20 de estiércol dando bombillas a los cerdos", "manure"],
+  [2, "Reserva de luz: 10 luciérnagas o bombillas en un cofre", "fireflies"],
   [3, "Base pequeña en las cuevas: fuego, cofre y Crock Pot", "crock-pot"],
   [3, "Encontrar y marcar las Ruinas", "thulecite"],
   [3, "Marcar el Atrium (portal antiguo)", "ancient-gateway"],
@@ -169,7 +180,7 @@ function enter(m) {
   if (!m.approved) { show("v-pending"); waitApproval(g); return; }
   show("v-app");
   $("leader").hidden = !m.admin;
-  $("b-new").hidden = !m.admin;
+  $("b-new").hidden = !(m.admin || abierta);
   pollLoop(g);
 }
 
@@ -267,7 +278,7 @@ $("f-pass").addEventListener("submit", async (e) => {
   if (ok) $("d-pass").close();
 });
 
-/* Nueva tarea / editar tarea (solo líder) */
+/* Nueva tarea / editar tarea (el líder, todas; cada uno, las suyas) */
 let editing = null;
 const fTask = $("f-task");
 fTask.phase.append(...PHASES.map((n, i) => el("option", { value: String(i) }, `F${i} · ${n}`)));
@@ -285,12 +296,12 @@ function openTask(t) {
   fTask.reset();
   $("d-task-t").textContent = t ? "Editar tarea" : "Nueva tarea";
   fTask.title.value = t?.title ?? "";
-  fTask.phase.value = String(t?.phase ?? lastPhase);
+  fTask.phase.value = String(t?.phase ?? lastPhase ?? (ahora >= 0 ? ahora : 2));
   fTask.icon.value = t?.icon ?? "";
   updPrev();
   $("d-task").showModal();
 }
-let lastPhase = 1;
+let lastPhase = null;
 $("b-new").addEventListener("click", () => openTask(null));
 fTask.addEventListener("submit", async (e) => {
   if (e.submitter?.value !== "ok") return;
@@ -303,9 +314,25 @@ fTask.addEventListener("submit", async (e) => {
   if (ok) $("d-task").close();
 });
 
+/* Lista vacía: se carga todo el plan. Si ya hay tareas: solo las que falten de la fase en la que estáis. */
+const faltan = () => {
+  const hay = new Set(tasks.map((t) => t.title.toLowerCase()));
+  return tasks.length ? SEED.filter(([p, t]) => p === ahora && !hay.has(t.toLowerCase())) : SEED;
+};
 $("b-seed").addEventListener("click", async () => {
-  if (!await confirmBox("Cargar las tareas del plan", `Se añadirán ${SEED.length} tareas, repartidas por fases.`, "Cargar", false)) return;
-  run("POST", "tasks/seed", { tasks: SEED }, "Tareas cargadas.");
+  const lista = faltan(), todo = !tasks.length;
+  const texto = todo ? `Se añadirán ${lista.length} tareas, repartidas por fases.`
+    : `Se añaden ${lista.length} y no se toca ninguna de las que ya hay: ${lista.map((x) => x[1]).join(" · ")}`;
+  if (!await confirmBox(todo ? "Cargar las tareas del plan" : `Tareas del plan: ${PHASES[ahora]}`, texto, "Añadir", false)) return;
+  run("POST", "tasks/seed", { tasks: lista, merge: !todo }, "Tareas añadidas.");
+});
+
+/* Fase en la que está el grupo: la marca el líder y sale la primera para todos. */
+const selAhora = $("s-now");
+selAhora.append(el("option", { value: "" }, "Sin marcar"), ...PHASES.map((n, i) => el("option", { value: String(i) }, `F${i} · ${n}`)));
+selAhora.addEventListener("change", async () => {
+  const v = selAhora.value;
+  if (!await run("POST", "phase", { phase: v === "" ? null : Number(v) }, "Fase cambiada para todos.")) selAhora.value = ahora >= 0 ? String(ahora) : "";
 });
 
 /* ───────────── filtros (se recuerdan en este navegador) ───────────── */
@@ -332,6 +359,8 @@ syncFilters();
 /* ───────────── lista en vivo (long-poll) ───────────── */
 let tasks = [];
 let members = [];
+let abierta = false;   // el servidor deja crear tareas a cualquier miembro
+let ahora = -1;        // fase marcada por el líder (-1 = ninguna)
 let dirty = false;
 
 async function pollLoop(g) {
@@ -345,6 +374,10 @@ async function pollLoop(g) {
       if (r.changed) {
         tasks = r.tasks;
         members = r.members || [];
+        abierta = !!r.open;
+        ahora = r.now ?? -1;
+        $("b-new").hidden = !(me.admin || abierta);
+        $("now-wrap").hidden = !abierta;
         if (r.me) {
           const wasAdmin = me.admin;
           me = r.me; renderWho();
@@ -367,7 +400,13 @@ function render() {
   if (busy()) { dirty = true; return; }
   dirty = false;
   renderTasks();
-  if (me.admin) { renderMembers(); $("b-seed").hidden = tasks.length > 0; }
+  if (me.admin) { 
+    renderMembers();
+    selAhora.value = ahora >= 0 ? String(ahora) : "";
+    const n = faltan().length;
+    $("b-seed").hidden = !n || (tasks.length > 0 && !abierta);
+    $("b-seed").textContent = tasks.length ? `Añadir ${n} del plan (F${ahora})` : "Cargar las tareas del plan";
+  }
 }
 const later = () => { if (dirty) setTimeout(render, 0); };
 document.addEventListener("toggle", (e) => { if (e.target.classList?.contains("more-panel") && e.newState === "closed") later(); }, true);
@@ -387,7 +426,7 @@ function renderTasks() {
     byPhase.get(t.phase).push(t);
   }
   const out = [];
-  for (const p of [...byPhase.keys()].sort((a, b) => a - b)) {
+  for (const p of [...byPhase.keys()].sort((a, b) => (b === ahora) - (a === ahora) || a - b)) {
     const all = byPhase.get(p);
     const done = all.filter((t) => t.status === "done").length;
     const visible = all.filter((t) =>
@@ -397,7 +436,7 @@ function renderTasks() {
     const pct = Math.round((done / all.length) * 100);
     out.push(el("section", { class: "phase-block", "aria-labelledby": `ph-${p}` },
       el("div", { class: "phase-head" },
-        el("div", { style: "display:flex;align-items:center;gap:.7rem" }, slot(PHASE_ICONS[p], "sm"), el("h2", { id: `ph-${p}` }, `F${p} · ${PHASES[p] ?? ""}`)),
+        el("div", { style: "display:flex;align-items:center;gap:.7rem" }, slot(PHASE_ICONS[p], "sm"), el("h2", { id: `ph-${p}` }, `F${p} · ${PHASES[p] ?? ""}`), p === ahora && el("span", { class: "gtag ok" }, "Ahora")),
         el("div", { class: "meta" }, `${done}/${all.length} hechas`,
           el("div", { class: "bar", role: "img", "aria-label": `${pct} % hecho` }, el("i", { style: `--p:${pct}%` })))),
       el("ul", { class: "tasks" }, ...visible.map((t) => taskItem(t, all.indexOf(t), all.length)))));
@@ -416,6 +455,7 @@ function renderTasks() {
 function taskItem(t, idx, count) {
   const mine = t.byId === me.id;
   const canOwn = mine || me.admin;
+  const canEdit = me.admin || (abierta && t.madeId === me.id && (t.status === "free" || mine));
   const act = (what, ok) => run("POST", `tasks/${t.id}/${what}`, undefined, ok);
 
   let main = el("span");
@@ -431,13 +471,14 @@ function taskItem(t, idx, count) {
   if (t.status === "free") items.push(item("check", "Marcar como hecha", () => act("done", "¡Hecha!")));
   if (t.status === "taken" && canOwn) items.push(item("undo", "Soltar (que la coja otro)", () => act("release", "Tarea libre otra vez.")));
   if (t.status === "done" && canOwn) items.push(item("undo", "Deshacer (no estaba hecha)", () => act("release", "Vuelve a estar libre.")));
-  if (me.admin) {
+  if (canEdit) {
     if (items.length) items.push(el("hr"));
     const mv = (dir) => run("POST", `tasks/${t.id}/move`, { dir });
-    items.push(
-      item("edit", "Editar", () => openTask(t)),
+    items.push(item("edit", "Editar", () => openTask(t)));
+    if (me.admin) items.push(
       item("up", "Subir", () => mv(-1), { disabled: idx === 0 }),
-      item("down", "Bajar", () => mv(1), { disabled: idx === count - 1 }),
+      item("down", "Bajar", () => mv(1), { disabled: idx === count - 1 }));
+    items.push(
       el("hr"),
       item("trash", "Borrar…", async () => {
         if (await confirmBox("¿Borrar esta tarea?", `«${t.title}» desaparece para todos.`)) run("DELETE", `tasks/${t.id}`, undefined, "Tarea borrada.");
@@ -454,7 +495,8 @@ function taskItem(t, idx, count) {
 
   return el("li", { class: `task ${t.status}${mine && t.status === "taken" ? " mine" : ""}` },
     slot(t.icon, "sm"),
-    el("div", { class: "info" }, el("span", { class: "t" }, t.title), statusBadge(t, mine)),
+    el("div", { class: "info" }, el("span", { class: "t" }, t.title),
+      el("div", { class: "meta-t" }, statusBadge(t, mine), t.made && el("span", { class: "made" }, t.madeId === me.id ? "La creaste tú" : `Idea de ${t.made}`))),
     main, more);
 }
 

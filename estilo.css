@@ -497,6 +497,8 @@ dialog.box .btn-row { justify-content: end; margin-block-start: .3rem; }
 }
 .task .t { font-weight: 800; line-height: 1.25; }
 .task .info { display: grid; gap: .3rem; justify-items: start; min-inline-size: 0; }
+.task .meta-t { display: flex; flex-wrap: wrap; gap: .25rem .7rem; align-items: center; }
+.task .made { font-size: .8rem; color: var(--ink-soft); }
 .task.done .t { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--ink-soft); }
 .task.done .slot { filter: grayscale(.8); opacity: .65; }
 .task.mine { border-color: var(--warn); box-shadow: inset 4px 0 0 var(--warn); }
@@ -523,6 +525,18 @@ dialog.box .btn-row { justify-content: end; margin-block-start: .3rem; }
 .g-panel { display: grid; gap: 1rem; }
 .g-panel > p { margin: 0; }
 .gsub { font-size: 1.3rem; margin: .6rem 0 0; }
+/* reconocer plantas pequeñas */
+.fases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: .7rem; }
+.fase-card { display: grid; gap: .6rem; align-content: start; padding: .8rem; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.fase-card h4 { margin: 0; font: 800 1rem/1.25 var(--font-body); } .fase-card h4 small { display: block; font-weight: 600; color: var(--ink-soft); }
+.fase-card p { margin: 0; font-size: .92rem; color: var(--ink-soft); } .fase-card p b { color: var(--ink); }
+.fase-fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.fase-fila figure, .brotes figure { margin: 0; display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: end; gap: .25rem; padding: .4rem; border-radius: 10px; background: var(--surface-3); }
+.fase-fila figure:first-child { outline: 2px solid var(--bad); }
+.fase-fila img, .brotes img { inline-size: 100%; max-inline-size: 90px; block-size: 90px; object-fit: contain; object-position: bottom; }
+.fase-fila figcaption, .brotes figcaption { font-size: .8rem; font-weight: 700; text-align: center; }
+.brotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .5rem; }
+.brotes figure { grid-template-columns: 1fr 1fr; } .brotes figcaption { grid-column: 1 / -1; }
 .gtoc { display: flex; flex-wrap: wrap; gap: .5rem; }
 .gtoc a { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem .35rem .4rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 700; font-size: .92rem; }
 .gtoc a:hover { border-color: var(--gold); }
@@ -548,6 +562,7 @@ dialog.box .btn-row { justify-content: end; margin-block-start: .3rem; }
 .gtable td { padding: .5rem .7rem; border-block-start: 1px solid var(--line); vertical-align: middle; }
 .gtable td .slot.sm { display: inline-grid; margin: .1rem; }
 .gtable .gi { display: inline-block; inline-size: 24px; block-size: 24px; vertical-align: middle; }
+.gtable .gi-xl { inline-size: 56px; block-size: 56px; object-fit: contain; }
 .nut { display: inline-block; min-inline-size: 2.4rem; text-align: center; padding: .1rem .4rem; border-radius: 8px; font-weight: 800; }
 .nut.pos { color: var(--ok); background: color-mix(in oklab, var(--ok) 16%, transparent); }
 .nut.neg { color: var(--bad); background: color-mix(in oklab, var(--bad) 16%, transparent); }
