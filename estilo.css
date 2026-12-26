@@ -672,6 +672,8 @@ dialog.box .btn-row { justify-content: end; margin-block-start: .3rem; }
 .bmod header p { margin: .2rem 0 0; font-size: .9rem; color: var(--ink-soft); }
 .bmod .pro { margin: 0; font-size: .88rem; }
 .bmod .pro b { color: var(--ok); }
+.bmod .pro.mal b { color: var(--bad); }
+.elix[hidden] { display: none; }
 /* árboles */
 .tree-chips { margin-block-end: 1rem; }
 .tree { display: grid; gap: .8rem; }
